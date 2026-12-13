@@ -1,0 +1,54 @@
+{
+ "jobs": [
+  {
+   "path": "ep01/voice2/l01.mp3",
+   "transcript": "<emotion value=\"calm\"/><speed ratio=\"0.85\"/><volume ratio=\"0.9\"/>सब उसे पागल कहते थे। <break time=\"500ms\"/><speed ratio=\"0.9\"/>रोज़ सुबह चार बजे, <break time=\"250ms\"/>मंदिर के पीछे कचरे से, <break time=\"200ms\"/>मुरझाए हुए गेंदे के फूल उठा लेता था।",
+   "language": "hi"
+  },
+  {
+   "path": "ep01/voice2/l02.mp3",
+   "transcript": "<emotion value=\"frustrated\"/><speed ratio=\"1.05\"/><volume ratio=\"1.1\"/>\"अरे किशन! भीख माँगनी है क्या?\" <break time=\"600ms\"/><emotion value=\"calm\"/><speed ratio=\"0.8\"/><volume ratio=\"0.85\"/>वो बस... <break time=\"250ms\"/>मुस्कुरा देता।",
+   "language": "hi"
+  },
+  {
+   "path": "ep01/voice2/l03.mp3",
+   "transcript": "<emotion value=\"neutral\"/><speed ratio=\"1.0\"/>मंदिर रोज़ दो सौ किलो फूल फेंकता था, <break time=\"300ms\"/>और उन्हें हटवाने के लिए, <break time=\"200ms\"/><speed ratio=\"1.05\"/>हर महीने तीन हज़ार रुपये देता था।",
+   "language": "hi"
+  },
+  {
+   "path": "ep01/voice2/l04.mp3",
+   "transcript": "<emotion value=\"calm\"/><speed ratio=\"0.95\"/>एक दिन किशन पुजारी के पास गया। <break time=\"300ms\"/><speed ratio=\"0.85\"/><volume ratio=\"1.05\"/>\"ये फूल मुझे दे दो। <break time=\"400ms\"/>पैसे मत दो।\" <break time=\"500ms\"/><emotion value=\"surprised\"/><speed ratio=\"1.0\"/>पुजारी ने सोचा... <break time=\"250ms\"/>और हाँ कर दी। <emotion value=\"content\"/>खर्चा बच गया।",
+   "language": "hi"
+  },
+  {
+   "path": "ep01/voice2/l05.mp3",
+   "transcript": "<emotion value=\"content\"/><speed ratio=\"1.08\"/>किशन ने फूल छत पर सुखाए। <break time=\"200ms\"/>एक अगरबत्ती वाला आया। <break time=\"300ms\"/><emotion value=\"neutral\"/>\"सूखे फूल कितने के?\" <break time=\"400ms\"/><speed ratio=\"0.9\"/><volume ratio=\"1.1\"/>\"चालीस रुपये किलो।\"",
+   "language": "hi"
+  },
+  {
+   "path": "ep01/voice2/l06.mp3",
+   "transcript": "<emotion value=\"surprised\"/><speed ratio=\"1.05\"/>मान लो महीने के छह सौ किलो सूखे फूल, <break time=\"250ms\"/>तो <volume ratio=\"1.2\"/>चौबीस हज़ार रुपये। <volume ratio=\"1.0\"/><break time=\"600ms\"/><speed ratio=\"0.9\"/><emotion value=\"proud\"/>वो भी उस चीज़ के, <break time=\"250ms\"/>जिस पर मंदिर पैसे दे रहा था।",
+   "language": "hi"
+  },
+  {
+   "path": "ep01/voice2/l07.mp3",
+   "transcript": "<emotion value=\"frustrated\"/><speed ratio=\"1.0\"/>दो महीने बाद पुजारी बोले, <break time=\"200ms\"/>\"किशन, हमारे फूल से तुम कमाते हो, <break time=\"200ms\"/><speed ratio=\"1.08\"/>हम भी हिस्सा लेंगे।\" <break time=\"500ms\"/><emotion value=\"content\"/><speed ratio=\"0.9\"/>किशन हँस दिया। <break time=\"400ms\"/>\"पहले ये बताइए, <break time=\"250ms\"/>आस-पास के दस मंदिरों के फूल, <break time=\"250ms\"/><volume ratio=\"1.1\"/>कौन उठाता है?\"",
+   "language": "hi"
+  },
+  {
+   "path": "ep01/voice2/l08.mp3",
+   "transcript": "<emotion value=\"proud\"/><speed ratio=\"0.92\"/><break time=\"300ms\"/>आज वही लोग, <break time=\"250ms\"/>जो उसे पागल कहते थे, <break time=\"400ms\"/><speed ratio=\"0.88\"/>अपने मंदिर के फूल, <break time=\"200ms\"/>उसके नाम लिखवाते हैं।",
+   "language": "hi"
+  },
+  {
+   "path": "ep01/voice2/l09.mp3",
+   "transcript": "<break time=\"700ms\"/><emotion value=\"calm\"/><speed ratio=\"0.82\"/><volume ratio=\"1.1\"/>जो चीज़ आपको कचरा लगती है, <break time=\"500ms\"/>किसी और के लिए... <break time=\"350ms\"/><volume ratio=\"1.2\"/>वो कच्चा माल होती है।",
+   "language": "hi"
+  },
+  {
+   "path": "ep01/voice2/l10.mp3",
+   "transcript": "<emotion value=\"content\"/><speed ratio=\"0.95\"/><break time=\"300ms\"/>मैं हूँ MunafaBhaiJi। <break time=\"400ms\"/>धंधे की बात, <break time=\"250ms\"/>कहानी के साथ।",
+   "language": "hi"
+  }
+ ]
+}
