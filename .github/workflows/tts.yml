@@ -16,6 +16,7 @@ jobs:
           CARTESIA_KEY_1: ${{ secrets.CARTESIA_KEY_1 }}
           CARTESIA_KEY_2: ${{ secrets.CARTESIA_KEY_2 }}
           CARTESIA_KEY_3: ${{ secrets.CARTESIA_KEY_3 }}
+          CARTESIA_KEY_4: ${{ secrets.CARTESIA_KEY_4 }}
       - name: commit audio
         run: |
           git config user.name "munafabhaiji-bot"

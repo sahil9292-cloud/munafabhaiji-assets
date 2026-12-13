@@ -3,6 +3,14 @@
 Keys come only from env vars CARTESIA_KEY_1..CARTESIA_KEY_9 (GitHub Secrets). Never printed."""
 import os, json, glob, time, urllib.request, urllib.error, datetime, pathlib
 
+# Each Cartesia account has its OWN copy of the voice, so the voice id depends on the key used.
+# Voice ids are not secrets (useless without that account's key).
+VOICE_IDS = {
+    "CARTESIA_KEY_1": "d5e1b323-d22f-4c9d-832f-13a647e2fa19",
+    "CARTESIA_KEY_2": "6195b30f-3ce3-40b1-91f4-cf223baca2ad",
+    "CARTESIA_KEY_3": "c621f587-e97b-4304-91e9-f21acf10d3c0",
+    "CARTESIA_KEY_4": "51288c30-7b1c-43a6-b514-f436bdff6ead",
+}
 BUDGET = int(os.environ.get("KEY_BUDGET", "17000"))  # credits per key per month
 USAGE_FILE = pathlib.Path("tts_usage.json")
 month = datetime.datetime.utcnow().strftime("%Y-%m")
@@ -21,7 +29,6 @@ def synth(job):
     body = {
         "model_id": job.get("model_id", "sonic-3.6"),
         "transcript": job["transcript"],
-        "voice": {"mode": "id", "id": job.get("voice_id", "d5e1b323-d22f-4c9d-832f-13a647e2fa19")},
         "language": job.get("language", "hi"),
         "output_format": {"container": "mp3", "sample_rate": 44100, "bit_rate": 128000},
     }
@@ -29,9 +36,11 @@ def synth(job):
     if gc:
         body["generation_config"] = gc
     n = len(job["transcript"])
+    body["voice"] = {"mode": "id", "id": ""}
     for name, key in keys:
         if name in dead or used.get(name, 0) + n > BUDGET:
             continue
+        body["voice"]["id"] = VOICE_IDS.get(name) or job.get("voice_id", VOICE_IDS["CARTESIA_KEY_1"])
         req = urllib.request.Request("https://api.cartesia.ai/tts/bytes", data=json.dumps(body).encode(),
             headers={"Authorization": f"Bearer {key}", "Cartesia-Version": "2026-08-14", "Content-Type": "application/json"})
         try:
