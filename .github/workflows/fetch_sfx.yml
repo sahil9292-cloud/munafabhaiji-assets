@@ -1,0 +1,31 @@
+name: fetch-sfx
+on:
+  push:
+    paths: ["sfx_jobs/**"]
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency: fetch-sfx
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: download listed sounds
+        run: |
+          python3 - <<'PY'
+          import json, glob, pathlib, urllib.request
+          for jf in sorted(glob.glob("sfx_jobs/*.json")):
+              for j in json.load(open(jf)).get("items", []):
+                  out = pathlib.Path(j["path"])
+                  if out.exists(): continue
+                  out.parent.mkdir(parents=True, exist_ok=True)
+                  req = urllib.request.Request(j["url"], headers={"User-Agent": "munafabhaiji-fetch"})
+                  out.write_bytes(urllib.request.urlopen(req, timeout=60).read())
+                  print("saved", out)
+          PY
+      - run: |
+          git config user.name "munafabhaiji-bot"
+          git config user.email "bot@users.noreply.github.com"
+          git add -A
+          git diff --cached --quiet || (git commit -m "sfx: add downloaded sounds" && git push)
