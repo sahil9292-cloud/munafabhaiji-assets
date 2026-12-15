@@ -1,0 +1,278 @@
+[
+ {
+  "n": 1,
+  "s": 0.0,
+  "e": 1.02,
+  "t": "sab use {pagal}"
+ },
+ {
+  "n": 2,
+  "s": 1.04,
+  "e": 1.62,
+  "t": "{kehte} the"
+ },
+ {
+  "n": 3,
+  "s": 2.51,
+  "e": 3.67,
+  "t": "roz subah {4 baje}"
+ },
+ {
+  "n": 4,
+  "s": 4.22,
+  "e": 5.63,
+  "t": "{mandir} ke peeche\nkachre se"
+ },
+ {
+  "n": 5,
+  "s": 6.08,
+  "e": 7.44,
+  "t": "murjhaaye {gende}\nke phool"
+ },
+ {
+  "n": 6,
+  "s": 7.46,
+  "e": 8.21,
+  "t": "{utha} leta tha"
+ },
+ {
+  "n": 7,
+  "s": 8.66,
+  "e": 9.27,
+  "t": "are {Kishan}!"
+ },
+ {
+  "n": 8,
+  "s": 9.29,
+  "e": 10.35,
+  "t": "{bheekh} maangni\nhai kya?"
+ },
+ {
+  "n": 9,
+  "s": 11.16,
+  "e": 12.84,
+  "t": "wo bas\n{muskura} deta"
+ },
+ {
+  "n": 10,
+  "s": 13.4,
+  "e": 14.73,
+  "t": "mandir roz\n{200 kilo}"
+ },
+ {
+  "n": 11,
+  "s": 14.75,
+  "e": 15.63,
+  "t": "phool {phenkta} tha"
+ },
+ {
+  "n": 12,
+  "s": 16.15,
+  "e": 17.25,
+  "t": "aur unhe\nhatwane ke liye"
+ },
+ {
+  "n": 13,
+  "s": 17.73,
+  "e": 18.73,
+  "t": "har mahine\n{₹3,000}"
+ },
+ {
+  "n": 14,
+  "s": 18.75,
+  "e": 19.5,
+  "t": "rupaye {deta} tha"
+ },
+ {
+  "n": 15,
+  "s": 20.02,
+  "e": 21.9,
+  "t": "ek din Kishan\n{pujari} ke paas"
+ },
+ {
+  "n": 16,
+  "s": 22.49,
+  "e": 23.39,
+  "t": "ye phool\nmujhe {de do}"
+ },
+ {
+  "n": 17,
+  "s": 24.02,
+  "e": 25.52,
+  "t": "{paise} mat do"
+ },
+ {
+  "n": 18,
+  "s": 25.54,
+  "e": 26.2,
+  "t": "pujari ne {socha}"
+ },
+ {
+  "n": 19,
+  "s": 26.65,
+  "e": 27.27,
+  "t": "aur {haan}\nkar di"
+ },
+ {
+  "n": 20,
+  "s": 27.55,
+  "e": 28.91,
+  "t": "{kharcha}\nbach gaya"
+ },
+ {
+  "n": 21,
+  "s": 28.93,
+  "e": 30.2,
+  "t": "Kishan ne phool\n{chhat} par sukhaye"
+ },
+ {
+  "n": 22,
+  "s": 30.65,
+  "e": 32.22,
+  "t": "ek {agarbatti}\nwala aaya"
+ },
+ {
+  "n": 23,
+  "s": 32.24,
+  "e": 33.02,
+  "t": "sookhe phool\n{kitne} ke?"
+ },
+ {
+  "n": 24,
+  "s": 33.04,
+  "e": 34.84,
+  "t": "{40 rupaye}\nkilo"
+ },
+ {
+  "n": 25,
+  "s": 35.39,
+  "e": 36.34,
+  "t": "maan lo\nmahine ke"
+ },
+ {
+  "n": 26,
+  "s": 36.36,
+  "e": 37.63,
+  "t": "{600 kilo}\nsookhe phool"
+ },
+ {
+  "n": 27,
+  "s": 38.26,
+  "e": 39.64,
+  "t": "to {₹24,000}"
+ },
+ {
+  "n": 28,
+  "s": 40.44,
+  "e": 41.53,
+  "t": "wo bhi\nus cheez ke"
+ },
+ {
+  "n": 29,
+  "s": 42.04,
+  "e": 44.27,
+  "t": "jis par mandir\n{paise} de raha tha"
+ },
+ {
+  "n": 30,
+  "s": 44.29,
+  "e": 45.5,
+  "t": "do mahine baad\npujari {bole}"
+ },
+ {
+  "n": 31,
+  "s": 46.05,
+  "e": 48.52,
+  "t": "Kishan, hamare phool\nse tum {kamate} ho"
+ },
+ {
+  "n": 32,
+  "s": 48.54,
+  "e": 49.33,
+  "t": "hum bhi\n{hissa} lenge"
+ },
+ {
+  "n": 33,
+  "s": 50.09,
+  "e": 50.82,
+  "t": "Kishan {hans}\ndiya"
+ },
+ {
+  "n": 34,
+  "s": 51.44,
+  "e": 52.46,
+  "t": "pehle ye\n{bataiye}"
+ },
+ {
+  "n": 35,
+  "s": 52.85,
+  "e": 54.78,
+  "t": "aas-paas ke\n{10 mandiron} ke phool"
+ },
+ {
+  "n": 36,
+  "s": 55.31,
+  "e": 56.89,
+  "t": "{kaun}\nuthata hai?"
+ },
+ {
+  "n": 37,
+  "s": 56.91,
+  "e": 57.63,
+  "t": "aaj wahi {log}"
+ },
+ {
+  "n": 38,
+  "s": 58.13,
+  "e": 59.51,
+  "t": "jo use {pagal}\nkehte the"
+ },
+ {
+  "n": 39,
+  "s": 60.08,
+  "e": 61.28,
+  "t": "apne mandir\nke {phool}"
+ },
+ {
+  "n": 40,
+  "s": 61.71,
+  "e": 64.08,
+  "t": "uske {naam}\nlikhwate hain"
+ },
+ {
+  "n": 41,
+  "s": 64.1,
+  "e": 66.69,
+  "t": "jo cheez aapko\n{kachra} lagti hai"
+ },
+ {
+  "n": 42,
+  "s": 66.71,
+  "e": 67.48,
+  "t": "kisi aur ke liye"
+ },
+ {
+  "n": 43,
+  "s": 68.07,
+  "e": 70.23,
+  "t": "wo {kaccha maal}\nhoti hai"
+ },
+ {
+  "n": 44,
+  "s": 70.25,
+  "e": 71.32,
+  "t": "main hoon\n{MunafaBhaiJi}"
+ },
+ {
+  "n": 45,
+  "s": 72.04,
+  "e": 72.85,
+  "t": "{dhandhe} ki baat"
+ },
+ {
+  "n": 46,
+  "s": 73.39,
+  "e": 74.25,
+  "t": "{kahani} ke saath"
+ }
+]

@@ -1,0 +1,20 @@
+{
+  "name": "story-video",
+  "version": "1.0.0",
+  "main": "index.js",
+  "dependencies": {
+    "@fontsource/inter": "^5.3.0",
+    "@fontsource/lora": "^5.3.0",
+    "@react-three/fiber": "^9.0.0",
+    "@remotion/cli": "^4.0.539",
+    "@remotion/three": "^4.0.539",
+    "@types/react": "^19.3.0",
+    "@types/three": "^0.170.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "remotion": "^4.0.539",
+    "three": "^0.170.0",
+    "typescript": "^7.0.2",
+    "use-sync-external-store": "^1.7.0"
+  }
+}

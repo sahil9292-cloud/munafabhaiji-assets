@@ -1,0 +1,93 @@
+[
+ {
+  "t": 0.0,
+  "label": "temple bell",
+  "sfx": "bell",
+  "opts": {
+   "pitch": "G5",
+   "gain": 0.5,
+   "verb": 0.45,
+   "len": 2.4
+  }
+ },
+ {
+  "t": 8.55,
+  "label": "mock",
+  "sfx": "pop",
+  "opts": {
+   "gain": 0.4
+  }
+ },
+ {
+  "t": 16.58,
+  "label": "flowers dumped",
+  "sfx": "thud",
+  "opts": {
+   "gain": 0.5
+  }
+ },
+ {
+  "t": 26.02,
+  "label": "haan",
+  "sfx": "pop+blip",
+  "opts": {
+   "gain": 0.45,
+   "pitch": "C6"
+  }
+ },
+ {
+  "t": 33.86,
+  "label": "chalis rupaye",
+  "sfx": "bell",
+  "opts": {
+   "pitch": "E6",
+   "gain": 0.4,
+   "len": 1.0
+  }
+ },
+ {
+  "t": 37.63,
+  "label": "24 hazar",
+  "sfx": "coins",
+  "opts": {
+   "gain": 0.45
+  }
+ },
+ {
+  "t": 54.44,
+  "label": "kaun uthata hai",
+  "sfx": "whoosh",
+  "opts": {
+   "gain": 0.4
+  }
+ },
+ {
+  "t": 63.25961451247166,
+  "label": "into lesson",
+  "sfx": "swell",
+  "opts": {
+   "gain": 0.35
+  }
+ },
+ {
+  "t": 67.13,
+  "label": "lesson",
+  "sfx": "bell",
+  "opts": {
+   "pitch": "C6",
+   "gain": 0.45,
+   "verb": 0.4,
+   "len": 2.0
+  }
+ },
+ {
+  "t": 69.75709750566894,
+  "label": "logo",
+  "sfx": "bell+sub",
+  "opts": {
+   "pitch": "G5",
+   "gain": 0.4,
+   "len": 1.5
+  }
+ }
+]
