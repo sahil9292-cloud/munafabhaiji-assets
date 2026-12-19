@@ -7,10 +7,7 @@
    "type": "sb_wide",
    "dur": 1,
    "wx": -700,
-   "zoom": 1.8,
-   "fx": 190,
-   "fy": 520,
-   "text": "Dekho, phir kaam pe nikal gaya.",
+   "text": "Teeno dost roz yahin chai peete the.",
    "friends": [
     {
      "char": "chacha",
@@ -18,6 +15,7 @@
      "over": {
       "turn": 0.6
      },
+     "hold": true,
      "talk": true,
      "t0": 0.1,
      "t1": 9
@@ -27,7 +25,8 @@
      "toff": 0.4,
      "over": {
       "turn": -0.4
-     }
+     },
+     "hold": true
     },
     {
      "char": "yuva",
@@ -36,45 +35,16 @@
       "turn": -0.6
      }
     }
-   ]
-  },
-  {
-   "type": "sb_wide",
-   "dur": 1,
-   "wx": -40,
-   "zoom": 1.5,
-   "fx": 170,
-   "fy": 540,
-   "text": "",
-   "friends": [
-    {
-     "char": "chacha",
-     "toff": 0,
-     "over": {
-      "turn": -0.8
-     }
-    },
-    {
-     "char": "seth",
-     "toff": 0.4,
-     "over": {
-      "turn": -0.8
-     }
-    },
-    {
-     "char": "yuva",
-     "toff": 0.8,
-     "over": {
-      "turn": -0.8
-     }
-    }
-   ]
+   ],
+   "stallX": 365,
+   "benchX": 160
   },
   {
    "type": "sb_main",
    "dur": 1,
    "wz": 5.2,
    "glance": -3,
+   "subY": 230,
    "text": "Munafa kaam par ja raha tha.",
    "friends": [
     {
@@ -83,6 +53,7 @@
      "over": {
       "turn": 0
      },
+     "hold": true,
      "talk": true,
      "t0": 0.1,
      "t1": 9
@@ -92,7 +63,8 @@
      "toff": 0.4,
      "over": {
       "turn": 0
-     }
+     },
+     "hold": true
     },
     {
      "char": "yuva",
@@ -102,6 +74,80 @@
      }
     }
    ]
+  },
+  {
+   "type": "sb_wide",
+   "dur": 1,
+   "wx": -10,
+   "text": "",
+   "friends": [
+    {
+     "char": "chacha",
+     "toff": 0,
+     "over": {
+      "turn": -0.8
+     },
+     "hold": true
+    },
+    {
+     "char": "seth",
+     "toff": 0.4,
+     "over": {
+      "turn": -0.8
+     },
+     "hold": true
+    },
+    {
+     "char": "yuva",
+     "toff": 0.8,
+     "over": {
+      "turn": -0.8
+     }
+    }
+   ],
+   "stallX": 365,
+   "benchX": 160
+  },
+  {
+   "type": "sb_wide",
+   "dur": 1,
+   "wx": -700,
+   "zoom": 1.35,
+   "fx": 320,
+   "fy": 520,
+   "subY": 900,
+   "text": "Dekho, phir kaam pe nikal gaya.",
+   "friends": [
+    {
+     "char": "chacha",
+     "toff": 0,
+     "over": {
+      "turn": 0.6
+     },
+     "gest": true,
+     "talk": true,
+     "t0": 0.1,
+     "t1": 9
+    },
+    {
+     "char": "seth",
+     "toff": 0.4,
+     "over": {
+      "turn": -0.4
+     },
+     "hold": true
+    },
+    {
+     "char": "yuva",
+     "toff": 0.8,
+     "over": {
+      "turn": -0.6
+     },
+     "hold": true
+    }
+   ],
+   "stallX": 365,
+   "benchX": 160
   },
   {
    "type": "closeup",
@@ -117,37 +163,38 @@
   {
    "type": "sb_wide",
    "dur": 1,
-   "wx": -700,
-   "zoom": 2.3,
-   "fx": 170,
-   "fy": 470,
-   "text": "Itni mehnat se kya milega bhai?",
+   "wx": 470,
+   "text": "",
    "friends": [
     {
      "char": "chacha",
      "toff": 0,
      "over": {
-      "turn": 0.7
-     }
+      "turn": 0.5
+     },
+     "hold": true
     },
     {
      "char": "seth",
      "toff": 0.4,
      "over": {
-      "turn": -0.5
+      "turn": -0.3
      },
-     "talk": true,
-     "t0": 0.1,
-     "t1": 9
+     "hold": true
     },
     {
      "char": "yuva",
      "toff": 0.8,
      "over": {
-      "turn": -0.7
-     }
+      "turn": -0.6
+     },
+     "talk": true,
+     "t0": 0.1,
+     "t1": 9
     }
-   ]
+   ],
+   "stallX": 365,
+   "benchX": 160
   }
  ]
 }

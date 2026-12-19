@@ -1,0 +1,9 @@
+{
+  "fps": 30, "edge": true, "mark": "MunafaBhaiJi",
+  "shots": [
+    {"type":"closeup","place":"room:chai","char":"munafa","dur":2.5,"prop":"kulhad","talk":true,"text":"Subah paanch baje, line pehle se lagi thi."},
+    {"type":"wide_room","place":"room:living","char":"maa","dur":2.5,"stand":"stand","talk":true,"text":"Arre, beta, khaana kha liya?"},
+    {"type":"closeup","place":"room:kitchen","char":"beta","dur":2.5,"prop":"phone","talk":true,"text":"Maa, bas ek minute ruko."},
+    {"type":"walk_street","char":"munafa","dur":3,"time":"dusk","text":"Wo roz sochta tha, kal se kuch alag karunga."}
+  ]
+}

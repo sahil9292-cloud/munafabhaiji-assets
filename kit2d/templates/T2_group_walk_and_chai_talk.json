@@ -1,0 +1,104 @@
+{
+ "fps": 30,
+ "edge": true,
+ "mark": "MunafaBhaiJi",
+ "shots": [
+  {
+   "type": "walk_street",
+   "time": "day",
+   "set": "colony",
+   "dur": 3.5,
+   "text": "Teeno dost roz saath school jaate the.",
+   "crew": [
+    {
+     "char": "munafa",
+     "x": -0.8,
+     "z": 5.0
+    },
+    {
+     "char": "yuva",
+     "x": 0.35,
+     "z": 6.1,
+     "toff": 0.4
+    },
+    {
+     "char": "chhotu",
+     "x": -0.35,
+     "z": 7.4,
+     "toff": 0.8
+    }
+   ]
+  },
+  {
+   "type": "wide_room",
+   "place": "room:chai",
+   "dur": 2.5,
+   "text": "Munafa: Yaar, is baar business badalna padega.",
+   "crew": [
+    {
+     "char": "munafa",
+     "x": -0.8,
+     "z": 4.5,
+     "talk": true,
+     "t0": 0.2,
+     "t1": 2.4
+    },
+    {
+     "char": "chacha",
+     "x": 0.0,
+     "z": 4.1
+    },
+    {
+     "char": "seth",
+     "x": 0.8,
+     "z": 4.5,
+     "toff": 0.3
+    }
+   ]
+  },
+  {
+   "type": "closeup",
+   "place": "room:chai",
+   "char": "munafa",
+   "prop": "kulhad",
+   "dur": 2,
+   "talk": true,
+   "text": "Munafa: Yaar, is baar business badalna padega."
+  },
+  {
+   "type": "closeup",
+   "place": "room:chai",
+   "char": "seth",
+   "dur": 2,
+   "talk": true,
+   "text": "Seth: Pehle hisaab dekh le."
+  },
+  {
+   "type": "wide_room",
+   "place": "room:chai",
+   "dur": 2,
+   "text": "Chacha: Dono sahi ho.",
+   "crew": [
+    {
+     "char": "munafa",
+     "x": -0.8,
+     "z": 4.5
+    },
+    {
+     "char": "chacha",
+     "x": 0.0,
+     "z": 4.1,
+     "talk": true,
+     "t0": 0.1,
+     "t1": 1.9
+    },
+    {
+     "char": "seth",
+     "x": 0.8,
+     "z": 4.5,
+     "toff": 0.3
+    }
+   ]
+  }
+ ]
+}

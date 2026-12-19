@@ -1,3 +1,5 @@
+> START WITH GUIDE.md (style, camera grammar, token-saving workflow, templates/).
+
 # kit2d — MunafaBhaiJi 2D scene library
 
 Flat-2D, one-point-perspective Indian-home/street look. Episode = one short scene JSON; no new drawing code.
