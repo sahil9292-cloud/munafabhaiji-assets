@@ -1,4 +1,5 @@
 # kit2d GUIDE — idea + style + how to animate (read this first, saves tokens)
+> Pehle MINDMAP.md dekho (ek page overview). Saare templates SAMPLE hain -- details har episode mein badhani hongi.
 
 Goal: every MunafaBhaiJi episode = short shot list -> one scene JSON -> render. No new drawing code unless a NEW kind of scene is needed.
 
