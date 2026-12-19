@@ -1,0 +1,29 @@
+episode 02
+
+added 267 packages in 16s
+kit patched
+Traceback (most recent call last):
+  File "/home/runner/work/munafabhaiji-assets/munafabhaiji-assets/ep02/build_audio.py", line 13, in <module>
+    x = load(f'ep02/voice/l{i:02d}.mp3'.replace('mp3', 'mp3'))
+  File "/home/runner/work/munafabhaiji-assets/munafabhaiji-assets/ep02/build_audio.py", line 9, in load
+    ff('-i', path, '-ar', str(SR), '-ac', '1', W + '/tmp.wav'); x, _ = sf.read(W + '/tmp.wav'); return x.copy()
+    ~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/munafabhaiji-assets/munafabhaiji-assets/ep02/build_audio.py", line 7, in ff
+    def ff(*a): subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', *a], check=True)
+                ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/subprocess.py", line 555, in run
+    with Popen(*popenargs, **kwargs) as process:
+         ~~~~~^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/subprocess.py", line 1039, in __init__
+    self._execute_child(args, executable, preexec_fn, close_fds,
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                        pass_fds, cwd, env,
+                        ^^^^^^^^^^^^^^^^^^^
+    ...<5 lines>...
+                        gid, gids, uid, umask,
+                        ^^^^^^^^^^^^^^^^^^^^^^
+                        start_new_session, process_group)
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/subprocess.py", line 1990, in _execute_child
+    raise child_exception_type(errno_num, err_msg, err_filename)
+FileNotFoundError: [Errno 2] No such file or directory: 'ffmpeg'
