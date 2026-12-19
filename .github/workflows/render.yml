@@ -22,8 +22,12 @@ jobs:
       - name: system packages for Chrome + audio
         run: |
           sudo apt-get update -y > /dev/null
-          sudo apt-get install -y ffmpeg libnss3 libdbus-1-3 libatk1.0-0 libgbm-dev libasound2 libxrandr2 libxkbcommon-dev libxfixes3 libxcomposite1 libxdamage1 libatk-bridge2.0-0 libpango-1.0-0 libcairo2 libcups2 fonts-noto-core > /dev/null || true
-          pip install numpy soundfile
+          sudo apt-get install -y ffmpeg fonts-noto-core
+          ffmpeg -version | head -1
+          for p in libnss3 libdbus-1-3 libatk1.0-0t64 libatk1.0-0 libgbm-dev libasound2t64 libasound2 libxrandr2 libxkbcommon-dev libxfixes3 libxcomposite1 libxdamage1 libatk-bridge2.0-0t64 libatk-bridge2.0-0 libpango-1.0-0 libcairo2 libcups2t64 libcups2; do
+            sudo apt-get install -y $p > /dev/null 2>&1 || echo "skip $p"
+          done
+          pip install numpy soundfile || pip install --break-system-packages numpy soundfile
       - name: render episode
         run: |
           mkdir -p logs
