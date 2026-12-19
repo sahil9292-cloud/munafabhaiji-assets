@@ -1,0 +1,58 @@
+/* kit2d/src/shots.js -- INDEX
+   buildScene(json)  frame(i)   -> window API used by runner.html
+   shot types:
+     closeup      {place:'room:chai'|'room:living'..|'street', char, dur, text, prop:'kulhad'|'phone'|'none', talk:true, push:0.1, time:'dusk'}
+     walk_street  {char, dur, text, time:'dusk|day|night', walk:true, speed:1.2, shopsL, shopsR}
+     wide_room    {place:'room:living'.., char, dur, text, talk:true, stand:'walk'|'stand', x:0, z:4.2}
+   Scene JSON: {"fps":30,"edge":true,"mark":"MunafaBhaiJi","shots":[ ... ]}   characters = PRESETS names (override with "over":{...})
+*/
+let SCENE=null,SHOTS=[],TOTAL=0;
+function buildScene(sc){SCENE=sc;SHOTS=[];let f0=0;const fps=sc.fps||30;for(const s of sc.shots){const n=Math.round(s.dur*fps);SHOTS.push({s,f0,f1:f0+n});f0+=n;}TOTAL=f0;return{total:TOTAL,fps};}
+
+function bgPlace(place,t,o){ // returns {back,front} using CAM already set by the generator
+  if(place&&place.startsWith('room:'))return room(place.slice(5),t,o);
+  return{back:world(t,o),front:''};
+}
+function shotCloseup(s,t,P){
+  const push=1+(s.push==null?0.10:s.push)*ease(t/s.dur),cs=1+0.16*ease(t/s.dur);
+  const place=s.place||'room:living';const bgo={time:s.time||'dusk',speed:0.3};
+  const R=bgPlace(place,t,bgo);
+  // the room/street is a wide picture: zoom into the part behind the speaker (DOF blur) so the walls look like a close-up backdrop
+  const zoom=s.zoom||(place.startsWith('room:')?2.1:1.0),fx=s.fx==null?360:s.fx,fy=s.fy==null?(place.startsWith('room:')?480:560):s.fy;
+  let o=`<g transform="translate(${CAMX(s)},${620}) scale(${push*zoom}) translate(${-fx},${-fy})" filter="url(#bdof)">${R.back}</g>`;
+  const ex=expr(t,{talk:s.talk,t0:s.t0,t1:s.t1});const CX=345,sway=Math.sin(t*1.1)*3,tilt=Math.sin(t*0.9)*1.1+0.6,headY=450-Math.sin(t*2*Math.PI*0.3)*2.5;
+  let c=`<g transform="translate(${CX},610) scale(${cs}) translate(${-CX},-610)">`;
+  c+=closeupProp(P,s.prop,t);
+  c+=closeupBody(P,t);
+  c+=`<g transform="translate(${CX+sway},${headY}) rotate(${tilt}) scale(${P.faceW*P.headScale},${P.headScale})">${headFront(P,ex)}</g>`;
+  if(s.prop&&s.prop!=='none'){/* re-draw hand in front */c+=closeupProp(P,s.prop,t).replace(/<path d="M[^"]*" fill="[^"]*"\/><path d="M[^"]*" fill="[^"]*"\/>/,'');}
+  c+='</g>';
+  return o+c;
+}
+function CAMX(s){return 360;}
+function shotWalkStreet(s,t,P){
+  const o={time:s.time||'dusk',speed:s.speed||1.2,shopsL:s.shopsL,shopsR:s.shopsR};
+  const bg=world(t,o);
+  const Zc=(s.z0||5.6)-(s.approach==null?0.24:s.approach)*t,Xc=s.x==null?-0.75:s.x;
+  return bg+walkBody(P,{Zc,Xc,t,walk:s.walk!==false,talk:s.talk,t0:s.t0,t1:s.t1,stride:s.stride});
+}
+function shotWideRoom(s,t,P){
+  const place=s.place||'room:living';const R=bgPlace(place,t,{});roomCam();
+  const Zc=s.z||4.2,Xc=s.x==null?0:s.x;
+  const body=walkBody(P,{Zc,Xc,t,walk:s.stand==='walk',talk:s.talk,t0:s.t0,t1:s.t1});
+  const dolly=1+(s.push==null?0.05:s.push)*ease(t/s.dur);
+  return `<g transform="translate(360,560) scale(${dolly}) translate(-360,-560)">${R.back}${body}${R.front}</g>`;
+}
+
+window.KIT={buildScene,get total(){return TOTAL;}};
+window.frame=function(i){
+  const fps=SCENE.fps||30;const sh=SHOTS.find(x=>i>=x.f0&&i<x.f1)||SHOTS[SHOTS.length-1];const s=sh.s;const t=(i-sh.f0)/fps;
+  const P=getChar(s.char||'munafa',s.over);let g='';
+  seed(1);
+  const hand=1.4*Math.sin(t*2.3),hv=1.2*Math.sin(t*3.1);
+  if(s.type==='closeup')g=shotCloseup(s,t,P);else if(s.type==='walk_street')g=shotWalkStreet(s,t,P);else if(s.type==='wide_room')g=shotWideRoom(s,t,P);
+  document.getElementById('root').innerHTML=`<g transform="translate(${hand},${hv})">${g}</g>`;
+  document.getElementById('edge').innerHTML=SCENE.edge===false?'':paperEdge();
+  document.getElementById('sub').innerHTML=subtitle(s.text,840);
+  document.getElementById('mark').textContent=SCENE.mark||'';
+};

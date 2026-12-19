@@ -1,0 +1,28 @@
+# kit2d — MunafaBhaiJi 2D scene library
+
+Flat-2D, one-point-perspective Indian-home/street look. Episode = one short scene JSON; no new drawing code.
+
+## Run
+    python3 render.py scenes/demo.json out.mp4            # full video (720x1280, 30fps, no audio)
+    python3 render.py scenes/demo.json out.mp4 20 100     # only still frames 20, 100
+
+## Scene script (scenes/*.json)
+    {"fps":30,"shots":[
+      {"type":"closeup","char":"munafa","room":"chai","dur":2.5,"prop":"kulhad","say":"subtitle text"},
+      {"type":"wide_room","char":"maa","room":"living","dur":2.5,"say":"..."},
+      {"type":"walk_street","char":"munafa","pal":"dusk","dur":3,"say":"..."}]}
+
+## Library
+- characters (src/characters.js PRESETS): munafa, maa, beta, dada, bachchi, dukaandar. Override: "over":{...}
+- rooms (src/rooms.js ROOMS): living, kitchen, bedroom, chai
+- props: kulhad, phone
+- street palettes: dusk, day, night
+- shots (src/shots.js): closeup, wide_room, walk_street
+
+## Add new
+- Character: add entry in PRESETS (colors, hair, outfit).
+- Room: add preset in ROOMS using item list (window, clock, frame, sofa, bed, rug, lamp...).
+- Shot type: add function in shots.js and register in buildScene.
+
+## Known to improve
+subtitle/feet overlap at end of walk, hanging boards flat, hand shapes, wide_room character small, side-view walk, phone chat-screen insert.
