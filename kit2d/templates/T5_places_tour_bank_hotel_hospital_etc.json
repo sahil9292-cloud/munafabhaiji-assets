@@ -1,0 +1,177 @@
+{
+ "fps": 30,
+ "edge": true,
+ "mark": "MunafaBhaiJi",
+ "shots": [
+  {
+   "type": "wide_room",
+   "place": "room:bank",
+   "dur": 2,
+   "text": "Bank mein lambi line thi.",
+   "crew": [
+    {
+     "char": "munafa",
+     "x": -0.6,
+     "z": 3.9,
+     "talk": true
+    },
+    {
+     "char": "dada",
+     "x": 0.8,
+     "z": 4.6
+    }
+   ]
+  },
+  {
+   "type": "wide_room",
+   "place": "room:hotel",
+   "dur": 2,
+   "text": "Hotel mein teeno khaana kha rahe the.",
+   "crew": [
+    {
+     "char": "munafa",
+     "x": -0.5,
+     "z": 4.6,
+     "sit": true,
+     "talk": true
+    },
+    {
+     "char": "yuva",
+     "x": 0.5,
+     "z": 4.6,
+     "sit": true
+    }
+   ]
+  },
+  {
+   "type": "wide_room",
+   "place": "room:hospital",
+   "dur": 2,
+   "text": "Clinic mein doctor ne dekha.",
+   "crew": [
+    {
+     "char": "teacher",
+     "x": 0.8,
+     "z": 4.8,
+     "talk": true
+    },
+    {
+     "char": "munafa",
+     "x": -0.6,
+     "z": 4.0
+    }
+   ]
+  },
+  {
+   "type": "wide_room",
+   "place": "room:station",
+   "dur": 2,
+   "text": "Station par train aane wali thi.",
+   "crew": [
+    {
+     "char": "munafa",
+     "x": 0,
+     "z": 3.7
+    }
+   ]
+  },
+  {
+   "type": "wide_room",
+   "place": "room:mandir",
+   "dur": 2,
+   "text": "Mandir mein pranam kiya.",
+   "crew": [
+    {
+     "char": "dadi",
+     "x": 0,
+     "z": 3.9
+    }
+   ]
+  },
+  {
+   "type": "wide_room",
+   "place": "room:police",
+   "dur": 2,
+   "text": "Police station mein shikayat likhi.",
+   "crew": [
+    {
+     "char": "boss",
+     "x": 0.9,
+     "z": 5.0,
+     "talk": true
+    },
+    {
+     "char": "munafa",
+     "x": -0.6,
+     "z": 3.9
+    }
+   ]
+  },
+  {
+   "type": "wide_room",
+   "place": "room:court",
+   "dur": 2,
+   "text": "Court mein faisla suna.",
+   "crew": [
+    {
+     "char": "seth",
+     "x": 0,
+     "z": 4.9,
+     "talk": true
+    }
+   ]
+  },
+  {
+   "type": "wide_room",
+   "place": "room:car",
+   "dur": 2,
+   "text": "Gaadi mein baat hui.",
+   "crew": [
+    {
+     "char": "munafa",
+     "x": 0.35,
+     "z": 3.6,
+     "sit": true,
+     "talk": true
+    }
+   ]
+  },
+  {
+   "type": "wide_room",
+   "place": "room:village",
+   "dur": 2,
+   "text": "Gaon ke khet ke paas.",
+   "crew": [
+    {
+     "char": "chacha",
+     "x": 0,
+     "z": 3.9
+    }
+   ]
+  },
+  {
+   "type": "phone_chat",
+   "dur": 4,
+   "who": "Maa",
+   "bg": "room:bedroom",
+   "text": "Maa ka message aaya.",
+   "msgs": [
+    {
+     "from": "in",
+     "text": "Beta khaana kha liya?",
+     "at": 0.3
+    },
+    {
+     "from": "out",
+     "text": "Haan maa, abhi kha liya",
+     "at": 1.4
+    },
+    {
+     "from": "in",
+     "text": "Sahi hai, paise bacha ke rakhna",
+     "at": 2.4
+    }
+   ]
+  }
+ ]
+}

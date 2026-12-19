@@ -68,12 +68,14 @@ function drawItem(it,wall,B,Fr){
    case'board':{g+=bq(ZB,it.x0-0.08,it.x1+0.08,it.y0-0.08,it.y1+0.08,'#6b4a2a');g+=bq(ZB,it.x0,it.x1,it.y0,it.y1,'#2f4a3e');for(let k=0;k<4;k++)g+=bq(ZB,it.x0+0.15,it.x0+0.15+(0.5+((k*37)%7)*0.12),it.y1-0.2-k*0.17,it.y1-0.19-k*0.17,'#e8eee8','opacity=".7"');break;}
    case'desk':{g+=box(it.x0,it.x1,0.62,0.7,it.z0,it.z1,it.c);for(const xx of [it.x0+0.05,it.x1-0.09])for(const zz of [it.z0+0.05,it.z1-0.09])g+=box(xx,xx+0.04,0,0.62,zz,zz+0.04,mix(it.c,'#000',0.3));break;}
    case'shelf':{g+=box(it.x0,it.x1,0,it.y1,it.z0,it.z1,it.c);for(let y=0.4;y<it.y1;y+=0.4)g+=bq(it.z0,it.x0+0.04,it.x1-0.04,y,y+0.03,mix(it.c,'#000',0.4));const cs=['#d8503a','#e5a73a','#5a8fc0','#6aa56b','#b8483a'];for(let y=0.03,r=0;y<it.y1-0.3;y+=0.4,r++)for(let x=it.x0+0.08,k=0;x<it.x1-0.15;x+=0.16,k++)g+=bq(it.z0,x,x+0.11,y+0.03,y+0.03+0.18+((k*7+r*3)%4)*0.04,cs[(k+r*2)%5]);break;}
+   default:{if(window.ITEMX&&ITEMX[it.t])g+=ITEMX[it.t](it,ZB);}
   }
   tgt.push(g);
 }
 function room(name,t,opts={}){
   roomCam();const R=ROOMS[name]||ROOMS.living;const B=[],Fr=[];const ZB=RM.ZB,W=RM.W,H=RM.H;let g='';
   g+=`<rect width="720" height="1280" fill="#2a1a10"/>`;
+  if(R.outdoor){g+=R.outdoor(t);if(R.outdoorFront)Fr.push(R.outdoorFront(t));}else{
   g+=fq(H,-W,W,1.3,ZB,R.ceil)+bq(ZB,-W,W,0,H,R.wall)+wq(-W,1.3,ZB,0,H,R.side)+wq(W,1.3,ZB,0,H,mix(R.side,'#000',0.08));
   // wallpaper stripes
   for(let x=-W+0.2;x<W;x+=0.4)g+=bq(ZB,x,x+0.14,0.15,H,mix(R.wall,'#000',0.04));
@@ -82,6 +84,7 @@ function room(name,t,opts={}){
   for(let x=-W;x<=W;x+=0.45){const a=proj(x,0,1.3),b=proj(x,0,ZB);g+=`<line x1="${a[0]}" y1="${a[1]}" x2="${b[0]}" y2="${b[1]}" stroke="${mix(R.floor,'#000',0.28)}" stroke-width="1.6" opacity=".7"/>`;}
   for(let z=1.6;z<ZB;z+=0.9){const a=proj(-W,0,z),b=proj(W,0,z);g+=`<line x1="${a[0]}" y1="${a[1]}" x2="${b[0]}" y2="${b[1]}" stroke="${mix(R.floor,'#000',0.2)}" stroke-width="1.2" opacity=".5"/>`;}
   g+=bq(ZB,-W,W,0,0.14,mix(R.wall,'#4a3020',0.5))+wq(-W,1.3,ZB,0,0.14,mix(R.side,'#4a3020',0.5))+wq(W,1.3,ZB,0,0.14,mix(R.side,'#4a3020',0.5));
+  }
   B.push(g);
   const order=R.items.slice();
   for(const it of order)drawItem(it,R,B,Fr);

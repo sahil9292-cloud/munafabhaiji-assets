@@ -49,3 +49,12 @@ Poses: stand, walk, sit(seatedBody), hold cup, gesture, 3/4 head turn.
 Hands are simple; held kulhad small; full profile characters weak; wide-room person small; no bank/hotel/station/hospital/village rooms yet; no phone chat-screen shot; side walk only as small passing figure.
 ## 8. Next templates to add when a story needs them
 bank, hotel/restaurant, hospital/clinic, railway station/bus stop, village/field, mandir, police station, vehicle interior, phone chat screen, table (eating/meeting).
+
+## NEW PLACES (places.js) -- data-only, no new code per episode
+Rooms: `room:bank hotel hospital station mandir police court car village` (+ earlier living kitchen bedroom chai puja gareeb bachcha dukaan school office hall).
+- Use as `{"type":"wide_room","place":"room:bank","crew":[{char,x,z,talk,sit}]}`. `sit:true` = seated (needs a `table`/`bench` item in front layer, hotel already has one).
+- Item types added (ITEMX): sign table chair bench bars counterwin tokenboard cot door train tree hut well. New room = one ROOMS entry using these.
+- Outdoor presets (`village`, `car`) use `outdoor(t)` + optional `outdoorFront(t)` instead of walls.
+- Phone chat shot: `{"type":"phone_chat","dur":4,"who":"Maa","bg":"room:bedroom","msgs":[{"from":"in|out","text":"..","at":sec}]}` (bubbles pop in at `at`).
+- Sample: templates/T5_places_tour_bank_hotel_hospital_etc.json (one shot per place).
+Known rough spots: tokenboard partly hidden at left, car driver seat is simple, village has few props -- polish when an episode needs it.

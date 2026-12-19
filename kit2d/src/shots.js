@@ -31,7 +31,7 @@ function shotCloseup(s,t,P){
 function CAMX(s){return 360;}
 function crewBody(s,t,zOf){ // s.crew:[{char,x,z,talk,t0,t1,toff,over}] drawn far->near
   const L=s.crew.map(m=>({m,P:getChar(m.char,m.over),Zc:zOf(m,t)})).sort((a,b)=>b.Zc-a.Zc);
-  return L.map(({m,P,Zc})=>walkBody(P,{Zc,Xc:m.x||0,t:t+(m.toff||0),walk:s.walk,talk:m.talk,t0:m.t0,t1:m.t1,stride:s.stride})).join('');
+  return L.map(({m,P,Zc})=>m.sit?seatedBody(P,{Zc,Xc:m.x||0,t:t+(m.toff||0),talk:m.talk,t0:m.t0,t1:m.t1,glance:m.look||0,lean:m.lean||0}):walkBody(P,{Zc,Xc:m.x||0,t:t+(m.toff||0),walk:s.walk,talk:m.talk,t0:m.t0,t1:m.t1,stride:s.stride})).join('');
 }
 function shotGossip(s,t){ // front view: friends sit on a bench at a chai stall on the LEFT sidewalk (camera panned left, road visible on the right)
   const o={time:s.time||'day',speed:0,set:s.set};let g=world(t,o);streetSetup(o);
@@ -112,7 +112,7 @@ window.frame=function(i){
   const P=getChar(s.char||(s.crew&&s.crew[0].char)||'munafa',s.over);let g='';
   seed(1);
   const hand=1.4*Math.sin(t*2.3),hv=1.2*Math.sin(t*3.1);
-  if(s.type==='sb_wide'||s.type==='sb_main'){g=(s.type==='sb_wide'?shotSBWide:shotSBMain)(s,t);if(s.zoom){const fx=s.fx==null?360:s.fx,fy=s.fy==null?560:s.fy,zz=s.zoom;g=`<g transform="translate(360,620) scale(${zz}) translate(${-fx},${-fy})">${g}</g>`;}}else if(s.type==='shadow'){g=shotShadow(s,t);}else if(s.type==='side_street'){g=shotSideStreet(s,t+(s.tshift||0));if(s.zoom){const fx=s.fx==null?200:s.fx,fy=s.fy==null?560:s.fy,zz=s.zoom*(1+0.05*ease(t/s.dur));g=`<g transform="translate(360,620) scale(${zz}) translate(${-fx},${-fy})">${g}</g>`;}}else if(s.type==='gossip'){g=shotGossip(s,t+(s.tshift||0));if(s.zoom){const fx=s.fx==null?170:s.fx,fy=s.fy==null?560:s.fy,zz=s.zoom*(1+0.06*ease(t/s.dur));g=`<g transform="translate(360,620) scale(${zz}) translate(${-fx},${-fy})">${g}</g>`;}}else if(s.type==='closeup')g=shotCloseup(s,t,P);else if(s.type==='walk_street')g=shotWalkStreet(s,t,P);else if(s.type==='wide_room')g=shotWideRoom(s,t,P);
+  if(s.type==='sb_wide'||s.type==='sb_main'){g=(s.type==='sb_wide'?shotSBWide:shotSBMain)(s,t);if(s.zoom){const fx=s.fx==null?360:s.fx,fy=s.fy==null?560:s.fy,zz=s.zoom;g=`<g transform="translate(360,620) scale(${zz}) translate(${-fx},${-fy})">${g}</g>`;}}else if(s.type==='shadow'){g=shotShadow(s,t);}else if(s.type==='side_street'){g=shotSideStreet(s,t+(s.tshift||0));if(s.zoom){const fx=s.fx==null?200:s.fx,fy=s.fy==null?560:s.fy,zz=s.zoom*(1+0.05*ease(t/s.dur));g=`<g transform="translate(360,620) scale(${zz}) translate(${-fx},${-fy})">${g}</g>`;}}else if(s.type==='gossip'){g=shotGossip(s,t+(s.tshift||0));if(s.zoom){const fx=s.fx==null?170:s.fx,fy=s.fy==null?560:s.fy,zz=s.zoom*(1+0.06*ease(t/s.dur));g=`<g transform="translate(360,620) scale(${zz}) translate(${-fx},${-fy})">${g}</g>`;}}else if(s.type==='phone_chat')g=shotPhone(s,t);else if(s.type==='closeup')g=shotCloseup(s,t,P);else if(s.type==='walk_street')g=shotWalkStreet(s,t,P);else if(s.type==='wide_room')g=shotWideRoom(s,t,P);
   document.getElementById('root').innerHTML=`<g transform="translate(${hand},${hv})">${g}</g>`;
   document.getElementById('edge').innerHTML=SCENE.edge===false?'':paperEdge();
   document.getElementById('sub').innerHTML=subtitle(s.text,s.subY||840);
