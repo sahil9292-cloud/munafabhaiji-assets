@@ -13,7 +13,7 @@ Connectors ON rakho: GitHub (push), ElevenLabs (SFX). Zapier (YouTube/Instagram 
 | 2D render (kit2d) | `render2d.yml`: playwright+chromium, `kit2d/render.py`; 10.5 s scene ~106 s | PASS |
 | Audio mix + EP overlay | `tools/mux2d.py` (ffmpeg+PIL): voice tempo/gap, SFX at second, bed, loudnorm -14 LUFS | PASS (-14.3 dB) |
 | MP4 repo mein commit | bot, `video2d/<name>.mp4` + `logs/render2d_<name>.txt` | PASS |
-| YouTube / Instagram upload | Zapier (3D episodes pe chala; 2D pe abhi nahi) | PARTLY: upload path purana, 2D video ke saath abhi test nahi |
+| YouTube / Instagram upload | Zapier | PASS (2D video ke saath bhi test ho gaya) |
 Bug jo mila aur fix hua: bot commit mein "unstaged changes" -> `git pull --rebase --autostash`.
 3D pipeline (Remotion, `render.yml`) alag hai; dono ek dusre ko trigger nahi karte (alag job folders).
 
@@ -54,7 +54,6 @@ Bug jo mila aur fix hua: bot commit mein "unstaged changes" -> `git pull --rebas
 - 2D mein logo pill, safe-area overlays abhi sirf "EP NN" chip + "MunafaBhaiJi" mark.
 - Resolution 720x1280 (1080x1920 chahiye to baad mein).
 - Helper jo voice timing se scene `dur` khud set kare: abhi nahi bana (hand se).
-- 2D video ka Zapier upload abhi test nahi hua.
 - Skill 2 (preflight) baad mein: `docs/PLAN_skill2_preflight_and_workflow.md`.
 - Test sample: `video2d/test2d.mp4` (T4 scene + ep03 voice/SFX/bed + EP overlay).
 
