@@ -1,1 +1,5 @@
-{"scene":"kit2d/templates/T4_home_street_basic.json","name":"test2d"}
+{"scene":"kit2d/templates/T4_home_street_basic.json","name":"test2d",
+ "audio":{"voice":["ep03/voice/l01.mp3","ep03/voice/l02.mp3","ep03/voice/l03.mp3"],"gap":0.25,"tempo":1.15,
+  "sfx":[{"file":"sfx/door_chime.mp3","at":0.5,"db":-14},{"file":"sfx/footsteps_tile.mp3","at":5.0,"db":-16}],
+  "bed":{"file":"sfx/street_amb.mp3","db":-24}},
+ "overlay":{"ep":"03"}}

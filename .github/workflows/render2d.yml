@@ -16,7 +16,7 @@ jobs:
         run: |
           sudo apt-get update -y > /dev/null
           sudo apt-get install -y ffmpeg fonts-noto-core fonts-noto-extra > /dev/null
-          pip install playwright
+          pip install playwright pillow
           playwright install --with-deps chromium
       - name: render 2d scene
         run: |
@@ -26,7 +26,8 @@ jobs:
           SCENE=$(python3 -c "import json;print(json.load(open('$JOB'))['scene'])")
           NAME=$(python3 -c "import json;print(json.load(open('$JOB'))['name'])")
           START=$(date +%s)
-          python3 kit2d/render.py "$SCENE" "video2d/$NAME.mp4" 2>&1 | tee logs/render2d_$NAME.txt
+          python3 kit2d/render.py "$SCENE" "work_silent.mp4" 2>&1 | tee logs/render2d_$NAME.txt
+          python3 tools/mux2d.py "$JOB" work_silent.mp4 "video2d/$NAME.mp4" 2>&1 | tee -a logs/render2d_$NAME.txt
           echo "seconds: $(( $(date +%s) - START ))" | tee -a logs/render2d_$NAME.txt
       - name: commit video and log
         if: always()
