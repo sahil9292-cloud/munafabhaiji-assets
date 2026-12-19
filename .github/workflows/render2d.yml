@@ -35,4 +35,4 @@ jobs:
           git config user.name "munafabhaiji-bot"
           git config user.email "bot@users.noreply.github.com"
           git add video2d logs
-          git diff --cached --quiet || (git commit -m "render2d: video + log" && git pull --rebase -q && git push)
+          git diff --cached --quiet || (git commit -m "render2d: video + log" && git pull --rebase --autostash -q && git push)
