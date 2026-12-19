@@ -21,7 +21,7 @@ Bug jo mila aur fix hua: bot commit mein "unstaged changes" -> `git pull --rebas
 1. **Story/script** (Claude): hook -> beats -> lines. Har line = ek shot. Approval Sahil se.
 2. **Voice job**: `tts_jobs/epNN.json` -> `{"jobs":[{"path":"epNN/voice/l01.mp3","transcript":"<emotion value=\"calm\"/>...","language":"hi"}]}` push -> `tts.yml` mp3 commit kar deta hai. (4 keys rotate, har key 17,000 credits/month.)
 3. **SFX**: ElevenLabs connector se sounds banao (episode ~136 credits, free plan 10,000), phir `sfx_jobs/epNN.json` `{"items":[{"path":"sfx/x.mp3","url":"..."}]}` push -> `fetch_sfx.yml` download. Pehle `sfx/` mein purani sounds dekho (door_chime, street_amb, footsteps_tile... ) -- reuse karo, naya tabhi banao jab zaroori ho.
-4. **Scene JSON** (kit2d): `kit2d/templates/` se nearest template copy karo (T1 chai gossip, T2 group walk, T3 rooms tour, T4 home+street, T5 places: bank/hotel/hospital/station/mandir/police/court/car/village/phone chat). Har shot: `type, place/char/crew, dur, text(subtitle)`. `dur` voice line ki length ke barabar rakho (voice ki seconds `ffprobe` se / tempo 1.15).
+4. **Scene JSON** (kit2d): `kit2d/templates/` se nearest template copy karo (T1 chai gossip, T2 group walk, T3 rooms tour, T4 home+street, T5 places: bank/hotel/hospital/station/mandir/police/court/car/village/phone chat). Har shot: `type, place/char/crew, dur, text(subtitle)`. har shot pe `"line": N` likho aur job mein `"fit": true` do: `tools/fit_scene.py` dur khud set karta hai (neeche UPDATE 2).
 5. **PNG stills pehle**: `python3 kit2d/render.py scene.json out.mp4 30 90 150` (frame numbers) -> PNG -> Sahil check. Sahil PNG se samajhta hai; video tab jab PNG OK.
 6. **Job file** push: `render2d_jobs/<name>.json`:
 ```json
@@ -54,8 +54,6 @@ Bug jo mila aur fix hua: bot commit mein "unstaged changes" -> `git pull --rebas
 ## 5. Abhi baaki / known gaps
 - 2D mein logo pill, safe-area overlays abhi sirf "EP NN" chip + "MunafaBhaiJi" mark.
 - Resolution 720x1280 (1080x1920 chahiye to baad mein).
-- Helper jo voice timing se scene `dur` khud set kare: abhi nahi bana (hand se).
-- Skill 2 (preflight) baad mein: `docs/PLAN_skill2_preflight_and_workflow.md`.
 - Test sample: `video2d/test2d.mp4` (T4 scene + ep03 voice/SFX/bed + EP overlay).
 
 ## 6. File map
@@ -67,3 +65,11 @@ Bug jo mila aur fix hua: bot commit mein "unstaged changes" -> `git pull --rebas
 - `mux2d` sirf `sfx/` ki files tak band nahi tha: job mein repo ka koi bhi audio path chalta hai (sfx, music bed, kuch bhi). Music ke liye `bed` use karo.
 - Fix: `work/` folder git se hata diya (`.gitignore`). Wahi "unstaged changes" error ki jad thi.
 - Test: `test2d.json` mein 4 accents (pop, whoosh, coins, bell) ke saath mix -14.3 LUFS, max -0.1 dB (GitHub par bhi run kiya).
+
+## UPDATE 2026-12-20 (2) -- voice timing helper (fit_scene)
+- `tools/fit_scene.py` ab scene ki `dur` voice timing se khud set karta hai (hand se nahi). Job mein `"fit": true` do.
+- Scene ke har shot mein `"line": N` (voice line number, 1 se) likho; ek line ke multiple shots ho to `"w"` weight (default 1) se lambai batti hai. `dur` likhna zaroori nahi.
+- sfx/hits mein `"at"`/`"t"` ki jagah `{"line":N,"off":sec}` likho: sound us voice line ke shuru se `off` second baad lagegi.
+- Aakhri shot mein `audio.tail` (default 1.0 s) jud jata hai. Line ki lambai = mp3 length / tempo + gap.
+- Workflow ab latest *badli hui* job file uthata hai (alphabet ka aakhri nahi), to `z_` naam ki trick ki zaroorat nahi.
+- Demo: `render2d_jobs/fitdemo.json` + `kit2d/scenes/fit_demo.json`.

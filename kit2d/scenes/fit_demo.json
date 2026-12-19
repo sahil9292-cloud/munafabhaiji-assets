@@ -1,0 +1,49 @@
+{
+ "fps": 30,
+ "edge": true,
+ "mark": "MunafaBhaiJi",
+ "shots": [
+  {
+   "type": "wide_room",
+   "place": "room:bank",
+   "line": 1,
+   "w": 1,
+   "text": "Bank mein line thi.",
+   "crew": [
+    {
+     "char": "munafa",
+     "x": -0.6,
+     "z": 3.9
+    }
+   ]
+  },
+  {
+   "type": "wide_room",
+   "place": "room:court",
+   "line": 1,
+   "w": 2,
+   "text": "Phir court gaye.",
+   "crew": [
+    {
+     "char": "seth",
+     "x": 0,
+     "z": 4.9,
+     "talk": true
+    }
+   ]
+  },
+  {
+   "type": "wide_room",
+   "place": "room:mandir",
+   "line": 2,
+   "text": "Mandir mein pranam.",
+   "crew": [
+    {
+     "char": "dadi",
+     "x": 0,
+     "z": 3.9
+    }
+   ]
+  }
+ ]
+}

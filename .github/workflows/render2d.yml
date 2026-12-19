@@ -12,6 +12,8 @@ jobs:
     timeout-minutes: 60
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
       - name: deps
         run: |
           sudo apt-get update -y > /dev/null
@@ -22,11 +24,19 @@ jobs:
         run: |
           mkdir -p logs video2d
           set -o pipefail
-          JOB=$(ls render2d_jobs/*.json | tail -1)
+          mkdir -p work
+          JOB=$(git diff --name-only HEAD~1 HEAD -- render2d_jobs | tail -1)
+          [ -z "$JOB" ] && JOB=$(ls render2d_jobs/*.json | tail -1)
+          echo "job: $JOB" | tee logs/render2d_job.txt
           SCENE=$(python3 -c "import json;print(json.load(open('$JOB'))['scene'])")
           NAME=$(python3 -c "import json;print(json.load(open('$JOB'))['name'])")
+          FIT=$(python3 -c "import json;print(int(bool(json.load(open('$JOB')).get('fit'))))")
+          if [ "$FIT" = "1" ]; then
+            python3 tools/fit_scene.py "$JOB" work/scene_fit.json work/job_fit.json 2>&1 | tee logs/render2d_$NAME.txt
+            SCENE=work/scene_fit.json; JOB=work/job_fit.json
+          fi
           START=$(date +%s)
-          python3 kit2d/render.py "$SCENE" "work_silent.mp4" 2>&1 | tee logs/render2d_$NAME.txt
+          python3 kit2d/render.py "$SCENE" "work_silent.mp4" 2>&1 | tee -a logs/render2d_$NAME.txt
           python3 tools/mux2d.py "$JOB" work_silent.mp4 "video2d/$NAME.mp4" 2>&1 | tee -a logs/render2d_$NAME.txt
           echo "seconds: $(( $(date +%s) - START ))" | tee -a logs/render2d_$NAME.txt
       - name: commit video and log
