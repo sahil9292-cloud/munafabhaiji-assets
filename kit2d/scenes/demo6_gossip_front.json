@@ -1,0 +1,117 @@
+{
+ "fps": 30,
+ "edge": true,
+ "mark": "MunafaBhaiJi",
+ "shots": [
+  {
+   "type": "gossip",
+   "dur": 2.4,
+   "text": "Teeno dost roz yahin chai peete the.",
+   "friends": [
+    {
+     "char": "chacha",
+     "toff": 0
+    },
+    {
+     "char": "seth",
+     "toff": 0.4
+    },
+    {
+     "char": "yuva",
+     "toff": 0.8
+    }
+   ],
+   "time": "day",
+   "set": "food",
+   "noWalker": true
+  },
+  {
+   "type": "shadow",
+   "dur": 2.2,
+   "time": "dusk",
+   "set": "food",
+   "text": ""
+  },
+  {
+   "type": "walk_street",
+   "char": "munafa",
+   "dur": 2.4,
+   "time": "day",
+   "set": "food",
+   "text": "Munafa kaam par ja raha tha."
+  },
+  {
+   "type": "gossip",
+   "dur": 1.8,
+   "zoom": 1.9,
+   "fx": 300,
+   "fy": 500,
+   "text": "",
+   "friends": [
+    {
+     "char": "chacha",
+     "toff": 0,
+     "look": -3.5
+    },
+    {
+     "char": "seth",
+     "toff": 0.4,
+     "look": -3.5
+    },
+    {
+     "char": "yuva",
+     "toff": 0.8,
+     "look": -3.5
+    }
+   ],
+   "time": "day",
+   "set": "food",
+   "noWalker": true
+  },
+  {
+   "type": "gossip",
+   "dur": 2.6,
+   "zoom": 1.9,
+   "fx": 300,
+   "fy": 500,
+   "text": "Dekho, phir kaam pe nikal gaya.",
+   "friends": [
+    {
+     "char": "chacha",
+     "toff": 0,
+     "talk": true,
+     "t0": 0.15,
+     "t1": 9
+    },
+    {
+     "char": "seth",
+     "toff": 0.4
+    },
+    {
+     "char": "yuva",
+     "toff": 0.8
+    }
+   ],
+   "time": "day",
+   "set": "food",
+   "noWalker": true
+  },
+  {
+   "type": "shadow",
+   "dur": 1.8,
+   "tshift": 2.2,
+   "time": "dusk",
+   "set": "food",
+   "text": ""
+  },
+  {
+   "type": "closeup",
+   "char": "munafa",
+   "place": "street",
+   "time": "day",
+   "dur": 2.2,
+   "talk": false,
+   "text": "Munafa ko sab pata tha, bas chup chaap chalta raha."
+  }
+ ]
+}

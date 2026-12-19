@@ -180,7 +180,7 @@ function world(t,opts={}){
   const D=(opts.speed||1.2)*t; let o='';
   streetSetup(opts);
   // sky + sun at vanishing point
-  o+=`<rect width="720" height="1280" fill="url(#${STREET.pal.sky})"/>`;
+  o+=`<rect x="-900" width="2520" height="1280" fill="url(#${STREET.pal.sky})"/>`;
   if(STREET.pal.sun)o+=`<circle cx="360" cy="${HZ-30}" r="260" fill="url(#sunG)" opacity=".9"/>`;
   if(STREET.pal.stars){seed(5);for(let i=0;i<40;i++)o+=`<circle cx="${rnd()*720}" cy="${rnd()*330}" r="${0.8+rnd()*1.4}" fill="#fff" opacity="${(0.4+rnd()*0.6).toFixed(2)}"/>`;o+=`<circle cx="560" cy="150" r="34" fill="#f4efd8"/><circle cx="572" cy="142" r="30" fill="#24306a"/>`;}
   seed(3); for(let i=0;i<5;i++){ const cx=(i*260-t*6+720*2)%1100-190, cy=130+i*52; o+=`<g opacity=".45" fill="#ffe0cc"><ellipse cx="${cx}" cy="${cy}" rx="120" ry="20"/><ellipse cx="${cx+50}" cy="${cy-12}" rx="70" ry="20"/></g>`; }

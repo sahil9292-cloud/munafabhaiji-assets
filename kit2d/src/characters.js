@@ -65,9 +65,12 @@ function hairSVG(P){
 function headFront(P,ex){
   const SK=P.skin,SD=P.skinD,SDD=P.skinDD,SL=P.skinL;const {blink:op,talk,brow,glance}=ex;
   const face='M0,-150 C70,-150 108,-95 106,-20 C105,50 85,120 40,150 C20,162 -20,162 -40,150 C-85,120 -105,50 -106,-20 C-108,-95 -70,-150 0,-150 Z';
-  const H=hairSVG(P);let c=H.back;
-  for(const s of [-1,1]){c+=`<ellipse cx="${s*108}" cy="12" rx="19" ry="38" fill="${s<0?SK:SD}"/><ellipse cx="${s*110}" cy="14" rx="9" ry="22" fill="${SDD}" opacity=".5"/>`;if(P.earrings)c+=`<circle cx="${s*109}" cy="56" r="9" fill="${P.earrings}" stroke="${mix(P.earrings,'#000',.35)}" stroke-width="2"/>`;}
+  const H=hairSVG(P);const TN0=(P.turn||0)*12;let c=`<g transform="translate(${TN0},0)">${H.back}</g>`;
+  const TN=P.turn||0;for(const s of [-1,1]){if(Math.abs(TN)>0.3&&Math.sign(TN)===s)continue;c+=`<ellipse cx="${s*108}" cy="12" rx="19" ry="38" fill="${s<0?SK:SD}"/><ellipse cx="${s*110}" cy="14" rx="9" ry="22" fill="${SDD}" opacity=".5"/>`;if(P.earrings)c+=`<circle cx="${s*109}" cy="56" r="9" fill="${P.earrings}" stroke="${mix(P.earrings,'#000',.35)}" stroke-width="2"/>`;}
+  const AT=Math.abs(TN);c+=`<g transform="translate(${TN*24},0) scale(${1-0.17*AT},1)">`;
+  if(AT>0.25)c+=`<path d="M${TN*96},-12 C${TN*(96+34*AT)},14 ${TN*(96+30*AT)},36 ${TN*92},50 L${TN*80},30Z" fill="${SK}" stroke="${mix(SK,'#2a140a',.55)}" stroke-width="5" stroke-linejoin="round"/>`;
   c+=`<path d="${face}" fill="${SK}" stroke="${mix(SK,'#2a140a',.55)}" stroke-width="5"/><g clip-path="url(#faceClip)"><rect x="-120" y="-160" width="240" height="330" fill="url(#faceShade)"/><rect x="-120" y="-160" width="240" height="90" fill="url(#foreheadSh)"/><path d="M-100,60 Q-60,150 0,160 Q60,150 100,60 Q70,125 0,138 Q-70,125 -100,60Z" fill="${SDD}" opacity=".5"/><ellipse cx="-48" cy="-60" rx="38" ry="22" fill="${SL}" opacity=".35"/></g>`;
+  c+=`<g transform="translate(${TN*34},0)">`;
   c+=`<ellipse cx="-64" cy="52" rx="34" ry="22" fill="url(#blush)"/><ellipse cx="64" cy="52" rx="34" ry="22" fill="url(#blush)"/>`;
   const bw=P.brow?P.brow.w:1,ba=P.brow?P.brow.arch:0;
   for(const s of [-1,1]){const ex_=s*44,ey=-14;
@@ -90,7 +93,8 @@ function headFront(P,ex){
   c+=`<path d="M-62,110 C-40,150 40,150 62,110 C50,130 -50,130 -62,110Z" fill="${P.hair.c}" opacity="${P.beard?.55:.14}"/>`;
   if(P.beard)c+=`<path d="M-70,70 C-60,130 -30,150 0,152 C30,150 60,130 70,70 C60,100 30,120 0,122 C-30,120 -60,100 -70,70Z" fill="${P.hair.c}" opacity=".85"/>`;
   c+=`<path d="M-58,60 C-62,80 -54,96 -44,104" stroke="${SDD}" stroke-width="2.4" fill="none" opacity=".4"/><path d="M58,60 C62,80 54,96 44,104" stroke="${SDD}" stroke-width="2.4" fill="none" opacity=".4"/>`;
-  c+=H.front;
+  c+=`</g></g>`;
+  c+=`<g transform="translate(${TN0},0)">${H.front}</g>`;
   return c;
 }
 
