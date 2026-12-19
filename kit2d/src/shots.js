@@ -29,7 +29,12 @@ function shotCloseup(s,t,P){
   return o+c;
 }
 function CAMX(s){return 360;}
+function crewBody(s,t,zOf){ // s.crew:[{char,x,z,talk,t0,t1,toff,over}] drawn far->near
+  const L=s.crew.map(m=>({m,P:getChar(m.char,m.over),Zc:zOf(m,t)})).sort((a,b)=>b.Zc-a.Zc);
+  return L.map(({m,P,Zc})=>walkBody(P,{Zc,Xc:m.x||0,t:t+(m.toff||0),walk:s.walk,talk:m.talk,t0:m.t0,t1:m.t1,stride:s.stride})).join('');
+}
 function shotWalkStreet(s,t,P){
+  if(s.crew){const o={time:s.time||'dusk',speed:s.speed||1.2,set:s.set};return world(t,o)+crewBody({...s,walk:true},t,(m)=>(m.z||5.6)-(s.approach==null?0.24:s.approach)*t);}
   const o={time:s.time||'dusk',speed:s.speed||1.2,set:s.set,shopsL:s.shopsL,shopsR:s.shopsR};
   const bg=world(t,o);
   const Zc=(s.z0||5.6)-(s.approach==null?0.24:s.approach)*t,Xc=s.x==null?-0.75:s.x;
@@ -37,6 +42,7 @@ function shotWalkStreet(s,t,P){
 }
 function shotWideRoom(s,t,P){
   const place=s.place||'room:living';const R=bgPlace(place,t,{});roomCam();
+  if(s.crew){const dl=1+(s.push==null?0.05:s.push)*ease(t/s.dur);return `<g transform="translate(360,560) scale(${dl}) translate(-360,-560)">${R.back}${crewBody({...s,walk:false},t,(m)=>m.z||3.7)}${R.front}</g>`;}
   const Zc=s.z||3.7,Xc=s.x==null?0:s.x;
   const body=walkBody(P,{Zc,Xc,t,walk:s.stand==='walk',talk:s.talk,t0:s.t0,t1:s.t1});
   const dolly=1+(s.push==null?0.05:s.push)*ease(t/s.dur);
@@ -46,7 +52,7 @@ function shotWideRoom(s,t,P){
 window.KIT={buildScene,get total(){return TOTAL;}};
 window.frame=function(i){
   const fps=SCENE.fps||30;const sh=SHOTS.find(x=>i>=x.f0&&i<x.f1)||SHOTS[SHOTS.length-1];const s=sh.s;const t=(i-sh.f0)/fps;
-  const P=getChar(s.char||'munafa',s.over);let g='';
+  const P=getChar(s.char||(s.crew&&s.crew[0].char)||'munafa',s.over);let g='';
   seed(1);
   const hand=1.4*Math.sin(t*2.3),hv=1.2*Math.sin(t*3.1);
   if(s.type==='closeup')g=shotCloseup(s,t,P);else if(s.type==='walk_street')g=shotWalkStreet(s,t,P);else if(s.type==='wide_room')g=shotWideRoom(s,t,P);

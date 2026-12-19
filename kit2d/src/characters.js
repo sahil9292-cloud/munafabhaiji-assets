@@ -135,6 +135,20 @@ function closeupProp(P,kind,t){
 }
 
 /* ---------------- full body facing camera (walk / stand) ---------------- */
+
+/* relaxed hand: palm + 4 separate fingers + thumb, outlined. unit u=hs, wrist at y=-0.05 */
+function handSVG(P,x,y,u,side){
+  const sk=P.skin,ol=P.skinDD,cap=(x1,y1,x2,y2,w)=>`<line x1="${x1*u}" y1="${y1*u}" x2="${x2*u}" y2="${y2*u}" stroke-width="${w*u}" stroke-linecap="round"`;
+  let o='';const fx=[-0.03,-0.01,0.01,0.03],fl=[0.05,0.062,0.058,0.044];
+  const th=[[-side*0.036,-0.03],[-side*0.052,0.022]];
+  o+=cap(th[0][0],th[0][1],th[1][0],th[1][1],0.024)+` stroke="${ol}"/>`;
+  for(let k=0;k<4;k++){const sx=side*0.0015*k;o+=cap(fx[k],0.02,fx[k]+sx,0.02+fl[k],0.02+0.008)+` stroke="${ol}"/>`;}
+  o+=`<path d="M-0.04,-0.05 L0.04,-0.05 Q0.048,-0.005 0.043,0.03 Q0,0.04 -0.043,0.03 Q-0.048,-0.005 -0.04,-0.05Z" fill="${ol}"/>`;
+  for(let k=0;k<4;k++){const sx=side*0.0015*k;o+=cap(fx[k],0.02,fx[k]+sx,0.02+fl[k],0.02)+` stroke="${sk}"/>`;}
+  o+=cap(th[0][0],th[0][1],th[1][0],th[1][1],0.016)+` stroke="${sk}"/>`;
+  o+=`<path d="M-0.037,-0.05 L0.037,-0.05 Q0.044,-0.005 0.04,0.027 Q0,0.036 -0.04,0.027 Q-0.044,-0.005 -0.037,-0.05Z" fill="${sk}"/>`;
+  return `<g transform="translate(${x},${y})">${o}</g>`;
+}
 const TCYC=0.95,STANCE=0.62;
 function footRel(p,STR){p=((p%1)+1)%1;if(p<STANCE){const u=p/STANCE;return[-STR+2*STR*u,0];}const u=(p-STANCE)/(1-STANCE),e=ease(u);return[STR-2*STR*e,Math.sin(u*Math.PI)*0.13];}
 function walkBody(P,o){
@@ -179,10 +193,12 @@ function walkBody(P,o){
     const up=[-Math.sin(swv)*0.3*sc,(1.42-Math.cos(swv)*0.3)*sc];const bend=walk?0.35+0.55*Math.max(0,-Math.sin(p*Math.PI*2+0.4)):0.25;const a2=swv-bend;const fo=[up[0]-Math.sin(a2)*0.27*sc,up[1]-Math.cos(a2)*0.27*sc];
     const P0=loc(side*0.25,1.42),P1=proj(Xc+side*0.29*sc,up[1],Zc+up[0]),P2=proj(Xc+side*0.3*sc,fo[1],Zc+fo[0]);const zup=Zc+up[0],zfo=Zc+fo[0];
     const sleeve=T.type==='saree'||T.type==='frock'||T.type==='tee'?T.c:T.c;const longS=(T.type==='kurta'||T.type==='saree');
-    g+=`<path d="${limbP([P0,P1],[0.12*sc*F/Zc,0.105*sc*F/zup])}" fill="${mix(sleeve,'#000',.08)}" stroke="${mix(sleeve,'#000',.6)}" stroke-width="${0.009*sc*F/Zc}" stroke-linejoin="round"/><path d="${limbP([P1,P2],[0.095*sc*F/zup,0.07*sc*F/zfo])}" fill="${longS&&T.type==='kurta'?mix(sleeve,'#000',.08):P.skin}" stroke="${longS&&T.type==='kurta'?mix(sleeve,'#000',.6):P.skinDD}" stroke-width="${0.009*sc*F/Zc}" stroke-linejoin="round"/>`;
+    {const w1=0.105*sc*F/zup,w2=0.078*sc*F/zfo,ow=0.011*sc*F/Zc,sl=mix(sleeve,'#000',.08),fc=(longS&&T.type==='kurta')?sl:P.skin,fo2=(longS&&T.type==='kurta')?mix(sleeve,'#000',.6):P.skinDD,so=mix(sleeve,'#000',.6);
+     const ln=(A,B,w,c)=>`<line x1="${A[0]}" y1="${A[1]}" x2="${B[0]}" y2="${B[1]}" stroke="${c}" stroke-width="${w}" stroke-linecap="round"/>`;
+     g+=ln(P0,P1,w1+ow,so)+ln(P1,P2,w2+ow,fo2)+ln(P0,P1,w1,sl)+ln(P1,P2,w2,fc);}
     if(P.bangles&&side>0)g+=`<ellipse cx="${P2[0]}" cy="${P2[1]}" rx="${0.05*sc*F/zfo}" ry="${0.014*sc*F/zfo}" fill="${P.bangles}"/>`;
-    const hs=F/zfo*sc,ps=P2[1]+0.045*hs;
-    g+=`<g transform="translate(${P2[0]},${ps})"><path d="M${-0.045*hs},${-0.05*hs} Q${-0.058*hs},${0.05*hs} ${-0.028*hs},${0.092*hs} Q0,${0.108*hs} ${0.028*hs},${0.092*hs} Q${0.058*hs},${0.05*hs} ${0.045*hs},${-0.05*hs}Z" fill="${P.skin}" stroke="${P.skinDD}" stroke-width="${0.006*hs}"/><ellipse cx="${side*0.052*hs}" cy="${-0.005*hs}" rx="${0.02*hs}" ry="${0.045*hs}" transform="rotate(${side*22} ${side*0.052*hs} ${-0.005*hs})" fill="${P.skin}" stroke="${P.skinDD}" stroke-width="${0.005*hs}"/></g>`;
+    const hs=F/zfo*sc,ps=P2[1]+0.012*hs;
+    g+=handSVG(P,P2[0],ps,hs*1.25,side);
   }
   // head
   const hc=loc(0,1.8),hsz=0.45*P.headScale*sc*F/Zc/310,tilt=walk?Math.sin(ph*Math.PI*2)*1.4:Math.sin(t*0.9)*0.8;
