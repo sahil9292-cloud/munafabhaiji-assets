@@ -15,6 +15,18 @@ const PRESETS={
   bachchi:{skin:'#b98860',hair:{style:'pigtails',c:'#1c1512'},bindi:'#d4402e',earrings:'#e6b43c',lip:'#b0584a',top:{type:'frock',c:'#d85a8a'},bottom:{type:'dress',c:'#d85a8a'},shoe:'#c8402e',height:1.15,headScale:1.18,brow:{w:.7,arch:5}},
   dukaandar:{skin:'#a8734c',hair:{style:'short',c:'#2a211c'},stache:'#2a211c',beard:true,top:{type:'shirt',c:'#6aa56b'},bottom:{type:'pants',c:'#3a3f5c'},shoe:'#2b1d17',height:1.7,apron:'#f4efe0'}
 };
+
+Object.assign(PRESETS,{
+  chacha:{skin:'#a06c48',hair:{style:'short',c:'#2a211c',},stache:'#2a211c',top:{type:'kurta',c:'#5f8f9a'},bottom:{type:'pants',c:'#e8e0cc'},shoe:'#4a3a2e',height:1.68,faceW:1.04},
+  dadi:{skin:'#a8734c',hair:{style:'bun',c:'#e2ded6'},specs:true,bindi:'#b8362a',lip:'#9a5a48',brow:{w:.8,arch:3},browC:'#c8c4bc',top:{type:'saree',c:'#6a4a8a',saree:'#d8cfe6',border:'#6a4a8a'},bottom:{type:'dress',c:'#d8cfe6'},shoe:'#6a4a3a',height:1.5,faceW:.98,bangles:'#d8d4cc'},
+  seth:{skin:'#b58a62',hair:{style:'bald',c:'#2a211c'},stache:'#2a211c',top:{type:'kurta',c:'#e4b448'},bottom:{type:'pants',c:'#f2ead8'},shoe:'#3a2a20',height:1.68,faceW:1.1,headScale:1.04},
+  teacher:{skin:'#b8845c',hair:{style:'bun',c:'#1c1512'},specs:true,bindi:'#2a2a6a',earrings:'#e6b43c',lip:'#a8463c',brow:{w:.85,arch:5},top:{type:'saree',c:'#2f7a5a',saree:'#4a9a72',border:'#e8d8a0'},bottom:{type:'dress',c:'#4a9a72'},shoe:'#3a2a20',height:1.62,faceW:.95,bangles:'#e6b43c'},
+  bhabhi:{skin:'#c09068',hair:{style:'bun',c:'#1c1512'},bindi:'#c8302e',earrings:'#e6b43c',lip:'#b0463c',brow:{w:.8,arch:6},top:{type:'saree',c:'#d8742a',saree:'#e89a3a',border:'#8a2f2a'},bottom:{type:'dress',c:'#e89a3a'},shoe:'#6a4a3a',height:1.6,faceW:.95,bangles:'#e6b43c'},
+  yuva:{skin:'#b58058',hair:{style:'spiky',c:'#241a16'},top:{type:'tee',c:'#c8402e'},bottom:{type:'pants',c:'#2a2f48'},shoe:'#f0ead8',height:1.74},
+  chhotu:{skin:'#b98860',hair:{style:'short',c:'#1c1512'},top:{type:'tee',c:'#3a78c0'},bottom:{type:'pants',c:'#d8cfa8'},shoe:'#c8402e',height:1.2,headScale:1.16,faceW:.98,brow:{w:.7,arch:3}},
+  delivery:{skin:'#a8734c',hair:{style:'cap',c:'#e0702a'},top:{type:'tee',c:'#e0702a'},bottom:{type:'pants',c:'#2a2f48'},shoe:'#2b1d17',height:1.7},
+  boss:{skin:'#c09068',hair:{style:'short',c:'#1c1512'},specs:true,top:{type:'shirt',c:'#dfe6ee'},bottom:{type:'pants',c:'#2a2f48'},shoe:'#1c1612',height:1.74}
+});
 function finalize(P){
   const f=Object.assign({},P);
   f.skinD=mix(f.skin,'#4a2a16',.25);f.skinDD=mix(f.skin,'#2a140a',.45);f.skinL=mix(f.skin,'#ffffff',.2);
@@ -85,7 +97,7 @@ function headFront(P,ex){
 /* ---------------- close-up torso (abs coords, centre x=345) ---------------- */
 function closeupBody(P,t,o={}){
   const CX=345,T=P.top,breathe=Math.sin(t*2*Math.PI*0.3),bs=1+breathe*0.006;let c='';
-  c+=`<g transform="translate(${CX},1000) scale(1,${bs}) translate(${-CX},-1000)">`;
+  c+=`<g transform="translate(${CX},1000) scale(0.8,${bs}) translate(${-CX},-1000)">`;
   const base=T.type==='saree'?T.c:T.c;
   c+=`<path d="M${CX-320},1280 L${CX-320},840 C${CX-310},735 ${CX-190},690 ${CX-60},672 L${CX},740 L${CX+60},672 C${CX+190},690 ${CX+310},735 ${CX+320},840 L${CX+320},1280 Z" fill="${base}"/>`;
   c+=`<path d="M${CX+60},672 C${CX+190},690 ${CX+310},735 ${CX+320},840 L${CX+320},1280 L${CX+150},1280 C${CX+190},1050 ${CX+170},820 ${CX+60},672Z" fill="${T.d}" opacity=".55"/>`;
@@ -101,21 +113,24 @@ function closeupBody(P,t,o={}){
       for(let k=0;k<6;k++)c+=`<path d="M${CX+20+k*34},${930+k*40} Q${CX+10+k*34},1100 ${CX-30+k*40},1280" stroke="${T.d}" stroke-width="3" fill="none" opacity=".35"/>`;}
     c+=`<path d="M${CX-60},700 Q${CX},790 ${CX+60},700" stroke="${P.bangles||'#e6b43c'}" stroke-width="5" fill="none" opacity=".9"/>`;}
   c+=`</g>`;
+  // hanging sleeves so the silhouette reads as arms, not a box
+  const sl=(sx)=>`<path d="${limbP([[CX+sx*178,770],[CX+sx*238,920],[CX+sx*232,1280]],[104,96,92])}" fill="${T.c}" stroke="${T.d}" stroke-width="3"/>`;
+  c+=sl(-1);if(!o.prop)c+=sl(1);
   // neck
   c=`<path d="M${CX-52},590 L${CX-48},690 Q${CX},730 ${CX+48},690 L${CX+52},590 Z" fill="${P.skinD}"/><ellipse cx="${CX}" cy="625" rx="70" ry="28" fill="${P.skinDD}" opacity=".55" filter="url(#b6)"/>`+c;
   return c;
 }
 function closeupProp(P,kind,t){
   if(!kind||kind==='none')return'';let g='';const T=P.top;
-  // arm
-  g+=`<path d="${limbP([[395,690],[470,820],[505,760]],[100,84,64])}" fill="${T.c}"/><path d="${limbP([[395,690],[470,820]],[100,84])}" fill="${T.c}"/>`;
-  g+=`<g transform="translate(505,760)">`;
+  // arm (upper arm from shoulder, forearm raised so the held object is visible beside the face)
+  g+=`<path d="${limbP([[560,700],[600,880],[548,790]],[96,84,66])}" fill="${T.c}"/>`;
+  g+=`<g transform="translate(548,800) scale(1.55)">`;
   if(kind==='kulhad')g+=`<path d="M-34,-60 L34,-60 L26,10 Q0,20 -26,10 Z" fill="#a8532e"/><path d="M-34,-60 L34,-60 L31,-40 L-31,-40Z" fill="#c8704a"/><ellipse cx="0" cy="-60" rx="34" ry="9" fill="#6b3018"/><ellipse cx="0" cy="-60" rx="28" ry="6" fill="#d9a05a"/>`;
   if(kind==='phone')g+=`<rect x="-30" y="-96" width="60" height="104" rx="9" fill="#1a1a22" stroke="#4a4a5a" stroke-width="3"/><rect x="-25" y="-90" width="50" height="92" rx="5" fill="#8fb4d8"/><path d="M-22,-86 L10,-86 L-10,0 L-22,0Z" fill="#fff" opacity=".18"/>`;
   g+=`<path d="M-40,-8 C-44,14 -30,36 -6,40 C16,42 38,30 40,6 C42,-8 36,-14 30,-10 L-36,-14Z" fill="${P.skin}"/>`;
   for(let k=0;k<4;k++)g+=`<path d="M${-30+k*20},-14 Q${-32+k*20},14 ${-26+k*20},26" stroke="${P.skinDD}" stroke-width="2.4" fill="none" opacity=".6" stroke-linecap="round"/>`;
   g+=`<ellipse cx="44" cy="12" rx="11" ry="22" transform="rotate(-18 44 12)" fill="${P.skin}"/></g>`;
-  if(kind==='kulhad')for(let k=0;k<3;k++){const ph=(t*0.55+k*0.33)%1;const x=505+(k-1)*14+Math.sin(ph*9+k)*8,y=690-ph*110;g+=`<ellipse cx="${x}" cy="${y}" rx="${9+ph*7}" ry="${13+ph*8}" fill="#fff" opacity="${(0.4*(1-ph)).toFixed(3)}" filter="url(#b6)"/>`;}
+  if(kind==='kulhad')for(let k=0;k<3;k++){const ph=(t*0.55+k*0.33)%1;const x=548+(k-1)*20+Math.sin(ph*9+k)*10,y=640-ph*120;g+=`<ellipse cx="${x}" cy="${y}" rx="${9+ph*7}" ry="${13+ph*8}" fill="#fff" opacity="${(0.4*(1-ph)).toFixed(3)}" filter="url(#b6)"/>`;}
   return g;
 }
 

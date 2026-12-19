@@ -1,0 +1,76 @@
+{
+ "fps": 30,
+ "shots": [
+  {
+   "type": "wide_room",
+   "char": "dadi",
+   "place": "room:puja",
+   "dur": 2,
+   "text": "Pehle bhagwan ko pranam karo.",
+   "talk": true,
+   "stand": "stand"
+  },
+  {
+   "type": "closeup",
+   "char": "teacher",
+   "place": "room:school",
+   "dur": 2,
+   "text": "Aaj ka sabak yaad rakhna.",
+   "talk": true
+  },
+  {
+   "type": "closeup",
+   "char": "seth",
+   "place": "room:dukaan",
+   "dur": 2,
+   "text": "Udhaar band hai.",
+   "talk": true
+  },
+  {
+   "type": "wide_room",
+   "char": "chhotu",
+   "place": "room:bachcha",
+   "dur": 2,
+   "text": "Mummy, homework ho gaya!",
+   "talk": true,
+   "stand": "stand"
+  },
+  {
+   "type": "closeup",
+   "char": "boss",
+   "place": "room:office",
+   "dur": 2,
+   "text": "Report kal tak chahiye.",
+   "talk": true
+  },
+  {
+   "type": "wide_room",
+   "char": "chacha",
+   "place": "room:gareeb",
+   "dur": 2,
+   "text": "Chacha ka ghar, chhota sa.",
+   "talk": true,
+   "stand": "stand"
+  },
+  {
+   "type": "walk_street",
+   "char": "bhabhi",
+   "time": "day",
+   "set": "bazaar",
+   "dur": 2,
+   "text": "Bazaar mein bheed hai.",
+   "talk": true
+  },
+  {
+   "type": "walk_street",
+   "char": "yuva",
+   "time": "night",
+   "set": "food",
+   "dur": 2,
+   "text": "Raat ka khana bahar.",
+   "talk": true
+  }
+ ],
+ "edge": true,
+ "mark": "MunafaBhaiJi"
+}

@@ -13,8 +13,9 @@ Flat-2D, one-point-perspective Indian-home/street look. Episode = one short scen
       {"type":"walk_street","char":"munafa","pal":"dusk","dur":3,"say":"..."}]}
 
 ## Library
-- characters (src/characters.js PRESETS): munafa, maa, beta, dada, bachchi, dukaandar. Override: "over":{...}
-- rooms (src/rooms.js ROOMS): living, kitchen, bedroom, chai
+- characters (PRESETS): munafa, maa, beta, dada, bachchi, dukaandar, chacha, dadi, seth, teacher, bhabhi, yuva, chhotu, delivery, boss. Override: "over":{...}
+- rooms (ROOMS): living, kitchen, bedroom, chai, puja, gareeb, bachcha, dukaan, school, office, hall
+- street sets ("set" in walk_street): default, bazaar, colony, food (+ "time": dusk|day|night)
 - props: kulhad, phone
 - street palettes: dusk, day, night
 - shots (src/shots.js): closeup, wide_room, walk_street
@@ -23,6 +24,9 @@ Flat-2D, one-point-perspective Indian-home/street look. Episode = one short scen
 - Character: add entry in PRESETS (colors, hair, outfit).
 - Room: add preset in ROOMS using item list (window, clock, frame, sofa, bed, rug, lamp...).
 - Shot type: add function in shots.js and register in buildScene.
+
+Sample scenes: scenes/demo.json, scenes/demo2.json (all new rooms/characters). Subtitle field is "text", set "talk":true for mouth movement, "prop":"kulhad|phone".
+Plan/preflight notes: ../docs/PLAN_skill2_preflight_and_workflow.md
 
 ## Known to improve
 subtitle/feet overlap at end of walk, hanging boards flat, hand shapes, wide_room character small, side-view walk, phone chat-screen insert.

@@ -22,23 +22,22 @@ function shotCloseup(s,t,P){
   let o=`<g transform="translate(${CAMX(s)},${620}) scale(${push*zoom}) translate(${-fx},${-fy})" filter="url(#bdof)">${R.back}</g>`;
   const ex=expr(t,{talk:s.talk,t0:s.t0,t1:s.t1});const CX=345,sway=Math.sin(t*1.1)*3,tilt=Math.sin(t*0.9)*1.1+0.6,headY=450-Math.sin(t*2*Math.PI*0.3)*2.5;
   let c=`<g transform="translate(${CX},610) scale(${cs}) translate(${-CX},-610)">`;
+  c+=closeupBody(P,t,{prop:s.prop&&s.prop!=='none'});
   c+=closeupProp(P,s.prop,t);
-  c+=closeupBody(P,t);
   c+=`<g transform="translate(${CX+sway},${headY}) rotate(${tilt}) scale(${P.faceW*P.headScale},${P.headScale})">${headFront(P,ex)}</g>`;
-  if(s.prop&&s.prop!=='none'){/* re-draw hand in front */c+=closeupProp(P,s.prop,t).replace(/<path d="M[^"]*" fill="[^"]*"\/><path d="M[^"]*" fill="[^"]*"\/>/,'');}
   c+='</g>';
   return o+c;
 }
 function CAMX(s){return 360;}
 function shotWalkStreet(s,t,P){
-  const o={time:s.time||'dusk',speed:s.speed||1.2,shopsL:s.shopsL,shopsR:s.shopsR};
+  const o={time:s.time||'dusk',speed:s.speed||1.2,set:s.set,shopsL:s.shopsL,shopsR:s.shopsR};
   const bg=world(t,o);
   const Zc=(s.z0||5.6)-(s.approach==null?0.24:s.approach)*t,Xc=s.x==null?-0.75:s.x;
   return bg+walkBody(P,{Zc,Xc,t,walk:s.walk!==false,talk:s.talk,t0:s.t0,t1:s.t1,stride:s.stride});
 }
 function shotWideRoom(s,t,P){
   const place=s.place||'room:living';const R=bgPlace(place,t,{});roomCam();
-  const Zc=s.z||4.2,Xc=s.x==null?0:s.x;
+  const Zc=s.z||3.7,Xc=s.x==null?0:s.x;
   const body=walkBody(P,{Zc,Xc,t,walk:s.stand==='walk',talk:s.talk,t0:s.t0,t1:s.t1});
   const dolly=1+(s.push==null?0.05:s.push)*ease(t/s.dur);
   return `<g transform="translate(360,560) scale(${dolly}) translate(-360,-560)">${R.back}${body}${R.front}</g>`;

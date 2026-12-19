@@ -13,7 +13,7 @@ const STREET_PALS={
 };
 function streetSetup(opts){
   const pal=STREET_PALS[opts.time||'dusk'];STREET.pal=pal;
-  STREET.L=opts.shopsL||L_SHOPS;STREET.R=opts.shopsR||R_SHOPS;
+  const SET=STREET_SETS[opts.set]||{};STREET.L=opts.shopsL||SET.L||L_SHOPS;STREET.R=opts.shopsR||SET.R||R_SHOPS;
   PAL.haze=pal.haze;PAL.tint=pal.tint;PAL.tintK=pal.tintK;PAL.hazeK=0.72;PAL.hazeNear=5;PAL.hazeFar=48;
   CAM.F=F;CAM.HZ=HZ;CAM.CAMH=1.4;CAM.CX=360;
 }
@@ -223,3 +223,9 @@ function world(t,opts={}){
   return o;
 }
 
+
+const STREET_SETS={
+ bazaar:{L:[['KAPDA','#e8b8c8','#c83a6a'],['JEWELLERS','#f2d890','#b8862a'],['SAREE','#d8b8e8','#7a3aa8'],['SHOES','#c8d8e8','#3a6a9a'],['CHUDI','#f2b8a0','#c8502e']],R:[['SWEETS','#f6bd82','#e0702a'],['SPICES','#e8c890','#a8502a'],['KAPDA','#e8b8c8','#c83a6a'],['BAGS','#c8d8b0','#5a8a3a'],['STORE','#c9b6d8','#6a4a9a']]},
+ colony:{L:[['CLINIC','#d8ece8','#2f8a7a'],['SCHOOL','#f2e4a0','#c8a02a'],['PHARMA','#ecc8c6','#c3405c'],['TUITION','#c8d8f0','#3a5a9a']],R:[['KIRANA','#9ccaa8','#2f7a5a'],['GYM','#c8c8d8','#4a4a6a'],['SALON','#b9bbe0','#4a4d9a'],['PAN','#d6c28f','#6d8f3a']]},
+ food:{L:[['CHAI','#e5b65e','#c8402e'],['DHABA','#e8a58a','#9a3a2a'],['MOMOS','#f0d8c0','#c8502e'],['JUICE','#c5dd9a','#4a8a2f']],R:[['SWEETS','#f6bd82','#e0702a'],['BAKERY','#f3d6a8','#b5652f'],['CHAAT','#f2c890','#c8802e'],['TEA','#e5b65e','#c8402e']]}
+};
