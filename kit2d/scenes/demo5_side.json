@@ -1,0 +1,64 @@
+{
+ "fps": 30,
+ "edge": true,
+ "mark": "MunafaBhaiJi",
+ "shots": [
+  {
+   "type": "side_street",
+   "dur": 3.0,
+   "time": "day",
+   "set": "bazaar",
+   "stallX": 350,
+   "benchX": 110,
+   "wx0": -230,
+   "text": "Dekho, phir kaam pe nikal gaya.",
+   "friends": [
+    {
+     "char": "chacha",
+     "talk": true,
+     "t0": 0.2,
+     "t1": 2.9
+    },
+    {
+     "char": "seth",
+     "toff": 0.4
+    },
+    {
+     "char": "yuva",
+     "toff": 0.8
+    }
+   ]
+  },
+  {
+   "type": "side_street",
+   "dur": 2.6,
+   "tshift": 3.0,
+   "zoom": 1.55,
+   "fx": 150,
+   "fy": 480,
+   "time": "day",
+   "set": "bazaar",
+   "stallX": 350,
+   "benchX": 110,
+   "wx0": -230,
+   "text": "Itni mehnat se kya milega bhai?",
+   "friends": [
+    {
+     "char": "chacha"
+    },
+    {
+     "char": "seth",
+     "talk": true,
+     "t0": 0.2,
+     "t1": 2.5,
+     "toff": 0.4,
+     "away": true
+    },
+    {
+     "char": "yuva",
+     "toff": 0.8
+    }
+   ]
+  }
+ ]
+}
