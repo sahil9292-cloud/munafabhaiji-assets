@@ -229,3 +229,20 @@ const STREET_SETS={
  colony:{L:[['CLINIC','#d8ece8','#2f8a7a'],['SCHOOL','#f2e4a0','#c8a02a'],['PHARMA','#ecc8c6','#c3405c'],['TUITION','#c8d8f0','#3a5a9a']],R:[['KIRANA','#9ccaa8','#2f7a5a'],['GYM','#c8c8d8','#4a4a6a'],['SALON','#b9bbe0','#4a4d9a'],['PAN','#d6c28f','#6d8f3a']]},
  food:{L:[['CHAI','#e5b65e','#c8402e'],['DHABA','#e8a58a','#9a3a2a'],['MOMOS','#f0d8c0','#c8502e'],['JUICE','#c5dd9a','#4a8a2f']],R:[['SWEETS','#f6bd82','#e0702a'],['BAKERY','#f3d6a8','#b5652f'],['CHAAT','#f2c890','#c8802e'],['TEA','#e5b65e','#c8402e']]}
 };
+
+function benchSVG(X0,X1,Z){return box(X0,X1,0.42,0.47,Z-0.2,Z+0.2,'#8a5a34')+box(X0+0.05,X0+0.12,0,0.42,Z-0.15,Z-0.08,'#6a4426')+box(X1-0.12,X1-0.05,0,0.42,Z-0.15,Z-0.08,'#6a4426');}
+function chaiStall(X,Z,t){
+  let o='';const w=0.95,ks=CAM.F/Z;
+  for(const sx of [-1,1])o+=box(X+sx*w-0.04,X+sx*w+0.04,0,2.4,Z+0.55,Z+0.63,'#5a3c24');
+  const aw=(a,b,col)=>quad(proj(a,2.4,Z-0.25),proj(b,2.4,Z-0.25),proj(b,2.65,Z+0.7),proj(a,2.65,Z+0.7),hz(col,Z));
+  o+=aw(X-w-0.2,X+w+0.2,'#c8402e');
+  for(let k=0;k<8;k+=2){const a=X-w-0.2+(2*w+0.4)*k/8,b=X-w-0.2+(2*w+0.4)*(k+1)/8;o+=aw(a,b,'#f4efe0');}
+  o+=quad(proj(X-w-0.2,2.4,Z-0.25),proj(X+w+0.2,2.4,Z-0.25),proj(X+w+0.2,2.25,Z-0.25),proj(X-w-0.2,2.25,Z-0.25),hz('#9a2f22',Z));
+  const bc=proj(X,2.0,Z+0.7);o+=quad(proj(X-0.5,2.15,Z+0.7),proj(X+0.5,2.15,Z+0.7),proj(X+0.5,1.78,Z+0.7),proj(X-0.5,1.78,Z+0.7),hz('#2a2f48',Z));
+  o+=`<text x="${bc[0]}" y="${bc[1]+0.11*ks}" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-weight="800" font-size="${0.3*ks}" fill="#f6d36a">CHAI</text>`;
+  o+=box(X-w,X+w,0,0.95,Z,Z+0.6,'#a8743e');
+  const k=proj(X-0.4,0.95,Z+0.3);o+=`<ellipse cx="${k[0]}" cy="${k[1]-0.16*ks}" rx="${0.17*ks}" ry="${0.19*ks}" fill="#9a9aa4"/><rect x="${k[0]-0.12*ks}" y="${k[1]-0.38*ks}" width="${0.24*ks}" height="${0.06*ks}" rx="${0.03*ks}" fill="#6a6a74"/>`;
+  for(let i=0;i<6;i++){const g=proj(X+i*0.15,0.95,Z+0.12);o+=`<rect x="${g[0]-0.03*ks}" y="${g[1]-0.1*ks}" width="${0.06*ks}" height="${0.1*ks}" fill="#f2e6c8" opacity=".85"/>`;}
+  for(let i=0;i<3;i++){const ph=(t*0.6+i/3)%1;o+=`<circle cx="${k[0]+Math.sin(ph*6+i)*6}" cy="${k[1]-0.45*ks-ph*0.5*ks}" r="${0.05*ks*(1+ph)}" fill="#fff" opacity="${(0.35*(1-ph)).toFixed(2)}"/>`;}
+  return o;
+}

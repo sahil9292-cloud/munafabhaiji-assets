@@ -33,6 +33,19 @@ function crewBody(s,t,zOf){ // s.crew:[{char,x,z,talk,t0,t1,toff,over}] drawn fa
   const L=s.crew.map(m=>({m,P:getChar(m.char,m.over),Zc:zOf(m,t)})).sort((a,b)=>b.Zc-a.Zc);
   return L.map(({m,P,Zc})=>walkBody(P,{Zc,Xc:m.x||0,t:t+(m.toff||0),walk:s.walk,talk:m.talk,t0:m.t0,t1:m.t1,stride:s.stride})).join('');
 }
+function shotGossip(s,t){ // main character walks past; friends sit on a bench at a chai stall and talk about him
+  const o={time:s.time||'day',speed:0,set:s.set};let g=world(t,o);streetSetup(o);
+  const fz=s.fz||5.8,fxc=s.fxc==null?-0.85:s.fxc;
+  g+=chaiStall(fxc,fz+1.1,t);
+  const WP=getChar(s.walker||'munafa',s.walkerOver);
+  const Zw=(s.z0||12.5)-(s.approach==null?1.44:s.approach)*t,Xw=s.wx==null?1.05:s.wx;
+  g+=walkBody(WP,{Zc:Zw,Xc:Xw,t,walk:true,stride:s.stride});
+  g+=benchSVG(fxc-0.95,fxc+0.95,fz);
+  const fr=s.friends||[];
+  fr.forEach((m,i)=>{const X=fxc+(i-(fr.length-1)/2)*0.45;const look=Math.max(-2.5,Math.min(4.2,(Xw-X)*2.2));
+    g+=seatedBody(getChar(m.char,m.over),{Zc:fz,Xc:X,t:t+(m.toff||0),talk:m.talk,t0:m.t0,t1:m.t1,glance:m.away?-3:look,lean:m.away?0:Math.min(3,(Xw-fxc)*1.2)});});
+  return g;
+}
 function shotWalkStreet(s,t,P){
   if(s.crew){const o={time:s.time||'dusk',speed:s.speed||1.2,set:s.set};return world(t,o)+crewBody({...s,walk:true},t,(m)=>(m.z||5.6)-(s.approach==null?0.24:s.approach)*t);}
   const o={time:s.time||'dusk',speed:s.speed||1.2,set:s.set,shopsL:s.shopsL,shopsR:s.shopsR};
@@ -55,7 +68,7 @@ window.frame=function(i){
   const P=getChar(s.char||(s.crew&&s.crew[0].char)||'munafa',s.over);let g='';
   seed(1);
   const hand=1.4*Math.sin(t*2.3),hv=1.2*Math.sin(t*3.1);
-  if(s.type==='closeup')g=shotCloseup(s,t,P);else if(s.type==='walk_street')g=shotWalkStreet(s,t,P);else if(s.type==='wide_room')g=shotWideRoom(s,t,P);
+  if(s.type==='gossip'){g=shotGossip(s,t+(s.tshift||0));if(s.zoom){const fx=s.fx==null?170:s.fx,fy=s.fy==null?560:s.fy,zz=s.zoom*(1+0.06*ease(t/s.dur));g=`<g transform="translate(360,620) scale(${zz}) translate(${-fx},${-fy})">${g}</g>`;}}else if(s.type==='closeup')g=shotCloseup(s,t,P);else if(s.type==='walk_street')g=shotWalkStreet(s,t,P);else if(s.type==='wide_room')g=shotWideRoom(s,t,P);
   document.getElementById('root').innerHTML=`<g transform="translate(${hand},${hv})">${g}</g>`;
   document.getElementById('edge').innerHTML=SCENE.edge===false?'':paperEdge();
   document.getElementById('sub').innerHTML=subtitle(s.text,840);

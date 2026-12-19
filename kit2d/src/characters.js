@@ -202,7 +202,26 @@ function walkBody(P,o){
   }
   // head
   const hc=loc(0,1.8),hsz=0.45*P.headScale*sc*F/Zc/310,tilt=walk?Math.sin(ph*Math.PI*2)*1.4:Math.sin(t*0.9)*0.8;
-  const ex=expr(t,{talk:o.talk,t0:o.t0,t1:o.t1});
-  g+=`<g transform="translate(${hc[0]},${hc[1]}) rotate(${tilt}) scale(${hsz*P.faceW},${hsz})">${headFront(P,ex)}</g>`;
+  const ex=expr(t,{talk:o.talk,t0:o.t0,t1:o.t1});if(o.glance!=null)ex.glance=o.glance;
+  g+=`<g transform="translate(${hc[0]},${hc[1]}) rotate(${tilt+(o.lean||0)}) scale(${hsz*P.faceW},${hsz})">${headFront(P,ex)}</g>`;
+  return g;
+}
+
+/* seated person (front view, on a bench): upper body from walkBody shifted down + clipped at the seat, thighs forward, shins down */
+let _seatId=0;
+function seatedBody(P,o){
+  const {Zc,Xc}=o,sc=P.height/1.7,F=CAM.F,dy=0.47*sc*F/Zc,id='seatclip'+(_seatId++);
+  const ySeat=proj(Xc,0.5*sc,Zc)[1];
+  let g=`<clipPath id="${id}"><rect x="-50" y="-50" width="820" height="${ySeat+50}"/></clipPath>`;
+  const sp=proj(Xc,0,Zc-0.4*sc);g+=`<ellipse cx="${sp[0]}" cy="${sp[1]}" rx="${0.55*F/Zc*sc}" ry="${0.1*F/Zc*sc}" fill="#241630" opacity=".38" filter="url(#b6)"/>`;
+  g+=`<g clip-path="url(#${id})"><g transform="translate(0,${dy})">${walkBody(P,{...o,walk:false})}</g></g>`;
+  const dress=P.bottom.type==='dress',tc=P.bottom.c,sc2=dress?P.skin:P.bottom.c;
+  const ln=(A,B,w,col)=>`<line x1="${A[0]}" y1="${A[1]}" x2="${B[0]}" y2="${B[1]}" stroke="${col}" stroke-width="${w}" stroke-linecap="round"/>`;
+  for(const side of [-1,1]){
+    const hip=proj(Xc+side*0.1*sc,0.5*sc,Zc),kn=proj(Xc+side*0.13*sc,0.5*sc,Zc-0.42*sc),an=proj(Xc+side*0.13*sc,0.08*sc,Zc-0.45*sc);
+    const w1=0.17*sc*F/(Zc-0.2),w2=0.115*sc*F/(Zc-0.44),ol=0.011*sc*F/Zc,dk=mix(tc,'#000',.6);
+    g+=ln(hip,kn,w1+ol,dk)+ln(kn,an,w2+ol,dress?P.skinDD:dk)+ln(hip,kn,w1,tc)+ln(kn,an,w2,sc2);
+    const s=F/(Zc-0.45*sc)*sc;g+=`<path d="M${an[0]-0.095*s},${an[1]+0.05*s} Q${an[0]-0.1*s},${an[1]-0.04*s} ${an[0]},${an[1]-0.06*s} Q${an[0]+0.1*s},${an[1]-0.04*s} ${an[0]+0.095*s},${an[1]+0.05*s}Z" fill="${P.shoe}"/>`;
+  }
   return g;
 }

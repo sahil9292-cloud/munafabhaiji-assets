@@ -1,0 +1,73 @@
+{
+ "fps": 30,
+ "edge": true,
+ "mark": "MunafaBhaiJi",
+ "shots": [
+  {
+   "type": "gossip",
+   "dur": 2.6,
+   "text": "Dekho, phir kaam pe nikal gaya.",
+   "friends": [
+    {
+     "char": "chacha",
+     "talk": true,
+     "t0": 0.2,
+     "t1": 2.4
+    },
+    {
+     "char": "seth"
+    },
+    {
+     "char": "yuva",
+     "toff": 0.5
+    }
+   ]
+  },
+  {
+   "type": "gossip",
+   "dur": 2.4,
+   "tshift": 2.6,
+   "zoom": 1.9,
+   "fx": 170,
+   "fy": 480,
+   "text": "Itni mehnat se kya milega bhai?",
+   "friends": [
+    {
+     "char": "chacha"
+    },
+    {
+     "char": "seth",
+     "talk": true,
+     "t0": 0.2,
+     "t1": 2.2
+    },
+    {
+     "char": "yuva",
+     "toff": 0.5
+    }
+   ]
+  },
+  {
+   "type": "gossip",
+   "dur": 2.4,
+   "tshift": 5.0,
+   "text": "Munafa naam hai, par munafa kahan?",
+   "friends": [
+    {
+     "char": "chacha"
+    },
+    {
+     "char": "seth",
+     "toff": 0.3
+    },
+    {
+     "char": "yuva",
+     "talk": true,
+     "t0": 0.2,
+     "t1": 2.2,
+     "toff": 0.5
+    }
+   ]
+  }
+ ]
+}

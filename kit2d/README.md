@@ -30,3 +30,8 @@ Plan/preflight notes: ../docs/PLAN_skill2_preflight_and_workflow.md
 
 ## Known to improve
 subtitle/feet overlap at end of walk, hanging boards flat, hand shapes, wide_room character small, side-view walk, phone chat-screen insert.
+
+## Multi-character (added)
+- `crew` list in walk_street / wide_room: several characters, each `{char,x,z,talk,t0,t1,toff}`; drawn far->near.
+- `gossip` shot (scenes/demo4_gossip.json): main character walks past while friends sit on a chai-stall bench and talk about him; `tshift` continues time across cuts, `zoom/fx/fy` for the closer cut.
+- `seatedBody` (sitting pose), `chaiStall`, `benchSVG`.
