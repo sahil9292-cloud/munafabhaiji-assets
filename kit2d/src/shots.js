@@ -51,9 +51,10 @@ function shotSBWide(s,t){ // camera on the road facing the sidewalk: friends + s
   const ppm=SIDE.PPM,tt=t+(s.tshift||0);let g=sideStreet(tt,{time:s.time||'day',set:s.set||'bazaar'});
   const sx=s.stallX==null?350:s.stallX;g+=sideStall(sx,tt,s.owner);
   const bx=s.benchX==null?130:s.benchX,FP=SIDE.FOOT,fr=s.friends||[];
+  if(!s.noExtras){const e1=getChar('bhabhi'),e2=getChar('dadi');const ex1=((tt*34+40)%900)-120,ex2=620-((tt*22+100)%900);g+=sideChar(e1,{x:ex1,y:FP+12,ppm:ppm*0.9,t:tt,face:1,pose:'walk',stride:0.3});g+=sideChar(e2,{x:ex2,y:FP+10,ppm:ppm*0.86,t:tt+0.3,face:-1,pose:'walk',stride:0.26});}
   g+=`<rect x="${bx-60}" y="${FP-0.46*ppm}" width="${(fr.length-1)*66+120}" height="10" rx="3" fill="#8a5a34" stroke="#5a3a20" stroke-width="2"/>`;
   const keep={F:CAM.F,HZ:CAM.HZ,CAMH:CAM.CAMH};CAM.F=1040;CAM.CAMH=1.4;CAM.HZ=FP-ppm*1.4;
-  fr.forEach((m,i)=>{const X=(bx+i*66-360)/ppm;g+=seatedBody(getChar(m.char,m.over),{Zc:1040/ppm,Xc:X,t:tt+(m.toff||0),talk:m.talk,t0:m.t0,t1:m.t1,glance:m.look||0,lean:m.lean||0});});
+  fr.forEach((m,i)=>{const X=(bx+i*66-360)/ppm;g+=seatedBody(getChar(m.char,m.over),{Zc:1040/ppm,Xc:X,t:tt+(m.toff||0),talk:m.talk,t0:m.t0,t1:m.t1,glance:m.look||0,lean:m.lean||0,hold:m.hold,gest:m.gest});});
   CAM.F=keep.F;CAM.HZ=keep.HZ;CAM.CAMH=keep.CAMH;
   g+=`<g transform="translate(360,${FP+SIDE.DOWN}) scale(${SIDE.ZOOM}) translate(-360,${-FP})">`.replace(/^/,'')?'':'';
   const WP=getChar(s.walker||'munafa',s.walkerOver),wp=ppm*1.12;
@@ -74,7 +75,7 @@ function shotSBMain(s,t){ // camera on the street looking along it: main charact
   const fr=s.friends||[];
   g+=benchSVG(-3.0,-2.5,Z0+1.1)+box(-3.0,-2.5,0.42,0.47,Z0+0.2,Z0+2.1,'#8a5a34');
   fr.slice().reverse().forEach((m,ri)=>{const i=fr.length-1-ri,Z=Z0+0.45+i*0.65;
-    g+=seatedBody(getChar(m.char,{...(m.over||{}),turn:0.85}),{Zc:Z,Xc:-2.75,t:t+(m.toff||0),talk:m.talk,t0:m.t0,t1:m.t1});});
+    g+=seatedBody(getChar(m.char,{...(m.over||{}),turn:0.85}),{Zc:Z,Xc:-2.75,t:t+(m.toff||0),talk:m.talk,t0:m.t0,t1:m.t1,hold:m.hold,gest:m.gest,steam:false});});
   const WP=getChar(s.walker||'munafa',s.walkerOver);
   const Zw=s.wz||4.6;g+=walkBody(WP,{Zc:Zw-0.24*t,Xc:s.wxm==null?-0.3:s.wxm,t,walk:true,glance:s.glance==null?-3:s.glance});
   return `<g transform="translate(${s.pan==null?150:s.pan},0)">${g}</g>`;
@@ -114,6 +115,6 @@ window.frame=function(i){
   if(s.type==='sb_wide'||s.type==='sb_main'){g=(s.type==='sb_wide'?shotSBWide:shotSBMain)(s,t);if(s.zoom){const fx=s.fx==null?360:s.fx,fy=s.fy==null?560:s.fy,zz=s.zoom;g=`<g transform="translate(360,620) scale(${zz}) translate(${-fx},${-fy})">${g}</g>`;}}else if(s.type==='shadow'){g=shotShadow(s,t);}else if(s.type==='side_street'){g=shotSideStreet(s,t+(s.tshift||0));if(s.zoom){const fx=s.fx==null?200:s.fx,fy=s.fy==null?560:s.fy,zz=s.zoom*(1+0.05*ease(t/s.dur));g=`<g transform="translate(360,620) scale(${zz}) translate(${-fx},${-fy})">${g}</g>`;}}else if(s.type==='gossip'){g=shotGossip(s,t+(s.tshift||0));if(s.zoom){const fx=s.fx==null?170:s.fx,fy=s.fy==null?560:s.fy,zz=s.zoom*(1+0.06*ease(t/s.dur));g=`<g transform="translate(360,620) scale(${zz}) translate(${-fx},${-fy})">${g}</g>`;}}else if(s.type==='closeup')g=shotCloseup(s,t,P);else if(s.type==='walk_street')g=shotWalkStreet(s,t,P);else if(s.type==='wide_room')g=shotWideRoom(s,t,P);
   document.getElementById('root').innerHTML=`<g transform="translate(${hand},${hv})">${g}</g>`;
   document.getElementById('edge').innerHTML=SCENE.edge===false?'':paperEdge();
-  document.getElementById('sub').innerHTML=subtitle(s.text,840);
+  document.getElementById('sub').innerHTML=subtitle(s.text,s.subY||840);
   document.getElementById('mark').textContent=SCENE.mark||'';
 };
