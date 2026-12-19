@@ -66,7 +66,7 @@ function facade(side,k,Zs){
   // laundry on some
   if(k%3===0){ for(let c=0;c<4;c++) o+=wq(X,z0+1.0+c*0.45,z0+1.35+c*0.45,7.0,7.9,['#d8503a','#f4efe0','#5a8fc0','#e5a73a'][c]); o+=wq(X,z0+0.8,z0+3.0,7.95,7.99,'#222'); }
   for(const ya of [4.9,7.6]) for(let w=0;w<2;w++){ const wa=z0+0.6+w*3.0; if(wa+1.9<1.3) continue; for(let p=0;p<3;p++) o+=wq(X,wa+0.1+p*0.55,wa+0.5+p*0.55,ya-0.47,ya-0.1,['#4a8a3a','#3f7a35','#5a9a42'][p]); }
-  { const zz=z0+1.4; if(zz>3.4){ const col=['#c8402e','#2a6a8f','#e0702a'][((k%3)+3)%3]; o+=quad(proj(X,3.4,zz),proj(X-side*0.9,3.4,zz),proj(X-side*0.9,4.5,zz),proj(X,4.5,zz),hz(col,zz)); o+=quad(proj(X-side*0.9,3.4,zz),proj(X-side*0.95,3.4,zz),proj(X-side*0.95,4.5,zz),proj(X-side*0.9,4.5,zz),hz(mix(col,'#000',0.35),zz)); } }
+  { const zz=z0+1.4; if(zz>7.5){ const col=['#c8402e','#2a6a8f','#e0702a'][((k%3)+3)%3]; o+=quad(proj(X,3.4,zz),proj(X-side*0.9,3.4,zz),proj(X-side*0.9,4.5,zz),proj(X,4.5,zz),hz(col,zz)); o+=quad(proj(X-side*0.9,3.4,zz),proj(X-side*0.95,3.4,zz),proj(X-side*0.95,4.5,zz),proj(X-side*0.9,4.5,zz),hz(mix(col,'#000',0.35),zz)); } }
   return o;
 }
 function lampPost(side,Zw){
@@ -205,7 +205,7 @@ function world(t,opts={}){
   for(const it of items) o+=facade(it[2],it[3],it[4]);
   // props (sorted far->near)
   const pr=[];
-  pr.push([6.2+D,cart(-3.05,6.2+D)]);
+  {const zc=6.2+D;const sx=proj(-3.05,0,zc)[0];if(!(zc<12&&sx<130))pr.push([zc,cart(-3.05,zc)]);}
   pr.push([17+D,auto(1.35,17+D)]);
   pr.push([30+D,auto(-1.2,30+D)]);
   for(const p of [
@@ -214,7 +214,7 @@ function world(t,opts={}){
     {X:3.65,Z:8.2,type:'vendor',col:'#d8503a',still:true},{X:-3.65,Z:14.5,type:'man',col:'#6aa56b',still:true},
     {X:0.9,Z:26,type:'woman',col:'#9a6ab0',col2:'#e8e0cc',mv:-0.8},{X:-0.5,Z:34,type:'man',col:'#d8a84a',mv:0.9},
     {X:3.3,Z:23,type:'man',col:'#b8483a',mv:-0.7},{X:-3.5,Z:30,type:'kid',col:'#f4efe0',pants:'#3a4a8a',mv:-1.0}]){
-    const Zp=p.Z+D+(p.mv||0)*t; pr.push([Zp,person(p.X,Zp,t,p)]); }
+    const Zp=p.Z+D+(p.mv||0)*t; const sx=proj(p.X,0,Zp)[0]; if(Zp<11&&(sx<90||sx>630))continue; pr.push([Zp,person(p.X,Zp,t,p)]); }
   pr.push([14+D-0.4*t,dog(2.0,14+D-0.4*t,t)]);
   pr.sort((a,b)=>b[0]-a[0]); for(const q of pr) o+=q[1];
   for(const zz of [3,15,27,39]) { const Z=zz+((D+3)%12)-3; o+=lampPost(-1,Z+0); o+=lampPost(1,Z+6); }

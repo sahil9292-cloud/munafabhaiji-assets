@@ -99,7 +99,7 @@ function closeupBody(P,t,o={}){
   const CX=345,T=P.top,breathe=Math.sin(t*2*Math.PI*0.3),bs=1+breathe*0.006;let c='';
   c+=`<g transform="translate(${CX},1000) scale(0.8,${bs}) translate(${-CX},-1000)">`;
   const base=T.type==='saree'?T.c:T.c;
-  c+=`<path d="M${CX-320},1280 L${CX-320},840 C${CX-310},735 ${CX-190},690 ${CX-60},672 L${CX},740 L${CX+60},672 C${CX+190},690 ${CX+310},735 ${CX+320},840 L${CX+320},1280 Z" fill="${base}"/>`;
+  c+=`<path d="M${CX-320},1280 L${CX-320},840 C${CX-310},735 ${CX-190},690 ${CX-60},672 L${CX},740 L${CX+60},672 C${CX+190},690 ${CX+310},735 ${CX+320},840 L${CX+320},1280 Z" fill="${base}" stroke="${mix(base,'#000',.6)}" stroke-width="4"/>`;
   c+=`<path d="M${CX+60},672 C${CX+190},690 ${CX+310},735 ${CX+320},840 L${CX+320},1280 L${CX+150},1280 C${CX+190},1050 ${CX+170},820 ${CX+60},672Z" fill="${T.d}" opacity=".55"/>`;
   c+=`<path d="M${CX-210},800 Q${CX-150},900 ${CX-170},1010" stroke="${T.d}" stroke-width="5" fill="none" opacity=".5"/><path d="M${CX-120},760 Q${CX-60},860 ${CX-80},990" stroke="${T.l}" stroke-width="4" fill="none" opacity=".6"/>`;
   if(T.type==='shirt'){c+=`<path d="M${CX},740 L${CX},1280" stroke="${T.d}" stroke-width="4"/>`;for(let k=0;k<5;k++)c+=`<circle cx="${CX+9}" cy="${790+k*95}" r="7" fill="#f0e2c0" stroke="${T.d}" stroke-width="2"/>`;
@@ -114,7 +114,7 @@ function closeupBody(P,t,o={}){
     c+=`<path d="M${CX-60},700 Q${CX},790 ${CX+60},700" stroke="${P.bangles||'#e6b43c'}" stroke-width="5" fill="none" opacity=".9"/>`;}
   c+=`</g>`;
   // hanging sleeves so the silhouette reads as arms, not a box
-  const sl=(sx)=>`<path d="${limbP([[CX+sx*178,770],[CX+sx*238,920],[CX+sx*232,1280]],[104,96,92])}" fill="${T.c}" stroke="${T.d}" stroke-width="3"/>`;
+  const sl=(sx)=>`<path d="${limbP([[CX+sx*178,770],[CX+sx*238,920],[CX+sx*232,1280]],[104,96,92])}" fill="${mix(T.c,'#000',.1)}" stroke="${mix(T.c,'#000',.62)}" stroke-width="5" stroke-linejoin="round"/>`;
   c+=sl(-1);if(!o.prop)c+=sl(1);
   // neck
   c=`<path d="M${CX-52},590 L${CX-48},690 Q${CX},730 ${CX+48},690 L${CX+52},590 Z" fill="${P.skinD}"/><ellipse cx="${CX}" cy="625" rx="70" ry="28" fill="${P.skinDD}" opacity=".55" filter="url(#b6)"/>`+c;
@@ -123,14 +123,14 @@ function closeupBody(P,t,o={}){
 function closeupProp(P,kind,t){
   if(!kind||kind==='none')return'';let g='';const T=P.top;
   // arm (upper arm from shoulder, forearm raised so the held object is visible beside the face)
-  g+=`<path d="${limbP([[560,700],[600,880],[548,790]],[96,84,66])}" fill="${T.c}"/>`;
-  g+=`<g transform="translate(548,800) scale(1.55)">`;
+  g+=`<path d="${limbP([[560,640],[606,790],[548,690]],[96,84,66])}" fill="${mix(T.c,'#000',.1)}" stroke="${mix(T.c,'#000',.62)}" stroke-width="5" stroke-linejoin="round"/>`;
+  g+=`<g transform="translate(548,690) scale(1.55)">`;
   if(kind==='kulhad')g+=`<path d="M-34,-60 L34,-60 L26,10 Q0,20 -26,10 Z" fill="#a8532e"/><path d="M-34,-60 L34,-60 L31,-40 L-31,-40Z" fill="#c8704a"/><ellipse cx="0" cy="-60" rx="34" ry="9" fill="#6b3018"/><ellipse cx="0" cy="-60" rx="28" ry="6" fill="#d9a05a"/>`;
   if(kind==='phone')g+=`<rect x="-30" y="-96" width="60" height="104" rx="9" fill="#1a1a22" stroke="#4a4a5a" stroke-width="3"/><rect x="-25" y="-90" width="50" height="92" rx="5" fill="#8fb4d8"/><path d="M-22,-86 L10,-86 L-10,0 L-22,0Z" fill="#fff" opacity=".18"/>`;
-  g+=`<path d="M-40,-8 C-44,14 -30,36 -6,40 C16,42 38,30 40,6 C42,-8 36,-14 30,-10 L-36,-14Z" fill="${P.skin}"/>`;
+  g+=`<path d="M-40,-8 C-44,14 -30,36 -6,40 C16,42 38,30 40,6 C42,-8 36,-14 30,-10 L-36,-14Z" fill="${P.skin}" stroke="${P.skinDD}" stroke-width="3"/>`;
   for(let k=0;k<4;k++)g+=`<path d="M${-30+k*20},-14 Q${-32+k*20},14 ${-26+k*20},26" stroke="${P.skinDD}" stroke-width="2.4" fill="none" opacity=".6" stroke-linecap="round"/>`;
-  g+=`<ellipse cx="44" cy="12" rx="11" ry="22" transform="rotate(-18 44 12)" fill="${P.skin}"/></g>`;
-  if(kind==='kulhad')for(let k=0;k<3;k++){const ph=(t*0.55+k*0.33)%1;const x=548+(k-1)*20+Math.sin(ph*9+k)*10,y=640-ph*120;g+=`<ellipse cx="${x}" cy="${y}" rx="${9+ph*7}" ry="${13+ph*8}" fill="#fff" opacity="${(0.4*(1-ph)).toFixed(3)}" filter="url(#b6)"/>`;}
+  g+=`<ellipse cx="44" cy="12" rx="11" ry="22" transform="rotate(-18 44 12)" fill="${P.skin}" stroke="${P.skinDD}" stroke-width="3"/></g>`;
+  if(kind==='kulhad')for(let k=0;k<3;k++){const ph=(t*0.55+k*0.33)%1;const x=548+(k-1)*20+Math.sin(ph*9+k)*10,y=520-ph*120;g+=`<ellipse cx="${x}" cy="${y}" rx="${9+ph*7}" ry="${13+ph*8}" fill="#fff" opacity="${(0.4*(1-ph)).toFixed(3)}" filter="url(#b6)"/>`;}
   return g;
 }
 
@@ -179,7 +179,7 @@ function walkBody(P,o){
     const up=[-Math.sin(swv)*0.3*sc,(1.42-Math.cos(swv)*0.3)*sc];const bend=walk?0.35+0.55*Math.max(0,-Math.sin(p*Math.PI*2+0.4)):0.25;const a2=swv-bend;const fo=[up[0]-Math.sin(a2)*0.27*sc,up[1]-Math.cos(a2)*0.27*sc];
     const P0=loc(side*0.25,1.42),P1=proj(Xc+side*0.29*sc,up[1],Zc+up[0]),P2=proj(Xc+side*0.3*sc,fo[1],Zc+fo[0]);const zup=Zc+up[0],zfo=Zc+fo[0];
     const sleeve=T.type==='saree'||T.type==='frock'||T.type==='tee'?T.c:T.c;const longS=(T.type==='kurta'||T.type==='saree');
-    g+=`<path d="${limbP([P0,P1],[0.12*sc*F/Zc,0.105*sc*F/zup])}" fill="${sleeve}"/><path d="${limbP([P1,P2],[0.095*sc*F/zup,0.07*sc*F/zfo])}" fill="${longS&&T.type==='kurta'?sleeve:P.skin}"/>`;
+    g+=`<path d="${limbP([P0,P1],[0.12*sc*F/Zc,0.105*sc*F/zup])}" fill="${mix(sleeve,'#000',.08)}" stroke="${mix(sleeve,'#000',.6)}" stroke-width="${0.009*sc*F/Zc}" stroke-linejoin="round"/><path d="${limbP([P1,P2],[0.095*sc*F/zup,0.07*sc*F/zfo])}" fill="${longS&&T.type==='kurta'?mix(sleeve,'#000',.08):P.skin}" stroke="${longS&&T.type==='kurta'?mix(sleeve,'#000',.6):P.skinDD}" stroke-width="${0.009*sc*F/Zc}" stroke-linejoin="round"/>`;
     if(P.bangles&&side>0)g+=`<ellipse cx="${P2[0]}" cy="${P2[1]}" rx="${0.05*sc*F/zfo}" ry="${0.014*sc*F/zfo}" fill="${P.bangles}"/>`;
     const hs=F/zfo*sc,ps=P2[1]+0.045*hs;
     g+=`<g transform="translate(${P2[0]},${ps})"><path d="M${-0.045*hs},${-0.05*hs} Q${-0.058*hs},${0.05*hs} ${-0.028*hs},${0.092*hs} Q0,${0.108*hs} ${0.028*hs},${0.092*hs} Q${0.058*hs},${0.05*hs} ${0.045*hs},${-0.05*hs}Z" fill="${P.skin}" stroke="${P.skinDD}" stroke-width="${0.006*hs}"/><ellipse cx="${side*0.052*hs}" cy="${-0.005*hs}" rx="${0.02*hs}" ry="${0.045*hs}" transform="rotate(${side*22} ${side*0.052*hs} ${-0.005*hs})" fill="${P.skin}" stroke="${P.skinDD}" stroke-width="${0.005*hs}"/></g>`;
