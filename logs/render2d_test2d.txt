@@ -1,3 +1,4 @@
 ok work_silent.mp4 315 frames
+4 sounds on 4 hits -> /home/runner/work/munafabhaiji-assets/munafabhaiji-assets/work/palette.wav  (peak -5.6 dBFS)
 ok video2d/test2d.mp4 voice_total 20.6 video 10.5
-seconds: 100
+seconds: 115
