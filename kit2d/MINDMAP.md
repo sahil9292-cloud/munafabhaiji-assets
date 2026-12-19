@@ -1,4 +1,5 @@
 # kit2d MIND MAP (1 page: kya kahan hai, kaise use karna hai)
+> Poora tested pipeline: PIPELINE_2D_GUIDE.md (voice -> sfx -> render -> mix -> repo).
 
 ```mermaid
 mindmap

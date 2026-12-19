@@ -1,0 +1,62 @@
+# MunafaBhaiJi -- 2D EPISODE PIPELINE GUIDE (tested end-to-end)
+Ye guide naye account / naye Claude chat ke liye hai. Repo: `sahil9292-cloud/munafabhaiji-assets`. Pehle `kit2d/MINDMAP.md` aur `kit2d/GUIDE.md` padho, phir ye.
+
+## 0. Naye chat ko ye bolo (copy-paste)
+> "Repo sahil9292-cloud/munafabhaiji-assets attach karo. kit2d/PIPELINE_2D_GUIDE.md padho aur usi process se ye episode banao: <topic>. kit2d ke source code mein koi change nahi karna (sirf scenes/templates/job files). Pehle PNG stills dikhao, phir video."
+Connectors ON rakho: GitHub (push), ElevenLabs (SFX). Zapier (YouTube/Instagram upload). Cartesia keys GitHub Secrets mein hain.
+
+## 1. Kya TEST hua (sab real, GitHub par)
+| Step | Kaun karta hai | Status |
+|---|---|---|
+| Voice (Cartesia TTS) | GitHub Action `tts.yml`, trigger: `tts_jobs/*.json` push | PASS (ep01-ep03 use hua) |
+| SFX (ElevenLabs) | Claude connector se generate -> `sfx_jobs/*.json` -> `fetch_sfx.yml` download | PASS |
+| 2D render (kit2d) | `render2d.yml`: playwright+chromium, `kit2d/render.py`; 10.5 s scene ~106 s | PASS |
+| Audio mix + EP overlay | `tools/mux2d.py` (ffmpeg+PIL): voice tempo/gap, SFX at second, bed, loudnorm -14 LUFS | PASS (-14.3 dB) |
+| MP4 repo mein commit | bot, `video2d/<name>.mp4` + `logs/render2d_<name>.txt` | PASS |
+| YouTube / Instagram upload | Zapier (3D episodes pe chala; 2D pe abhi nahi) | PARTLY: upload path purana, 2D video ke saath abhi test nahi |
+Bug jo mila aur fix hua: bot commit mein "unstaged changes" -> `git pull --rebase --autostash`.
+3D pipeline (Remotion, `render.yml`) alag hai; dono ek dusre ko trigger nahi karte (alag job folders).
+
+## 2. Ek episode ka process (2D)
+1. **Story/script** (Claude): hook -> beats -> lines. Har line = ek shot. Approval Sahil se.
+2. **Voice job**: `tts_jobs/epNN.json` -> `{"jobs":[{"path":"epNN/voice/l01.mp3","transcript":"<emotion value=\"calm\"/>...","language":"hi"}]}` push -> `tts.yml` mp3 commit kar deta hai. (4 keys rotate, har key 17,000 credits/month.)
+3. **SFX**: ElevenLabs connector se sounds banao (episode ~136 credits, free plan 10,000), phir `sfx_jobs/epNN.json` `{"items":[{"path":"sfx/x.mp3","url":"..."}]}` push -> `fetch_sfx.yml` download. Pehle `sfx/` mein purani sounds dekho (door_chime, street_amb, footsteps_tile... ) -- reuse karo, naya tabhi banao jab zaroori ho.
+4. **Scene JSON** (kit2d): `kit2d/templates/` se nearest template copy karo (T1 chai gossip, T2 group walk, T3 rooms tour, T4 home+street, T5 places: bank/hotel/hospital/station/mandir/police/court/car/village/phone chat). Har shot: `type, place/char/crew, dur, text(subtitle)`. `dur` voice line ki length ke barabar rakho (voice ki seconds `ffprobe` se / tempo 1.15).
+5. **PNG stills pehle**: `python3 kit2d/render.py scene.json out.mp4 30 90 150` (frame numbers) -> PNG -> Sahil check. Sahil PNG se samajhta hai; video tab jab PNG OK.
+6. **Job file** push: `render2d_jobs/<name>.json`:
+```json
+{"scene":"kit2d/scenes/ep04.json","name":"ep04",
+ "audio":{"voice":["ep04/voice/l01.mp3","ep04/voice/l02.mp3"],"gap":0.25,"tempo":1.15,
+   "sfx":[{"file":"sfx/door_chime.mp3","at":0.5,"db":-14}],
+   "bed":{"file":"sfx/street_amb.mp3","db":-24}},
+ "overlay":{"ep":"04"}}
+```
+   Push hote hi `render2d.yml` chalta hai -> `video2d/ep04.mp4` repo mein aata hai. Claude ko bas kabhi-kabhi status dekhna hai (`gh run list --workflow render2d.yml -L 1`; GraphQL band hai, `gh workflow run` nahi chalta -> job file touch/push karke trigger karo).
+7. **Final check** (Claude): ek-do frame + volume (`mean ~ -14 dB`), duration = voice end + ~1 s. Tab hi upload.
+8. **Publish**: YouTube `publishAt` 4 PM / Zapier. `madeForKids` sach set karo. Kabhi unchecked video publish nahi.
+
+## 3. Token kaise bachte hain
+- Render + mix + commit GitHub par: Claude token 0 (public repo free).
+- Episode = chhota scene JSON + job JSON (data), code dobara nahi likhna.
+- Claude token sirf: story, scene JSON, job JSON, status check.
+- Naya place/character = `ROOMS`/`ITEMX`/`PRESETS` mein data entry (kit2d ke naye features sirf Sahil kit2d mein add karta hai; episode chat mein source mat badlo).
+
+## 4. Rules / sawdhaniyan
+- **kit2d ka source (`src/`, `render.py`) mat chhedo** episode chat mein. Zaroorat ho to Sahil se pucho.
+- Style: flat 2D, warm Indian, one-point perspective, 3/4 head. NO full profile, NO dark shadow tint on characters, stall road ke beech nahi (footpath pe), har shot front-view nahi.
+- Output 720x1280, 30 fps. Subtitle y~840 (feet/props chhupte hon to `subY`).
+- Templates SAMPLE hain; episode ke hisaab se details badhani padengi.
+- Claude beech mein bina bataye ruke nahi; ruke to bataye kyun aur "resume" se kahan se chalega.
+- Zapier Pro trial 11 Jan 2027 ko khatam; Instagram token ~60 din; free Cartesia/ElevenLabs ka commercial licence nahi -- paisa kamane se pehle paid plan.
+- Secrets (Cartesia keys) kabhi chat/file mein mat likho. GitHub token ki zaroorat nahi (add_repo se push hota hai; workflow khud built-in token use karta hai).
+
+## 5. Abhi baaki / known gaps
+- 2D mein logo pill, safe-area overlays abhi sirf "EP NN" chip + "MunafaBhaiJi" mark.
+- Resolution 720x1280 (1080x1920 chahiye to baad mein).
+- Helper jo voice timing se scene `dur` khud set kare: abhi nahi bana (hand se).
+- 2D video ka Zapier upload abhi test nahi hua.
+- Skill 2 (preflight) baad mein: `docs/PLAN_skill2_preflight_and_workflow.md`.
+- Test sample: `video2d/test2d.mp4` (T4 scene + ep03 voice/SFX/bed + EP overlay).
+
+## 6. File map
+`kit2d/` (library, templates, GUIDE, MINDMAP) | `tools/mux2d.py` (mix+overlay) | `tools/cartesia_tts.py` | `.github/workflows/{render2d,tts,fetch_sfx,render}.yml` | `render2d_jobs/` `tts_jobs/` `sfx_jobs/` | `sfx/` (reuse library) | `video2d/` (output) | `logs/`
