@@ -1,0 +1,5 @@
+fit ok: 3 shots, scene 16.1s, voice 15.1s
+ok work_silent.mp4 484 frames
+1 sounds on 1 hits -> /home/runner/work/munafabhaiji-assets/munafabhaiji-assets/work/palette.wav  (peak -13.6 dBFS)
+ok video2d/fitdemo.mp4 voice_total 15.1 video 16.1
+seconds: 193
