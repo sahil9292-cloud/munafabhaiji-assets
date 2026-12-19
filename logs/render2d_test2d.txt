@@ -1,2 +1,3 @@
-ok video2d/test2d.mp4 315 frames
-seconds: 106
+ok work_silent.mp4 315 frames
+ok video2d/test2d.mp4 voice_total 20.6 video 10.5
+seconds: 100
