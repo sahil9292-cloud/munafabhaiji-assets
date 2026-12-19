@@ -28,6 +28,7 @@ Bug jo mila aur fix hua: bot commit mein "unstaged changes" -> `git pull --rebas
 {"scene":"kit2d/scenes/ep04.json","name":"ep04",
  "audio":{"voice":["ep04/voice/l01.mp3","ep04/voice/l02.mp3"],"gap":0.25,"tempo":1.15,
    "sfx":[{"file":"sfx/door_chime.mp3","at":0.5,"db":-14}],
+   "hits":[{"t":4.95,"label":"price","sfx":"coins","opts":{"gain":0.45}}],
    "bed":{"file":"sfx/street_amb.mp3","db":-24}},
  "overlay":{"ep":"04"}}
 ```
@@ -59,3 +60,10 @@ Bug jo mila aur fix hua: bot commit mein "unstaged changes" -> `git pull --rebas
 
 ## 6. File map
 `kit2d/` (library, templates, GUIDE, MINDMAP) | `tools/mux2d.py` (mix+overlay) | `tools/cartesia_tts.py` | `.github/workflows/{render2d,tts,fetch_sfx,render}.yml` | `render2d_jobs/` `tts_jobs/` `sfx_jobs/` | `sfx/` (reuse library) | `video2d/` (output) | `logs/`
+
+## UPDATE 2026-12-20 -- palette accents + cleanup
+- **Palette accents ab 2D pipeline mein hain.** `tools/mux2d.py` job file ki `audio.hits` list padhta hai aur `tools/sfx_palette.mjs` se accents synthesize karke mix mein jodta hai (credits 0). Sounds: pop click tick thud whoosh riser swell crash sub impact bell coins blip tok boing type. `node tools/sfx_palette.mjs --list` se poori list.
+- Job format: `"hits":[{"t":4.95,"label":"price","sfx":"coins","opts":{"gain":0.45}}]`, volume `"hits_db":0`. `riser`/`swell` hit pe KHATAM hote hain, `whoosh` hit pe peak karta hai.
+- `mux2d` sirf `sfx/` ki files tak band nahi tha: job mein repo ka koi bhi audio path chalta hai (sfx, music bed, kuch bhi). Music ke liye `bed` use karo.
+- Fix: `work/` folder git se hata diya (`.gitignore`). Wahi "unstaged changes" error ki jad thi.
+- Test: `test2d.json` mein 4 accents (pop, whoosh, coins, bell) ke saath mix -14.3 LUFS, max -0.1 dB (GitHub par bhi run kiya).

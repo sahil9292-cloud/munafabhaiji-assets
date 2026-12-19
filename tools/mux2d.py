@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """mux2d: silent kit2d mp4 + voice + sfx + overlay -> final mp4. ffmpeg+PIL only. usage: mux2d.py job.json silent.mp4 out.mp4
-job: {"audio":{"voice":["ep03/voice/l01.mp3",..],"gap":0.25,"tempo":1.15,"sfx":[{"file":"sfx/door_chime.mp3","at":1.0,"db":-14}],"bed":{"file":"sfx/street_amb.mp3","db":-24}},
+job: {"audio":{"voice":["ep03/voice/l01.mp3",..],"gap":0.25,"tempo":1.15,"sfx":[{"file":"sfx/door_chime.mp3","at":1.0,"db":-14}],"bed":{"file":"sfx/street_amb.mp3","db":-24},
+ "hits":[{"t":4.95,"label":"price","sfx":"coins","opts":{"gain":0.45}}],"hits_db":0},
       "overlay":{"ep":"03","label":"Munafa Bhai Ji"}}"""
 import json,sys,subprocess,os
 from PIL import Image,ImageDraw,ImageFont
@@ -30,6 +31,11 @@ if vo:
 for j,s in enumerate(A.get('sfx',[])):
     ins+=['-i',s['file']];at=int(s['at']*1000)
     fc.append(f'[{n}:a]aresample=44100,aformat=channel_layouts=mono,volume={s.get("db",-14)}dB,adelay={at}[s{j}]');labels.append(f'[s{j}]');n+=1
+if A.get('hits'):  # palette accents (pop, whoosh, bell, swell, coins...) synthesized by tools/sfx_palette.mjs
+    json.dump(A['hits'],open('work/hits.json','w'))
+    subprocess.run(['node',os.path.join(os.path.dirname(os.path.abspath(__file__)),'sfx_palette.mjs'),'work/hits.json',str(vd),'work/palette.wav'],check=True)
+    ins+=['-i','work/palette.wav']
+    fc.append(f'[{n}:a]aresample=44100,aformat=channel_layouts=mono,volume={A.get("hits_db",0)}dB[pal]');labels.append('[pal]');n+=1
 if A.get('bed'):
     b=A['bed'];ins+=['-stream_loop','-1','-i',b['file']]
     fc.append(f'[{n}:a]aresample=44100,aformat=channel_layouts=mono,volume={b.get("db",-24)}dB,atrim=0:{vd}[bed]');labels.append('[bed]');n+=1
