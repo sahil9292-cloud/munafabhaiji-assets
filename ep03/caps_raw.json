@@ -1,0 +1,284 @@
+[
+ {
+  "n": 1,
+  "s": 0.0,
+  "e": 1.11,
+  "t": "ye darzi {1 rupaye} mein"
+ },
+ {
+  "n": 2,
+  "s": 1.13,
+  "e": 2.51,
+  "t": "{button} lagata hai"
+ },
+ {
+  "n": 3,
+  "s": 2.53,
+  "e": 3.63,
+  "t": "sab ise {pagal} kehte the"
+ },
+ {
+  "n": 4,
+  "s": 4.22,
+  "e": 5.54,
+  "t": "aaj saamne wala {darzi}"
+ },
+ {
+  "n": 5,
+  "s": 5.56,
+  "e": 6.88,
+  "t": "isse {seekhne} aaya"
+ },
+ {
+  "n": 6,
+  "s": 6.9,
+  "e": 8.44,
+  "t": "{Mohan} ki dukaan ke\nbahar board tha"
+ },
+ {
+  "n": 7,
+  "s": 8.93,
+  "e": 11.18,
+  "t": "koi bhi kapda,\nbutton sirf {1 rupaya}"
+ },
+ {
+  "n": 8,
+  "s": 11.84,
+  "e": 13.12,
+  "t": "saamne {Raju} darzi hansa"
+ },
+ {
+  "n": 9,
+  "s": 13.6,
+  "e": 15.35,
+  "t": "main button ke {10} leta hoon"
+ },
+ {
+  "n": 10,
+  "s": 15.37,
+  "e": 17.51,
+  "t": "pehle {3 din} bas 2 log aaye"
+ },
+ {
+  "n": 11,
+  "s": 17.53,
+  "e": 18.5,
+  "t": "dono {button} ke liye"
+ },
+ {
+  "n": 12,
+  "s": 19.0,
+  "e": 20.28,
+  "t": "Mohan ne board {nahi utara}"
+ },
+ {
+  "n": 13,
+  "s": 20.81,
+  "e": 22.43,
+  "t": "maan lo button mein {2 minute}"
+ },
+ {
+  "n": 14,
+  "s": 22.45,
+  "e": 23.79,
+  "t": "aur dhaaga {50 paise} ka"
+ },
+ {
+  "n": 15,
+  "s": 24.32,
+  "e": 25.35,
+  "t": "{kamai} button se nahi,"
+ },
+ {
+  "n": 16,
+  "s": 25.7,
+  "e": 26.79,
+  "t": "uske baad se {honi} thi"
+ },
+ {
+  "n": 17,
+  "s": 27.3,
+  "e": 28.39,
+  "t": "nayi dukaan mein {ghusne} se"
+ },
+ {
+  "n": 18,
+  "s": 28.41,
+  "e": 29.1,
+  "t": "log {jhijhakte} hain"
+ },
+ {
+  "n": 19,
+  "s": 29.12,
+  "e": 30.29,
+  "t": "ye {1 rupaya}"
+ },
+ {
+  "n": 20,
+  "s": 30.31,
+  "e": 31.81,
+  "t": "unka {pehla kadam} tha"
+ },
+ {
+  "n": 21,
+  "s": 32.34,
+  "e": 33.35,
+  "t": "{Sharma ji} aaye"
+ },
+ {
+  "n": 22,
+  "s": 33.37,
+  "e": 34.75,
+  "t": "jo hamesha {Raju} ke paas jaate the"
+ },
+ {
+  "n": 23,
+  "s": 35.28,
+  "e": 36.84,
+  "t": "button laga, to {Mohan} ne kaha"
+ },
+ {
+  "n": 24,
+  "s": 37.34,
+  "e": 38.98,
+  "t": "pant neeche se {lambi} hai"
+ },
+ {
+  "n": 25,
+  "s": 39.0,
+  "e": 39.9,
+  "t": "{40} mein chhoti kar doon?"
+ },
+ {
+  "n": 26,
+  "s": 40.42,
+  "e": 41.57,
+  "t": "nahi karwani to {koi baat nahi}"
+ },
+ {
+  "n": 27,
+  "s": 42.19,
+  "e": 42.98,
+  "t": "Sharma ji {maan gaye}"
+ },
+ {
+  "n": 28,
+  "s": 43.55,
+  "e": 44.69,
+  "t": "maan lo roz {30 log}"
+ },
+ {
+  "n": 29,
+  "s": 44.71,
+  "e": 45.69,
+  "t": "button lagwane aate hain"
+ },
+ {
+  "n": 30,
+  "s": 45.71,
+  "e": 48.11,
+  "t": "{10} aur kaam karwate hain"
+ },
+ {
+  "n": 31,
+  "s": 48.13,
+  "e": 49.0,
+  "t": "har ek ke {80 rupaye}"
+ },
+ {
+  "n": 32,
+  "s": 49.53,
+  "e": 50.8,
+  "t": "yaani roz ke {800 rupaye}"
+ },
+ {
+  "n": 33,
+  "s": 51.35,
+  "e": 52.9,
+  "t": "Raju ke {grahak} kam hone lage"
+ },
+ {
+  "n": 34,
+  "s": 53.43,
+  "e": 54.95,
+  "t": "wo khud {poochne} aaya"
+ },
+ {
+  "n": 35,
+  "s": 54.97,
+  "e": 57.16,
+  "t": "bhai, ye chal {kaise} raha hai?"
+ },
+ {
+  "n": 36,
+  "s": 57.18,
+  "e": 58.51,
+  "t": "Mohan ne {kursi} aage badha di"
+ },
+ {
+  "n": 37,
+  "s": 59.07,
+  "e": 61.34,
+  "t": "tumhare kaam mein bhi {yahi} chalta hai"
+ },
+ {
+  "n": 38,
+  "s": 61.36,
+  "e": 62.56,
+  "t": "bada {project} maangne se pehle,"
+ },
+ {
+  "n": 39,
+  "s": 62.58,
+  "e": 65.1,
+  "t": "{boss} ka ek chhota kaam\nbina kahe kar do"
+ },
+ {
+  "n": 40,
+  "s": 65.67,
+  "e": 67.1,
+  "t": "kuch {naya} seekhna hai?"
+ },
+ {
+  "n": 41,
+  "s": 67.12,
+  "e": 68.22,
+  "t": "pehle din sirf {10 minute}"
+ },
+ {
+  "n": 42,
+  "s": 68.74,
+  "e": 70.2,
+  "t": "{pehla kadam} itna chhota rakho"
+ },
+ {
+  "n": 43,
+  "s": 70.22,
+  "e": 72.17,
+  "t": "ki mana karna {mushkil} ho"
+ },
+ {
+  "n": 44,
+  "s": 72.19,
+  "e": 73.28,
+  "t": "tumhara {1 rupaye} wala button kya hai?"
+ },
+ {
+  "n": 45,
+  "s": 73.3,
+  "e": 74.94,
+  "t": "{comment} mein likho"
+ },
+ {
+  "n": 46,
+  "s": 75.52,
+  "e": 76.71,
+  "t": "main hoon {MunafaBhaiJi}"
+ },
+ {
+  "n": 47,
+  "s": 77.18,
+  "e": 79.44,
+  "t": "dhandhe ki baat, kahani ke saath"
+ }
+]

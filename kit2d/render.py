@@ -7,6 +7,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 scene_path, out = sys.argv[1], sys.argv[2]
 stills = [int(a) for a in sys.argv[3:]]
 sc = json.load(open(scene_path))
+if sc.get('capsFile'): sc['caps'] = json.load(open(os.path.join(HERE, '..', sc['capsFile'])))  # captions (Whisper-aligned rows) inlined
 tmp = os.path.join(os.path.dirname(os.path.abspath(out)), "_frames_" + os.path.basename(out).split('.')[0])
 os.makedirs(tmp, exist_ok=True)
 exe = shutil.which("google-chrome") or shutil.which("chromium")

@@ -1,0 +1,920 @@
+{
+"fps": 30,
+"edge": true,
+"capsFile": "ep03/caps_raw.json",
+"endRow": 46,
+"badge": {
+"ep": "EP 03",
+"sub": "₹1 ka button"
+},
+"shots": [
+{
+"type": "shop",
+"sew": true,
+"people": [
+{
+"char": "dukaandar",
+"over": {
+"top": {
+"type": "shirt",
+"c": "#d98b3a"
+}
+},
+"x": -0.2,
+"z": 3.3
+}
+],
+"push": 0.07,
+"dur": 2.53,
+"ov": []
+},
+{
+"type": "facade",
+"sew": true,
+"walkers": [
+{
+"char": "bhabhi",
+"over": null,
+"x0": -90,
+"x1": 340,
+"ta": 0,
+"tb": 3.0,
+"face": 1,
+"ppm": 205
+},
+{
+"char": "dada",
+"over": null,
+"x0": 820,
+"x1": 470,
+"ta": 0.3,
+"tb": 3.0,
+"face": -1,
+"ppm": 205
+}
+],
+"dur": 1.69,
+"ov": [
+{
+"k": "chip",
+"text": "PAGAL?!",
+"x": 470,
+"y": 330,
+"size": 38,
+"rot": -5,
+"t0": 0.3
+}
+]
+},
+{
+"type": "facade",
+"sew": true,
+"walkers": [
+{
+"char": "chacha",
+"over": {
+"top": {
+"type": "kurta",
+"c": "#7a5a8c"
+}
+},
+"x0": 880,
+"x1": 590,
+"ta": 0.2,
+"tb": 2.1,
+"face": -1,
+"ppm": 205
+}
+],
+"dur": 2.68,
+"ov": [
+{
+"k": "chip",
+"text": "Rival darzi seekhne aaya!",
+"x": 400,
+"y": 310,
+"size": 28,
+"rot": 0,
+"t0": 1.34
+}
+]
+},
+{
+"type": "facade",
+"shutter": [
+0.1,
+1.4
+],
+"dur": 2.03,
+"ov": [
+{
+"k": "chip",
+"text": "1 mahina pehle",
+"x": 470,
+"y": 330,
+"size": 32,
+"rot": 0,
+"t0": 0.0
+}
+]
+},
+{
+"type": "facade",
+"zoom": 1.9,
+"fx": 105,
+"fy": 690,
+"push": 0.05,
+"dur": 2.91,
+"ov": []
+},
+{
+"type": "closeup",
+"place": "street",
+"time": "day",
+"char": "chacha",
+"over": {
+"top": {
+"type": "kurta",
+"c": "#7a5a8c"
+}
+},
+"talk": true,
+"t0": 0.2,
+"t1": 3.3,
+"dur": 3.53,
+"ov": [
+{
+"k": "chip",
+"text": "₹10 / button",
+"x": 500,
+"y": 340,
+"size": 32,
+"rot": 0,
+"t0": 2.46
+}
+]
+},
+{
+"type": "facade",
+"sew": [
+2.3,
+3.6
+],
+"walkers": [
+{
+"char": "yuva",
+"over": null,
+"x0": 880,
+"x1": 600,
+"ta": 1.2,
+"tb": 2.4,
+"face": -1,
+"ppm": 205
+},
+{
+"char": "bhabhi",
+"over": null,
+"x0": 900,
+"x1": 520,
+"ta": 2.1,
+"tb": 3.3,
+"face": -1,
+"ppm": 205
+}
+],
+"dur": 3.63,
+"ov": [
+{
+"k": "chip",
+"text": "Din 1",
+"x": 250,
+"y": 330,
+"size": 28,
+"rot": 0,
+"t0": 0.0
+},
+{
+"k": "chip",
+"text": "Din 2",
+"x": 380,
+"y": 330,
+"size": 28,
+"rot": 0,
+"t0": 0.6
+},
+{
+"k": "chip",
+"text": "Din 3",
+"x": 510,
+"y": 330,
+"size": 28,
+"rot": 0,
+"t0": 1.2
+},
+{
+"k": "chip",
+"text": "sirf 2 customer",
+"x": 400,
+"y": 420,
+"size": 28,
+"rot": 0,
+"t0": 2.6
+}
+]
+},
+{
+"type": "shop",
+"zoom": 1.6,
+"fx": 560,
+"fy": 380,
+"people": [
+{
+"char": "dukaandar",
+"over": {
+"top": {
+"type": "shirt",
+"c": "#d98b3a"
+}
+},
+"x": -0.2,
+"z": 3.3
+}
+],
+"dur": 1.81,
+"ov": []
+},
+{
+"type": "shop",
+"sew": [
+0.3,
+3.4
+],
+"zoom": 1.5,
+"fx": 140,
+"fy": 520,
+"people": [
+{
+"char": "dukaandar",
+"over": {
+"top": {
+"type": "shirt",
+"c": "#d98b3a"
+}
+},
+"x": -0.2,
+"z": 3.3,
+"talk": true,
+"tt0": 0.2,
+"tt1": 3.3
+}
+],
+"dur": 3.51,
+"ov": [
+{
+"k": "chip",
+"text": "2 min",
+"x": 420,
+"y": 430,
+"size": 32,
+"rot": 0,
+"t0": 1.2
+},
+{
+"k": "chip",
+"text": "50 paise",
+"x": 420,
+"y": 500,
+"size": 32,
+"rot": 0,
+"t0": 2.54
+}
+]
+},
+{
+"type": "shop",
+"people": [
+{
+"char": "dukaandar",
+"over": {
+"top": {
+"type": "shirt",
+"c": "#d98b3a"
+}
+},
+"x": -0.2,
+"z": 3.3
+}
+],
+"dur": 2.98,
+"ov": [
+{
+"k": "chip",
+"text": "Asli kamai: button ke BAAD",
+"x": 360,
+"y": 330,
+"size": 28,
+"rot": 0,
+"t0": 1.38
+}
+]
+},
+{
+"type": "facade",
+"walkers": [
+{
+"char": "yuva",
+"over": null,
+"x0": 880,
+"x1": 650,
+"ta": 0.0,
+"tb": 1.3,
+"face": -1,
+"ppm": 205
+}
+],
+"dur": 1.82,
+"ov": [
+{
+"k": "chip",
+"text": "Andar jaun?",
+"x": 500,
+"y": 560,
+"size": 28,
+"rot": 3,
+"t0": 1.11
+}
+]
+},
+{
+"type": "facade",
+"mtalk": [
+0.2,
+2.6
+],
+"walkers": [
+{
+"char": "yuva",
+"over": null,
+"x0": 650,
+"x1": 590,
+"ta": 0.0,
+"tb": 1.2,
+"face": -1,
+"ppm": 205
+}
+],
+"dur": 3.22,
+"ov": [
+{
+"k": "chip",
+"text": "₹1 = pehla kadam",
+"x": 360,
+"y": 330,
+"size": 30,
+"rot": 0,
+"t0": 1.99
+}
+]
+},
+{
+"type": "facade",
+"walkers": [
+{
+"char": "seth",
+"over": null,
+"x0": 880,
+"x1": 590,
+"ta": 0.2,
+"tb": 2.3,
+"face": -1,
+"ppm": 205
+}
+],
+"dur": 2.94,
+"ov": [
+{
+"k": "chip",
+"text": "Raju ke purane customer",
+"x": 390,
+"y": 330,
+"size": 26,
+"rot": 0,
+"t0": 1.13
+}
+]
+},
+{
+"type": "shop",
+"sew": [
+0,
+2.0
+],
+"people": [
+{
+"char": "dukaandar",
+"over": {
+"top": {
+"type": "shirt",
+"c": "#d98b3a"
+}
+},
+"x": -0.2,
+"z": 3.3,
+"talk": true,
+"tt0": 0.5,
+"tt1": 1.9
+}
+],
+"dur": 2.06,
+"ov": []
+},
+{
+"type": "closeup",
+"place": "room:darzi",
+"char": "dukaandar",
+"over": {
+"top": {
+"type": "shirt",
+"c": "#d98b3a"
+}
+},
+"talk": true,
+"t0": 0.1,
+"t1": 3.0,
+"dur": 3.08,
+"ov": [
+{
+"k": "chip",
+"text": "₹40",
+"x": 520,
+"y": 340,
+"size": 40,
+"rot": 0,
+"t0": 1.66
+}
+]
+},
+{
+"type": "facade",
+"mtalk": [
+0.1,
+1.4
+],
+"walkers": [
+{
+"char": "seth",
+"over": null,
+"x0": 590,
+"x1": 590,
+"ta": 0,
+"tb": 1,
+"face": -1,
+"ppm": 205
+}
+],
+"dur": 3.13,
+"ov": [
+{
+"k": "chip",
+"text": "Koi dabav nahi",
+"x": 390,
+"y": 330,
+"size": 30,
+"rot": 0,
+"t0": 0.2
+}
+]
+},
+{
+"type": "facade",
+"sew": true,
+"walkers": [
+{
+"char": "seth",
+"over": null,
+"x0": 480,
+"x1": 480,
+"ta": 0,
+"tb": 1,
+"face": -1,
+"ppm": 190
+},
+{
+"char": "bhabhi",
+"over": null,
+"x0": 575,
+"x1": 575,
+"ta": 0,
+"tb": 1,
+"face": -1,
+"ppm": 190
+},
+{
+"char": "yuva",
+"over": null,
+"x0": 665,
+"x1": 665,
+"ta": 0,
+"tb": 1,
+"face": -1,
+"ppm": 190
+}
+],
+"dur": 2.16,
+"ov": [
+{
+"k": "chip",
+"text": "30 log / din",
+"x": 470,
+"y": 600,
+"size": 28,
+"rot": 0,
+"t0": 0.9
+}
+]
+},
+{
+"type": "facade",
+"sew": true,
+"walkers": [
+{
+"char": "seth",
+"over": null,
+"x0": 480,
+"x1": 480,
+"ta": 0,
+"tb": 1,
+"face": -1,
+"ppm": 190
+},
+{
+"char": "bhabhi",
+"over": null,
+"x0": 575,
+"x1": 575,
+"ta": 0,
+"tb": 1,
+"face": -1,
+"ppm": 190
+},
+{
+"char": "yuva",
+"over": null,
+"x0": 665,
+"x1": 665,
+"ta": 0,
+"tb": 1,
+"face": -1,
+"ppm": 190
+}
+],
+"dur": 3.82,
+"ov": [
+{
+"k": "chip",
+"text": "10 aur kaam",
+"x": 470,
+"y": 600,
+"size": 28,
+"rot": 0,
+"t0": 0.3
+},
+{
+"k": "chip",
+"text": "₹80 har ek",
+"x": 470,
+"y": 670,
+"size": 28,
+"rot": 0,
+"t0": 2.72
+}
+]
+},
+{
+"type": "closeup",
+"place": "room:darzi",
+"char": "dukaandar",
+"over": {
+"top": {
+"type": "shirt",
+"c": "#d98b3a"
+}
+},
+"dur": 1.82,
+"ov": [
+{
+"k": "counter",
+"x": 360,
+"y": 610,
+"from": 0,
+"to": 800,
+"prefix": "₹",
+"sub": "roz ki kamai",
+"size": 110,
+"dur": 0.9,
+"t0": 0.5
+}
+]
+},
+{
+"type": "split",
+"left": {
+"room": "darzi2",
+"people": [
+{
+"char": "chacha",
+"over": {
+"top": {
+"type": "kurta",
+"c": "#7a5a8c"
+}
+},
+"x": 0.1,
+"z": 3.4
+}
+]
+},
+"right": {
+"room": "darzi",
+"sew": true,
+"people": [
+{
+"char": "dukaandar",
+"over": {
+"top": {
+"type": "shirt",
+"c": "#d98b3a"
+}
+},
+"x": -0.2,
+"z": 3.3
+},
+{
+"char": "seth",
+"x": 0.55,
+"z": 3.5
+},
+{
+"char": "yuva",
+"x": 0.95,
+"z": 4.0
+},
+{
+"char": "bhabhi",
+"x": -0.7,
+"z": 4.3
+}
+]
+},
+"dur": 2.08,
+"ov": [
+{
+"k": "chip",
+"text": "Raju ki dukaan",
+"x": 180,
+"y": 330,
+"size": 22,
+"rot": 0,
+"t0": 0.2
+},
+{
+"k": "chip",
+"text": "Mohan ki dukaan",
+"x": 540,
+"y": 330,
+"size": 22,
+"rot": 0,
+"t0": 0.2
+}
+]
+},
+{
+"type": "facade",
+"walkers": [
+{
+"char": "chacha",
+"over": {
+"top": {
+"type": "kurta",
+"c": "#7a5a8c"
+}
+},
+"x0": 880,
+"x1": 590,
+"ta": 0.2,
+"tb": 2.0,
+"face": -1,
+"ppm": 205
+}
+],
+"dur": 1.54,
+"ov": []
+},
+{
+"type": "shop",
+"people": [
+{
+"char": "dukaandar",
+"over": {
+"top": {
+"type": "shirt",
+"c": "#d98b3a"
+}
+},
+"x": -0.2,
+"z": 3.3,
+"talk": true,
+"tt0": 2.4,
+"tt1": 3.8
+},
+{
+"char": "chacha",
+"over": {
+"top": {
+"type": "kurta",
+"c": "#7a5a8c"
+}
+},
+"x": 0.8,
+"z": 3.5,
+"talk": true,
+"tt0": 0.2,
+"tt1": 2.0
+}
+],
+"dur": 4.1,
+"ov": []
+},
+{
+"type": "plain",
+"dur": 3.51,
+"ov": [
+{
+"k": "title",
+"x": 360,
+"y": 500,
+"size": 58,
+"lines": [
+{
+"txt": "Tumhare kaam",
+"hi": true
+},
+{
+"txt": "mein bhi yahi"
+},
+{
+"txt": "chalta hai"
+}
+],
+"t0": 0.1
+}
+]
+},
+{
+"type": "plain",
+"dur": 3.09,
+"ov": [
+{
+"k": "card",
+"x": 360,
+"y": 520,
+"icon": "job",
+"w": 660,
+"h": 380,
+"lines": [
+{
+"txt": "Naukri mein",
+"size": 50,
+"hi": true
+},
+{
+"txt": "Bada project maangne se pehle,",
+"size": 30
+},
+{
+"txt": "boss ka chhota kaam bina kahe",
+"size": 30
+}
+],
+"t0": 0.1
+}
+]
+},
+{
+"type": "plain",
+"dur": 3.07,
+"ov": [
+{
+"k": "card",
+"x": 360,
+"y": 400,
+"icon": "clock",
+"w": 660,
+"h": 300,
+"lines": [
+{
+"txt": "Kuch naya seekhna?",
+"size": 44,
+"hi": true
+},
+{
+"txt": "Pehle din sirf 10 minute",
+"size": 34
+}
+],
+"t0": 0.1
+},
+{
+"k": "counter",
+"x": 360,
+"y": 660,
+"from": 0,
+"to": 10,
+"prefix": "",
+"sub": "minute",
+"size": 120,
+"dur": 0.8,
+"t0": 1.95
+}
+]
+},
+{
+"type": "facade",
+"sew": true,
+"dur": 3.45,
+"ov": [
+{
+"k": "card",
+"x": 360,
+"y": 560,
+"icon": "step",
+"w": 620,
+"h": 200,
+"lines": [
+{
+"txt": "Chhota kadam",
+"size": 40,
+"hi": true
+},
+{
+"txt": "= mana karna mushkil",
+"size": 28
+}
+],
+"t0": 1.48
+}
+]
+},
+{
+"type": "plain",
+"dur": 3.33,
+"ov": [
+{
+"k": "title",
+"x": 360,
+"y": 400,
+"size": 56,
+"lines": [
+{
+"txt": "Tumhara ₹1 wala",
+"hi": true
+},
+{
+"txt": "button kya hai?"
+}
+],
+"t0": 0.0
+},
+{
+"k": "box",
+"x": 360,
+"y": 640,
+"w": 560,
+"h": 100,
+"ph": "Comment mein likho...",
+"t0": 1.11
+}
+]
+},
+{
+"type": "shop",
+"sew": true,
+"people": [
+{
+"char": "dukaandar",
+"over": {
+"top": {
+"type": "shirt",
+"c": "#d98b3a"
+}
+},
+"x": -0.2,
+"z": 3.3
+}
+],
+"push": 0.05,
+"dur": 5.08,
+"ov": []
+}
+]
+}
