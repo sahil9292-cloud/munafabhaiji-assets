@@ -17,6 +17,10 @@ if O:
     except Exception:f=ImageFont.load_default()
     t='EP '+str(O.get('ep',''));w=d.textlength(t,font=f)+36
     d.rounded_rectangle((690-w,70,690,118),radius=24,fill=(31,42,56,230));d.text((690-w+18,76),t,font=f,fill=(250,240,220,255))
+    try:
+        _vw,_vh=map(int,subprocess.run(['ffprobe','-v','error','-select_streams','v:0','-show_entries','stream=width,height','-of','csv=p=0:s=x',sys.argv[2]],capture_output=True,text=True).stdout.strip().split('x'))
+        if (_vw,_vh)!=(720,1280):im=im.resize((_vw,_vh),Image.LANCZOS)   # keep the chip in the same place at 1080x1920
+    except Exception:pass
     ovl='work/ovl.png';im.save(ovl)
 # voice: tempo + gap, concatenated
 ins=[];fc=[];n=1;starts=[]

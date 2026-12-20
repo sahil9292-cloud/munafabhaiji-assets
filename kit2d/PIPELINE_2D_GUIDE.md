@@ -73,3 +73,12 @@ Bug jo mila aur fix hua: bot commit mein "unstaged changes" -> `git pull --rebas
 - Aakhri shot mein `audio.tail` (default 1.0 s) jud jata hai. Line ki lambai = mp3 length / tempo + gap.
 - Workflow ab latest *badli hui* job file uthata hai (alphabet ka aakhri nahi), to `z_` naam ki trick ki zaroorat nahi.
 - Demo: `render2d_jobs/fitdemo.json` + `kit2d/scenes/fit_demo.json`.
+
+
+## UPDATE 2026-12-20 (3) -- 1080x1920, logo end card, approved audio, SFX loudness, ep2d helper
+- **1080x1920**: scene JSON mein `"scale": 1.5` (ya env `KIT2D_SCALE=1.5`). Sab drawing SVG hai, to text/logo sharp rehte hain. Render ~2x slow (~30 min), file ~2x badi. `mux2d.py` ka EP chip video ke size ke hisaab se khud scale hota hai. Spec mein `'scale':1.5` likho.
+- **Approved audio as-is**: job `audio.final_audio` = repo mein mp3 (jo Sahil ne sunke approve kiya). mux2d tab voice/sfx/bed dobara mix nahi karta, sirf loudnorm. Binary mp3 git push se jaata hai (connector se nahi).
+- **SFX loudness**: library sounds bahut dhimi hain (machine mean -31 dB, pen -34 dB, voice -13 dB). `db` seedha gain hai, to -17 dB likhne se awaaz gayab ho jaati hai. `tools/ep2d.py` ab har file ko voice ke hisaab se (relative) gain deta hai, peak -3 dBFS se upar nahi.
+- **Logo end card**: scene `"endCard": true` -> `endRow` se logo (kit3d/public/brand/logo.png, jisme naam + tagline hai) pop-in hota hai. Credits layer (logo pill, EP badge, captions with 1 peela word) kit2d/src/ov.js mein hai; captions `capsFile` (Whisper rows) se aate hain.
+- **tools/ep2d.py**: spec (ep03/spec.py jaisa) se scene + job banata hai; shot/overlay/SFX sab caption row number se bandhe hain. Naya shot types: `shop` (andar), `facade` (bahar, customer footpath par), `split`, `plain`; overlays: chip/card/counter/title/box.
+- Upload order jo chala: render -> frames check -> YouTube (notify off) -> Instagram (pehli 1-2 koshish par "still processing" aata hai, 3-4 min baad dobara).
