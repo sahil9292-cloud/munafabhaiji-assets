@@ -6,3 +6,10 @@ ok work_silent.mp4 2418 frames
 37 sounds on 37 hits -> /home/runner/work/munafabhaiji-assets/munafabhaiji-assets/work/palette.wav  (peak -8.4 dBFS)
 ok video2d/ep03.mp4 voice_total 79.6 video 80.6
 seconds: 928
+console: Failed to load resource: net::ERR_FILE_NOT_FOUND
+console: Failed to load resource: net::ERR_FILE_NOT_FOUND
+console: Failed to load resource: net::ERR_FILE_NOT_FOUND
+console: Failed to load resource: net::ERR_FILE_NOT_FOUND
+ok work_silent.mp4 2418 frames
+ok video2d/ep03.mp4 voice_total 0.0 video 80.6
+seconds: 1040
