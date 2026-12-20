@@ -21,11 +21,13 @@ if O:
 # voice: tempo + gap, concatenated
 ins=[];fc=[];n=1;starts=[]
 t=0.0
-vo=A.get('voice',[]);tempo=A.get('tempo',1.15);gap=A.get('gap',0.25)
+vo=[] if A.get('final_audio') else A.get('voice',[]);tempo=A.get('tempo',1.15);gap=A.get('gap',0.25)
 for i,v in enumerate(vo):
     fc.append(f'[{n}:a]atempo={tempo},aresample=44100,aformat=channel_layouts=mono,apad=pad_dur={gap}[v{i}]');ins+=['-i',v];n+=1
     starts.append(t);t+=dur(v)/tempo+gap
 labels=[]
+if A.get('final_audio'):  # an approved, already-mixed audio file is used as-is (no re-mix)
+    ins+=['-i',A['final_audio']];fc.append(f'[{n}:a]aresample=44100,aformat=channel_layouts=mono[fa]');labels.append('[fa]');n+=1;A={k:v for k,v in A.items() if k not in('sfx','hits','bed')}
 if vo:
     fc.append(''.join(f'[v{i}]' for i in range(len(vo)))+f'concat=n={len(vo)}:v=0:a=1[voice]');labels.append('[voice]')
 for j,s in enumerate(A.get('sfx',[])):

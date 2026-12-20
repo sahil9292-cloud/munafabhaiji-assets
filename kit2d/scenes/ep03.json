@@ -7,6 +7,7 @@
 "ep": "EP 03",
 "sub": "₹1 ka button"
 },
+"endCard": true,
 "shots": [
 {
 "type": "shop",

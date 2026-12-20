@@ -8,7 +8,7 @@ def chip(row,text,x,y,off=0.0,size=30,rot=0): return {'k':'chip','row':row,'off'
 def W(who,x0,x1,ta,tb,face,ppm=205): return {'char':who['char'],'over':who.get('over'),'x0':x0,'x1':x1,'ta':ta,'tb':tb,'face':face,'ppm':ppm}
 SHARMA={'char':'seth'}; YUVA={'char':'yuva'}; BHABHI={'char':'bhabhi'}; DADA={'char':'dada'}
 BUSY=[P(SHARMA,x=0.55,z=3.5),P(YUVA,x=0.95,z=4.0),P(BHABHI,x=-0.7,z=4.3),P(DADA,x=1.4,z=4.7)]
-SPEC={'name':'ep03','caps':'ep03/caps_raw.json','endRow':46,'end':80.6,
+SPEC={'name':'ep03','caps':'ep03/caps_raw.json','endRow':46,'endCard':True,'final_audio':'ep03/final_audio.mp3','end':80.6,
  'badge':{'ep':'EP 03','sub':'\u20b91 ka button'},
  'voice':[f'ep03/voice/l{i:02d}.mp3' for i in range(1,12)],'bed':{'file':'sfx/street_amb.mp3','db':-24},
  'shots':[
