@@ -1,0 +1,511 @@
+{
+"scene": "kit2d/scenes/ep03.json",
+"name": "ep03",
+"audio": {
+"voice": [
+"ep03/voice/l01.mp3",
+"ep03/voice/l02.mp3",
+"ep03/voice/l03.mp3",
+"ep03/voice/l04.mp3",
+"ep03/voice/l05.mp3",
+"ep03/voice/l06.mp3",
+"ep03/voice/l07.mp3",
+"ep03/voice/l08.mp3",
+"ep03/voice/l09.mp3",
+"ep03/voice/l10.mp3",
+"ep03/voice/l11.mp3"
+],
+"gap": 0.25,
+"tempo": 1.15,
+"sfx": [
+{
+"file": "sfx/footsteps_dirt.mp3",
+"at": 4.52,
+"db": -21
+},
+{
+"file": "sfx/shop_door_bell.mp3",
+"at": 4.62,
+"db": -16
+},
+{
+"file": "sfx/pen_scribble.mp3",
+"at": 6.9,
+"db": -19
+},
+{
+"file": "sfx/shutter_up.mp3",
+"at": 7.0,
+"db": -18
+},
+{
+"file": "sfx/men_laugh.mp3",
+"at": 12.14,
+"db": -15
+},
+{
+"file": "sfx/pen_scribble.mp3",
+"at": 14.3,
+"db": -19
+},
+{
+"file": "sfx/pen_scribble.mp3",
+"at": 15.37,
+"db": -19
+},
+{
+"file": "sfx/wall_clock_tick.mp3",
+"at": 15.37,
+"db": -21
+},
+{
+"file": "sfx/pen_scribble.mp3",
+"at": 15.97,
+"db": -19
+},
+{
+"file": "sfx/pen_scribble.mp3",
+"at": 16.57,
+"db": -19
+},
+{
+"file": "sfx/shop_door_bell.mp3",
+"at": 16.67,
+"db": -19
+},
+{
+"file": "sfx/shop_door_bell.mp3",
+"at": 17.47,
+"db": -20
+},
+{
+"file": "sfx/pen_scribble.mp3",
+"at": 17.97,
+"db": -19
+},
+{
+"file": "sfx/sewing_machine.mp3",
+"at": 21.11,
+"db": -17
+},
+{
+"file": "sfx/pen_scribble.mp3",
+"at": 22.01,
+"db": -19
+},
+{
+"file": "sfx/pen_scribble.mp3",
+"at": 23.35,
+"db": -19
+},
+{
+"file": "sfx/footsteps_dirt.mp3",
+"at": 27.3,
+"db": -21
+},
+{
+"file": "sfx/shop_door_bell.mp3",
+"at": 29.32,
+"db": -18
+},
+{
+"file": "sfx/pen_scribble.mp3",
+"at": 31.11,
+"db": -19
+},
+{
+"file": "sfx/footsteps_dirt.mp3",
+"at": 32.54,
+"db": -20
+},
+{
+"file": "sfx/shop_door_bell.mp3",
+"at": 32.64,
+"db": -17
+},
+{
+"file": "sfx/sewing_machine.mp3",
+"at": 35.28,
+"db": -18
+},
+{
+"file": "sfx/tape_snap.mp3",
+"at": 38.64,
+"db": -16
+},
+{
+"file": "sfx/pen_scribble.mp3",
+"at": 39.0,
+"db": -19
+},
+{
+"file": "sfx/sewing_machine.mp3",
+"at": 43.55,
+"db": -20
+},
+{
+"file": "sfx/pen_scribble.mp3",
+"at": 44.45,
+"db": -19
+},
+{
+"file": "sfx/pen_scribble.mp3",
+"at": 46.01,
+"db": -19
+},
+{
+"file": "sfx/pen_scribble.mp3",
+"at": 48.43,
+"db": -19
+},
+{
+"file": "sfx/notes_count.mp3",
+"at": 50.03,
+"db": -16
+},
+{
+"file": "sfx/footsteps_dirt.mp3",
+"at": 53.73,
+"db": -20
+},
+{
+"file": "sfx/shop_door_bell.mp3",
+"at": 53.83,
+"db": -17
+},
+{
+"file": "sfx/chair_pull.mp3",
+"at": 57.38,
+"db": -17
+},
+{
+"file": "sfx/notes_count.mp3",
+"at": 67.62,
+"db": -16
+},
+{
+"file": "sfx/wall_clock_tick.mp3",
+"at": 68.02,
+"db": -21
+},
+{
+"file": "sfx/sewing_machine.mp3",
+"at": 75.72,
+"db": -22
+}
+],
+"hits": [
+{
+"t": 2.83,
+"label": "pop",
+"sfx": "pop",
+"opts": {
+"gain": 0.32
+}
+},
+{
+"t": 5.56,
+"label": "pop",
+"sfx": "pop",
+"opts": {
+"gain": 0.32
+}
+},
+{
+"t": 6.75,
+"label": "whoosh",
+"sfx": "whoosh",
+"opts": {
+"gain": 0.3,
+"from": 300,
+"to": 3000
+}
+},
+{
+"t": 6.9,
+"label": "pop",
+"sfx": "pop",
+"opts": {
+"gain": 0.32
+}
+},
+{
+"t": 14.3,
+"label": "pop",
+"sfx": "pop",
+"opts": {
+"gain": 0.32
+}
+},
+{
+"t": 15.37,
+"label": "pop",
+"sfx": "pop",
+"opts": {
+"gain": 0.32
+}
+},
+{
+"t": 15.97,
+"label": "pop",
+"sfx": "pop",
+"opts": {
+"gain": 0.32
+}
+},
+{
+"t": 16.57,
+"label": "pop",
+"sfx": "pop",
+"opts": {
+"gain": 0.32
+}
+},
+{
+"t": 17.97,
+"label": "pop",
+"sfx": "pop",
+"opts": {
+"gain": 0.32
+}
+},
+{
+"t": 22.01,
+"label": "pop",
+"sfx": "pop",
+"opts": {
+"gain": 0.32
+}
+},
+{
+"t": 23.35,
+"label": "pop",
+"sfx": "pop",
+"opts": {
+"gain": 0.32
+}
+},
+{
+"t": 25.7,
+"label": "pop",
+"sfx": "pop",
+"opts": {
+"gain": 0.32
+}
+},
+{
+"t": 25.9,
+"label": "riser",
+"sfx": "riser",
+"opts": {
+"gain": 0.28,
+"len": 1.4
+}
+},
+{
+"t": 28.41,
+"label": "pop",
+"sfx": "pop",
+"opts": {
+"gain": 0.32
+}
+},
+{
+"t": 31.11,
+"label": "pop",
+"sfx": "pop",
+"opts": {
+"gain": 0.32
+}
+},
+{
+"t": 33.47,
+"label": "pop",
+"sfx": "pop",
+"opts": {
+"gain": 0.32
+}
+},
+{
+"t": 39.0,
+"label": "pop",
+"sfx": "pop",
+"opts": {
+"gain": 0.32
+}
+},
+{
+"t": 40.62,
+"label": "pop",
+"sfx": "pop",
+"opts": {
+"gain": 0.32
+}
+},
+{
+"t": 44.45,
+"label": "pop",
+"sfx": "pop",
+"opts": {
+"gain": 0.32
+}
+},
+{
+"t": 46.01,
+"label": "pop",
+"sfx": "pop",
+"opts": {
+"gain": 0.32
+}
+},
+{
+"t": 48.43,
+"label": "pop",
+"sfx": "pop",
+"opts": {
+"gain": 0.32
+}
+},
+{
+"t": 50.03,
+"label": "pop",
+"sfx": "pop",
+"opts": {
+"gain": 0.32
+}
+},
+{
+"t": 50.93,
+"label": "bell",
+"sfx": "bell",
+"opts": {
+"pitch": "G5",
+"gain": 0.34,
+"len": 1.5,
+"verb": 0.4
+}
+},
+{
+"t": 51.35,
+"label": "whoosh",
+"sfx": "whoosh",
+"opts": {
+"gain": 0.28
+}
+},
+{
+"t": 51.55,
+"label": "pop",
+"sfx": "pop",
+"opts": {
+"gain": 0.32
+}
+},
+{
+"t": 51.55,
+"label": "pop",
+"sfx": "pop",
+"opts": {
+"gain": 0.32
+}
+},
+{
+"t": 53.73,
+"label": "whoosh",
+"sfx": "whoosh",
+"opts": {
+"gain": 0.26
+}
+},
+{
+"t": 59.17,
+"label": "pop",
+"sfx": "pop",
+"opts": {
+"gain": 0.32
+}
+},
+{
+"t": 62.68,
+"label": "pop",
+"sfx": "pop",
+"opts": {
+"gain": 0.32
+}
+},
+{
+"t": 65.77,
+"label": "pop",
+"sfx": "pop",
+"opts": {
+"gain": 0.32
+}
+},
+{
+"t": 67.62,
+"label": "pop",
+"sfx": "pop",
+"opts": {
+"gain": 0.32
+}
+},
+{
+"t": 70.22,
+"label": "pop",
+"sfx": "pop",
+"opts": {
+"gain": 0.32
+}
+},
+{
+"t": 70.22,
+"label": "swell",
+"sfx": "swell",
+"opts": {
+"gain": 0.3
+}
+},
+{
+"t": 72.19,
+"label": "pop",
+"sfx": "pop",
+"opts": {
+"gain": 0.32
+}
+},
+{
+"t": 73.3,
+"label": "pop",
+"sfx": "pop",
+"opts": {
+"gain": 0.32
+}
+},
+{
+"t": 73.8,
+"label": "type",
+"sfx": "type",
+"opts": {
+"gain": 0.22,
+"len": 0.9
+}
+},
+{
+"t": 75.52,
+"label": "bell",
+"sfx": "bell",
+"opts": {
+"pitch": "C6",
+"gain": 0.26,
+"len": 1.6,
+"verb": 0.4
+}
+}
+],
+"hits_db": -6,
+"bed": {
+"file": "sfx/street_amb.mp3",
+"db": -24
+}
+}
+}
