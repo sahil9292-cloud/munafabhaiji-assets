@@ -11,7 +11,14 @@ window.EXTRA=window.EXTRA||{};
    return{p,P:getChar(p.char,p.over),Z:z0+(z1-z0)*e,X:x0+(x1-x0)*e,mv:k>0&&k<1};}).sort((a,b)=>b.Z-a.Z);
   return L.map(({p,P,Z,X,mv})=>walkBody(P,{Zc:Z,Xc:X,t:t+(p.toff||0),walk:mv,talk:p.talk,t0:p.tt0,t1:p.tt1,glance:p.look||0,stride:stride||0.38})).join('');}
  function sewing(s,t){const v=s.sew;return v===true||(Array.isArray(v)&&t>=v[0]&&t<=v[1]);}
- function shopInner(s,t){window.CURT=t;window.SEW=sewing(s,t);const R=room(s.room||'darzi',t,{});roomCam();return R.back+peopleSVG(s.people,t,s.stride)+R.front;}
+ function shopInner(s,t){window.CURT=t;window.SEW=sewing(s,t);const R=room(s.room||'darzi',t,{});roomCam();
+  const P=s.par;if(!P)return R.back+peopleSVG(s.people,t,s.stride)+R.front;
+  // parallax: far wall moves least, people medium, counter + foreground most (depth feel). par:{dx} = total sideways camera travel in px
+  const dx=(P.dx||0)*(ez(Math.min(1,t/s.dur))-0.5);
+  const shaft=`<polygon points="300,320 420,320 600,990 110,990" fill="#fff3c0" opacity=".17"/>`;
+  let coin='';if(s.coin){const c=s.coin,k=Math.min(1,Math.max(0,(t-c.t0)/0.45));if(t>=c.t0){const y=c.y0+(c.y1-c.y0)*k*k-(k>=1?Math.abs(Math.sin((t-c.t0-0.45)*14))*26*Math.max(0,1-(t-c.t0-0.45)/0.5):0);coin=`<g transform="translate(${c.x},${y})"><circle r="24" fill="#f2c14e" stroke="#7a5a1a" stroke-width="4"/><text y="9" text-anchor="middle" font-size="24" font-weight="800" fill="#6B2234">\u20B91</text></g>`;}}
+  let fg='';if(s.fg){fg=`<defs><filter id="fgb"><feGaussianBlur stdDeviation="6"/></filter></defs><g filter="url(#fgb)" transform="translate(${-dx*2.2-170},0)"><line x1="-40" y1="190" x2="330" y2="190" stroke="#3a2a20" stroke-width="10"/><line x1="110" y1="190" x2="110" y2="225" stroke="#3a2a20" stroke-width="6"/><path d="M20,235 L110,225 L200,235 L250,300 L205,330 L180,305 L185,620 L35,620 L40,305 L15,330 L-30,300Z" fill="#a8452e" opacity=".92"/></g>`;}
+  return `<g transform="translate(${-dx*0.45},0)">${R.back}${shaft}</g><g transform="translate(${-dx},0)">${peopleSVG(s.people,t,s.stride)}</g><g transform="translate(${-dx*1.8},0)">${R.front}${coin}</g>${fg}`;}
  function zoomWrap(g,s,t){const dl=1+(s.push==null?0.04:s.push)*ez(Math.min(1,t/s.dur));
   if(s.zoom){const fx=s.fx==null?360:s.fx,fy=s.fy==null?560:s.fy,zz=1+(s.zoom-1)*ez(Math.min(1,t/Math.min(s.dur,2.0)));return `<g transform="translate(360,620) scale(${zz*dl}) translate(${-fx},${-fy})">${g}</g>`;}
   return `<g transform="translate(360,560) scale(${dl}) translate(-360,-560)">${g}</g>`;}

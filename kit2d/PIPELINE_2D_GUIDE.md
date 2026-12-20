@@ -82,3 +82,5 @@ Bug jo mila aur fix hua: bot commit mein "unstaged changes" -> `git pull --rebas
 - **Logo end card**: scene `"endCard": true` -> `endRow` se logo (kit3d/public/brand/logo.png, jisme naam + tagline hai) pop-in hota hai. Credits layer (logo pill, EP badge, captions with 1 peela word) kit2d/src/ov.js mein hai; captions `capsFile` (Whisper rows) se aate hain.
 - **tools/ep2d.py**: spec (ep03/spec.py jaisa) se scene + job banata hai; shot/overlay/SFX sab caption row number se bandhe hain. Naya shot types: `shop` (andar), `facade` (bahar, customer footpath par), `split`, `plain`; overlays: chip/card/counter/title/box.
 - Upload order jo chala: render -> frames check -> YouTube (notify off) -> Instagram (pehli 1-2 koshish par "still processing" aata hai, 3-4 min baad dobara).
+
+- **ANIMATION RULES**: scene banane se pehle `kit2d/ANIMATION_RULES.md` padho (chehra na chhupe, kirdaar zinda, har shot mein kaam + camera, andar aane par camera andar, border `edgeW` 44).

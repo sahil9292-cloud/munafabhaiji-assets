@@ -1,0 +1,44 @@
+# kit2d -- ANIMATION RULES (har episode ke scene se pehle padho)
+Maqsad: "do log baat kar rahe hain" nahi, **zinda duniya** -- har shot mein emotion, harkat, detail aur camera. (Ep 03 ke review se, Dec 2026.)
+
+## A. Chhe niyam jo kabhi nahi tootne chahiye
+1. **Chehra kabhi nahi chhupna.** Board, foreground prop, chip, counter, caption -- koi bhi cheez kirdaar ke sir/chehre par nahi aani chahiye. Pehle har shot ka "face box" socho; board/prop/overlay us box se door. Foreground blur-prop sirf frame ke kinare se guzre.
+2. **Mukhya kirdaar kabhi khada-sthir nahi.** Har waqt halki zindagi: saans (chhati upar-neeche), palak jhapakna, sir ka halka jhukna/ghoomna, vazan badalna. Bolte waqt haath/sir ka gesture. Koi shot "khada hai aur bol raha hai" nahi.
+3. **Har shot mein ek kaam (verb).** silai karna, andar aana, kursi khinchna, paisa gina, line mein lagna, naap lena. Sirf baat karte chehre ke shots kam; kaam wale shots zyada.
+4. **Har shot mein camera move.** push-in, pull-out, pan, parallax, follow-the-walker, whip. Ek hi type baar baar nahi.
+5. **Koi andar aaye to camera bhi andar jaaye.** Bahar ka shot (door/footpath) -> cut ya dolly -> andar ka shot jahan customer andar aata hai, aur dukaan ke andar ka reaction/dealing dikhe. Customer ko sirf bahar khada mat chhodo.
+6. **Har 2 se 3 second mein nayi visual cheez** (naya angle, naya kaam, nayi prop, text pop). 16 second ka static card nahi.
+
+## B. Shot ki bhasha (har line ke liye 2 se 3 shots)
+- Establishing (wide/bahar) -> Medium (kaam + kirdaar) -> Close/Insert (haath, sikka, needle, face reaction) -> Reaction (doosre ka chehra).
+- Emotion har beat par likho: hairat, shak, garv, thakaan, khushi. Chehre + sharir dono se dikhao; emotion wale beats par closeup.
+- Hook ka pehla frame: takraav ya hairani (payoff-first), mute par bhi samajh aaye.
+- Ending loop: aakhri shot = pehle frame jaisa.
+
+## C. Parallax aur camera
+- Layers: door/wall (kam hile) < kirdaar (medium) < counter/board (zyada) < foreground (sabse zyada, blur, sirf kinare). Pan 120 px se zyada nahi (board/plate kat jaate hain). Dolly-in 6 se 12%.
+- Foreground prop kirdaar ke chehre ke raaste mein na aaye: shuru mein kinare par, phir bahar.
+- Roshni ki patti, zameen ki chhaya, halka dhool/dhaaga -- chhoti cheezein depth deti hain.
+
+## D. Detail aur real feel
+- Har jagah ka apna background-activity: passersby, latakta board hilta hua, ghadi, machine ka needle/wheel, kapda swing.
+- Secondary motion: kapde/dupatta/tape hilein jab kirdaar hile. Prop ke saath interaction (sikka girke uchhale, kursi ghise).
+- Awaaz harkat se bandhi ho (SFX = jo dikhta hai wahi). SFX loud rakho, har awaaz sunai de.
+
+## E. Frame aur border (YouTube/Instagram side se thoda crop karte hain)
+- Canvas 720x1280 (scale 1.5 = 1080x1920). Paper border `edgeW` 44 (default naye episodes mein). Important cheezein left/right se kam se kam 60 px andar.
+- Safe area: upar 10% (128 px) khali, neeche 30% sirf caption, right 15% khali. Mukhya action y 130 se 760.
+- Credits: logo pill/EP badge border ke andar (x = edgeW + 18). Caption ek line 22 characters se zyada ho to 2 line.
+
+## F. Render se pehle QA (stills dekhke)
+Har shot ka shuru, beech aur aakhir frame: (1) chehra dikh raha? (2) kuch hil raha hai? (3) text/board kat to nahi raha (kinare)? (4) caption chehre par to nahi? (5) pichhle shot se alag lag raha hai? Tabhi render.
+
+## G. Ep 03 mein jo galtiyan hui (dobara nahi)
+- Hanging board se chehra chhup gaya; foreground shirt chehre par aaya.
+- Mukhya kirdaar khada raha, koi harkat/emotion nahi.
+- Customer ke andar aane par camera andar nahi gaya.
+- Aakhri 16 second static cards. Video 80 second (lamba).
+- Side crop: border patla tha.
+
+## H. kit2d mein abhi kya kami (banana hai)
+Gesture/emotion presets (hairat, shak, garv), haath ke props (needle, notebook, sikka), "enter" shot (door cut + dolly), camera presets (push/pan/whip) har shot type par, face-box overlap checker. Jab tak nahi hain, scene JSON mein camera `par`, `push`, `zoom` aur kaam wale shots se kaam chalao.

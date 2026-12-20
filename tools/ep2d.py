@@ -33,7 +33,7 @@ for d in spec.get('sfx',[]):sfx.append({'file':d['file'],'at':round(T(d),2),'db'
 for d in spec.get('hits',[]):hits.append({'t':round(T(d),2),'label':d['sfx'],'sfx':d['sfx'],'opts':d.get('opts',{})})
 for x in sfx:x['db']=gain(x['file'],REL.get(os.path.basename(x['file'])[:-4],-12))
 sfx.sort(key=lambda x:x['at']);hits.sort(key=lambda x:x['t'])
-scene={'fps':30,'edge':True,'capsFile':spec['caps'],'endRow':spec['endRow'],'badge':spec['badge'],'endCard':spec.get('endCard',False),'scale':spec.get('scale',1),'shots':shots}
+scene={'fps':30,'edge':True,'capsFile':spec['caps'],'endRow':spec['endRow'],'badge':spec['badge'],'endCard':spec.get('endCard',False),'scale':spec.get('scale',1),'edgeW':spec.get('edgeW',44),'shots':shots}
 sp=f"kit2d/scenes/{spec['name']}.json";json.dump(scene,open(sp,'w'),ensure_ascii=False,indent=0)
 job={'scene':sp,'name':spec['name'],'audio':{'voice':spec['voice'],'gap':0.25,'tempo':1.15,'sfx':sfx,'hits':hits,'hits_db':-6,'bed':dict(spec['bed'],db=gain(spec['bed']['file'],spec['bed'].get('rel',-17)))}}
 if spec.get('final_audio'):job['audio']['final_audio']=spec['final_audio']
