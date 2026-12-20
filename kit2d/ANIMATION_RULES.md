@@ -1,6 +1,13 @@
 # kit2d -- ANIMATION RULES (har episode ke scene se pehle padho)
 Maqsad: "do log baat kar rahe hain" nahi, **zinda duniya** -- har shot mein emotion, harkat, detail aur camera. (Ep 03 ke review se, Dec 2026.)
 
+## 0. SABSE PEHLA NIYAM: kit2d sirf template nahi, CREATE karne ki jagah hai
+- Pehle socho scene **kaisa dikhna chahiye** (kahani, emotion, jagah, kaam), phir kit2d mein usse banao. "Template mein jo hai wahi lagao" kabhi nahi.
+- Jo kit2d mein nahi hai (nayi prop, nayi dukaan/jagah, nayi pose ya gesture, naya chehra/emotion, naya shot type, naya camera move, nayi animation) -- wo **BANAO**. "Kit mein nahi hai, rehne do / kaam chalao" **mana hai**. Limitation bahana nahi hai, banane ka kaam hai.
+- Templates (T1 se T5) sirf shuruaat ya reference ke liye. Episode ki zaroorat badi ho to nayi cheez code mein likho: `kit2d/src/` mein reusable (agle episodes ke liye) ya episode-specific ho to alag file.
+- Focus **quality aur creation** par: har shot dekhne mein behtar hona chahiye, sirf "ban gaya" nahi. Agar stills flat ya boring lagen to shot dobara design karo, sasta samjhauta nahi.
+- Kuch naya banane se pehle 2 line mein likho: kya banana hai, kaisa dikhega, kaise hilega. Phir banao, stills dikhao.
+
 ## A. Chhe niyam jo kabhi nahi tootne chahiye
 1. **Chehra kabhi nahi chhupna.** Board, foreground prop, chip, counter, caption -- koi bhi cheez kirdaar ke sir/chehre par nahi aani chahiye. Pehle har shot ka "face box" socho; board/prop/overlay us box se door. Foreground blur-prop sirf frame ke kinare se guzre.
 2. **Mukhya kirdaar kabhi khada-sthir nahi.** Har waqt halki zindagi: saans (chhati upar-neeche), palak jhapakna, sir ka halka jhukna/ghoomna, vazan badalna. Bolte waqt haath/sir ka gesture. Koi shot "khada hai aur bol raha hai" nahi.
@@ -40,5 +47,5 @@ Har shot ka shuru, beech aur aakhir frame: (1) chehra dikh raha? (2) kuch hil ra
 - Aakhri 16 second static cards. Video 80 second (lamba).
 - Side crop: border patla tha.
 
-## H. kit2d mein abhi kya kami (banana hai)
-Gesture/emotion presets (hairat, shak, garv), haath ke props (needle, notebook, sikka), "enter" shot (door cut + dolly), camera presets (push/pan/whip) har shot type par, face-box overlap checker. Jab tak nahi hain, scene JSON mein camera `par`, `push`, `zoom` aur kaam wale shots se kaam chalao.
+## H. Jo kit2d mein abhi nahi hai wo BANANA hai (kaam chalao nahi)
+Gesture/emotion presets (hairat, shak, garv, thakaan), haath ke props (needle, notebook, sikka, kainchi), "enter" shot (door cut + dolly), camera presets (push/pan/whip/follow) har shot type par, face-box overlap checker, nayi jagahein/props jo kahani maange. Episode mein inki zaroorat padte hi pehle inhe banao, phir scene.
