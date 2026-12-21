@@ -1,12 +1,32 @@
-<emotion value="neutral"/> मेरे LinkedIn पर 5,000 connections थे, और पापा की लाल डायरी में सिर्फ़ 31 नाम। <break time="300ms"/> हम सब उस पर हँसते थे।
-<emotion value="frustrated"/> दीदी की शादी में 2 लाख कम पड़ गए। मैं sales में हूँ, सोचा, फ़ोन घुमाऊँगा, काम हो जाएगा।
-<emotion value="neutral"/> बड़े चाचा से छोटी बुआ तक, सबने कहा, "अभी हाथ तंग है।"
-<emotion value="frustrated"/> <speed ratio="1.05"/> गुस्से में मैंने पापा की डायरी उठाई और सबके सामने पढ़ दी। "बड़े चाचा, 2009, आपके बेटे की शादी, 21,000।"
-<emotion value="surprised"/> चाचा का चेहरा उतर गया। <break time="400ms"/> कमरे में सन्नाटा छा गया।
-<emotion value="calm"/> <speed ratio="0.9"/> पापा ने धीरे से डायरी ले ली। "ये माँगने के लिए नहीं लिखी थी, बेटा।"
-<emotion value="calm"/> <speed ratio="0.9"/> उन्होंने एक पन्ना खोला। "1998। घर गिरवी था। मेरी बहन, छोटी बुआ ने 50,000 दिए, बिना माँगे।" <break time="300ms"/> बुआ की आँखें भर आईं।
-<emotion value="calm"/> <speed ratio="0.85"/> पापा बोले, "मैं ये इसलिए लिखता था कि याद रहे, कौन कब साथ खड़ा था। ये नहीं कि कौन कितना देगा।"
-<emotion value="content"/> अगली सुबह बड़े चाचा 21,000 से ज़्यादा का लिफ़ाफ़ा लाए। फिर 9 और रिश्तेदार, बिना बुलाए। कुल 2 लाख 30 हज़ार।
-<emotion value="proud"/> <speed ratio="0.9"/> मेरे पास 5,000 लोग थे। पापा के पास 31, और 31 काफ़ी थे।
-<emotion value="calm"/> जो बिना माँगे मदद करता है, वो मुसीबत में अकेला नहीं पड़ता। इस हफ़्ते किसी एक की मदद करो। कमेंट में बताओ, तुम्हारे 31 में कौन-कौन हैं?
+<emotion value="neutral"/> मेरे LinkedIn पर 5,000 connections थे,
+<emotion value="neutral"/> और पापा की लाल डायरी में सिर्फ़ 31 नाम।
+<emotion value="neutral"/> हम सब उस पर हँसते थे।
+<emotion value="frustrated"/> दीदी की शादी में 2 लाख कम पड़ गए।
+<emotion value="neutral"/> मैं sales में हूँ,
+<emotion value="neutral"/> सोचा, फ़ोन घुमाऊँगा, काम हो जाएगा।
+<emotion value="neutral"/> बड़े चाचा से छोटी बुआ तक,
+<emotion value="neutral"/> सबने कहा, "अभी हाथ तंग है।"
+<emotion value="frustrated"/> गुस्से में मैंने पापा की डायरी उठाई
+<emotion value="frustrated"/> और सबके सामने पढ़ दी।
+<emotion value="frustrated"/> "बड़े चाचा, 2009, आपके बेटे की शादी, 21,000।"
+<emotion value="surprised"/> चाचा का चेहरा उतर गया।
+<emotion value="surprised"/> कमरे में सन्नाटा छा गया।
+<emotion value="calm"/> पापा ने धीरे से डायरी ले ली।
+<emotion value="calm"/> "ये माँगने के लिए नहीं लिखी थी, बेटा।"
+<emotion value="calm"/> उन्होंने एक पन्ना खोला।
+<emotion value="calm"/> "1998। घर गिरवी था।
+<emotion value="calm"/> मेरी बहन, छोटी बुआ ने 50,000 दिए, बिना माँगे।"
+<emotion value="calm"/> बुआ की आँखें भर आईं।
+<emotion value="calm"/> पापा बोले, "मैं ये इसलिए लिखता था
+<emotion value="calm"/> कि याद रहे, कौन कब साथ खड़ा था।
+<emotion value="calm"/> ये नहीं कि कौन कितना देगा।"
+<emotion value="content"/> अगली सुबह बड़े चाचा 21,000 से ज़्यादा का लिफ़ाफ़ा लाए।
+<emotion value="content"/> फिर 9 और रिश्तेदार, बिना बुलाए।
+<emotion value="content"/> कुल 2 लाख 30 हज़ार।
+<emotion value="proud"/> मेरे पास 5,000 लोग थे।
+<emotion value="proud"/> पापा के पास 31, और 31 काफ़ी थे।
+<emotion value="calm"/> जो बिना माँगे मदद करता है,
+<emotion value="calm"/> वो मुसीबत में अकेला नहीं पड़ता।
+<emotion value="calm"/> इस हफ़्ते किसी एक की मदद करो।
+<emotion value="calm"/> कमेंट में बताओ, तुम्हारे 31 में कौन-कौन हैं?
 <emotion value="content"/> मैं हूँ मुनाफ़ा भाई जी। धंधे की बात, कहानी के साथ!

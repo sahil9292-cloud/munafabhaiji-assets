@@ -37,7 +37,7 @@ const OV=(()=>{
   for(const c of caps){const f0=Math.round(c.s*fps),len=Math.max(4,Math.round((c.e+0.03)*fps)-f0);if(i<f0||i>=f0+len)continue;
    const f=i-f0,sp=Math.min(1.05,bk(Math.min(1,f/7))),out=Math.min(1,Math.max(0,(f0+len-i)/2)),lines=aw(c.t),h=lines.length*41+30;let mx=0;lines.forEach(l=>mx=Math.max(mx,l.replace(/[{}]/g,'').length));const w=mx*20.6+60;let tx='';
    lines.forEach((l,k)=>{const parts=l.split(/(\{[^}]+\})/).filter(Boolean).map(p=>p.startsWith('{')?`<tspan fill="${YEL}">${esc(p.slice(1,-1))}</tspan>`:`<tspan fill="#fff">${esc(p)}</tspan>`).join('');tx+=`<text x="0" y="${-h/2+31+k*41}" text-anchor="middle" font-size="34.7" font-weight="800" xml:space="preserve">${parts}</text>`;});
-   o+=`<g transform="translate(307,813) scale(${0.9+0.1*sp})" opacity="${Math.min(1,sp*1.6)*out}"><rect x="${-w/2}" y="${-h/2}" width="${w}" height="${h}" rx="19" fill="rgba(43,29,20,0.93)"/>${tx}</g>`;}
+   o+=`<g transform="translate(${sc.capX||307},${sc.capY||813}) scale(${(0.9+0.1*sp)*(sc.capScale||1)})" opacity="${Math.min(1,sp*1.6)*out}"><rect x="${-w/2}" y="${-h/2}" width="${w}" height="${h}" rx="19" fill="rgba(43,29,20,0.93)"/>${tx}</g>`;}
   return o;}
  return{shotOv,credits};
 })();

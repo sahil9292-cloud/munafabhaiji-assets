@@ -18,7 +18,7 @@ Object.assign(PRESETS,{
 });
 
 /* ---------------- moods (wrap headFront) ---------------- */
-const E4MOOD={shy:{brow:1,lid:.5,mouth:'flat',sweat:1},sad:{brow:-3,lid:.34,mouth:'frown',tear:1},shock:{brow:12,lid:0,mouth:'o'},worry:{brow:-2,lid:.1,mouth:'flat',sweat:1},warm:{brow:2.5,lid:.16,mouth:'smile'},stern:{brow:-7,lid:.22,mouth:'flat'},smug:{brow:3,lid:.28,mouth:'smirk'}};
+const E4MOOD={shy:{brow:4,lid:.42,mouth:'flat',sweat:1},sad:{brow:-3,lid:.34,mouth:'frown',tear:1},shock:{brow:12,lid:0,mouth:'o'},worry:{brow:-2,lid:.1,mouth:'flat',sweat:1},warm:{brow:2.5,lid:.16,mouth:'smile'},stern:{brow:-7,lid:.22,mouth:'flat'},smug:{brow:3,lid:.28,mouth:'smirk'}};
 const _hf04=headFront;
 headFront=function(P,ex){
   const M=P.mood&&E4MOOD[P.mood];if(!M)return _hf04(P,ex);
@@ -28,12 +28,13 @@ headFront=function(P,ex){
     c+=`<path d="M${x-34},-44 L${x+34},-44 L${x+34},${yb} Q${x},${yb+7} ${x-34},${yb}Z" fill="${SK}"/><path d="M${x-31},${yb} Q${x},${yb+7} ${x+31},${yb}" stroke="#1a0f0a" stroke-width="7" fill="none" stroke-linecap="round"/>`;}
   if(ex.talk<0.12&&M.mouth!=='smile'){
     c+=`<path d="M-44,${my-1} L44,${my-1} L44,${my+26} L-44,${my+26}Z" fill="${SK}"/>`;
-    const lc=P.lip||'#6b2c22',w=P.lip?8:6;
+    const lc=P.lip||'#5a2218',w=P.lip?9:9;
     if(M.mouth==='flat')c+=`<path d="M-26,${my+10} Q0,${my+13} 26,${my+10}" stroke="${lc}" stroke-width="${w}" fill="none" stroke-linecap="round"/>`;
     if(M.mouth==='frown')c+=`<path d="M-30,${my+17} C-12,${my+3} 12,${my+3} 30,${my+17}" stroke="${lc}" stroke-width="${w}" fill="none" stroke-linecap="round"/>`;
     if(M.mouth==='o')c+=`<ellipse cx="0" cy="${my+14}" rx="14" ry="18" fill="#3d1410"/><ellipse cx="0" cy="${my+22}" rx="9" ry="6" fill="#c0564a"/>`;
     if(M.mouth==='smirk')c+=`<path d="M-26,${my+12} C-6,${my+14} 14,${my+10} 32,${my+2}" stroke="${lc}" stroke-width="${w}" fill="none" stroke-linecap="round"/>`;
   }
+  if(P.mood==='shy')for(const s of [-1,1])c+=`<ellipse cx="${s*66}" cy="52" rx="34" ry="18" fill="#d8504a" opacity=".38"/>`;
   if(M.sweat){const ph=((t*0.5)%1);c+=`<path d="M96,${-92+ph*10} q-14,26 0,36 q14,-10 0,-36z" fill="#bfe4ff" stroke="#6aa8d8" stroke-width="3" opacity="${(0.95-ph*0.3).toFixed(2)}"/>`;}
   if(M.tear)for(const s of [-1,1]){const x=s*44,ph=((t*0.55+(s>0?0.3:0))%1);
     c+=`<ellipse cx="${x}" cy="-6" rx="26" ry="5" fill="#bfe4ff" opacity=".5"/><ellipse cx="${x+s*6}" cy="${6+ph*52}" rx="5" ry="${7+ph*3}" fill="#bfe4ff" opacity="${(0.9*(1-ph*0.6)).toFixed(2)}"/>`;}
@@ -56,6 +57,7 @@ Object.assign(ITEMX,{
  e4_fan:(it,ZB)=>{const t=window.CURT||0,hub=proj(it.x,RM.H-0.1,it.z),rod=proj(it.x,RM.H,it.z),R=it.r*CAM.F/it.z;let g=`<line x1="${rod[0]}" y1="${rod[1]}" x2="${hub[0]}" y2="${hub[1]}" stroke="#3b2a20" stroke-width="4"/>`;
   for(let k=0;k<3;k++){const a=t*9+k*2.094,x=Math.cos(a)*R,y=Math.sin(a)*R*0.16;g+=`<line x1="${hub[0]}" y1="${hub[1]}" x2="${hub[0]+x}" y2="${hub[1]+y}" stroke="#d9cfc0" stroke-width="20" stroke-linecap="round" opacity=".8"/>`;}
   return g+`<ellipse cx="${hub[0]}" cy="${hub[1]}" rx="13" ry="9" fill="#5a4636"/>`;},
+ e4_sofa:(it,ZB)=>{let g='';const {x0,x1,z0,z1,c}=it;g+=box(x0,x1,0,0.45,z0,z1,c);g+=box(x0,x1,0.45,1.05,z1-0.22,z1,mix(c,'#000',.12));g+=box(x0,x0+0.2,0,0.7,z0,z1,mix(c,'#000',.2));g+=box(x1-0.2,x1,0,0.7,z0,z1,mix(c,'#000',.2));const n=2,w=(x1-x0-0.4)/n;for(let k=0;k<n;k++)g+=box(x0+0.2+k*w+0.02,x0+0.2+(k+1)*w-0.02,0.45,0.58,z0+0.04,z1-0.22,mix(c,'#ffffff',.12));return g;},
  e4_diary:(it,ZB)=>{if(!(window.E4&&E4.diary))return'';return box(it.x0,it.x1,it.y,it.y+0.05,it.z0,it.z1,'#a8202c')+box(it.x0+0.02,it.x1-0.02,it.y+0.05,it.y+0.065,it.z0+0.02,it.z1-0.02,'#f1e6c8');}
 });
 ROOMS.sharma={wall:'#ecd7ae',side:'#d9bf93',floor:'#9a6a44',ceil:'#f4e9d0',items:[
@@ -63,7 +65,7 @@ ROOMS.sharma={wall:'#ecd7ae',side:'#d9bf93',floor:'#9a6a44',ceil:'#f4e9d0',items
   {t:'e4_door',x0:-0.6,x1:0.6},{t:'clock',x:0.0,y:2.5,r:0.2},{t:'e4_toran'},
   {t:'e4_card',x:1.55,y:1.8},{t:'frame',x0:0.85,x1:1.2,y0:1.4,y1:1.95},
   {t:'rug',x0:-1.5,x1:1.5,z0:3.2,z1:5.4,c:'#8a2f3a'},
-  {t:'sofa',x0:-2.6,x1:-0.25,z0:5.1,c:'#7a3a2a'},
+  {t:'e4_sofa',x0:-2.0,x1:-0.15,z0:4.1,z1:5.1,c:'#7a3a2a'},
   {t:'box',x0:0.9,x1:2.6,y0:0,y1:0.45,z0:5.0,z1:6.1,c:'#2f6a6a'},{t:'box',x0:2.0,x1:2.5,y0:0.45,y1:0.75,z0:5.4,z1:5.9,c:'#d8a02a'},
   {t:'box',x0:-0.55,x1:0.05,y0:0,y1:0.5,z0:4.75,z1:5.25,c:'#6a4328'},{t:'e4_diary',x0:-0.5,x1:0.0,y:0.5,z0:4.8,z1:5.2},
   {t:'plant',x:2.35,z:4.6},{t:'e4_fan',x:0,z:3.9,r:0.62}]};
@@ -84,17 +86,18 @@ const e4Lerp=(a,b,k)=>a+(b-a)*k;
 EXTRA.e4_room=function(s,t){
   window.E4={diary:s.diary!==false};
   const R=room('sharma',t,{});roomCam();
-  const e=ease(clamp(t/s.dur,0,1)),push=(s.zoom||1.16)*(1+(s.push==null?0.06:s.push)*e),pan=(s.pan||0)*e,fx=s.fx==null?360:s.fx,fy=s.fy==null?600:s.fy;
+  const e=ease(clamp(t/s.dur,0,1)),push=(s.zoom||1.1)*(1+(s.push==null?0.06:s.push)*e),pan=(s.pan||0)*e,fx=s.fx==null?360:s.fx,fy=s.fy==null?600:s.fy;
   const L=(s.people||[]).map(m=>{
     let X=m.x==null?0:m.x,Z=m.z==null?3.8:m.z,walk=false;
     if(m.path){const k=clamp((t-m.path.ta)/(m.path.tb-m.path.ta),0,1);X=e4Lerp(m.path.x0,m.path.x1,k);Z=e4Lerp(m.path.z0,m.path.z1,k);walk=k>0&&k<1;if(m.path.hide&&k<=0)return null;}
     return{m,X,Z,walk};}).filter(Boolean).sort((a,b)=>b.Z-a.Z);
-  let bodies='';
+  let bodies='';window.E4FACES=[];window.E4BODIES=[];
   for(const {m,X,Z,walk} of L){
     let P=getChar(m.char,Object.assign({},m.over||{},m.mood?{mood:m.mood}:{}));if(m.sit&&P.bottom.type==='dress')P=getChar(m.char,Object.assign({},m.over||{},m.mood?{mood:m.mood}:{},{bottom:{type:'pants',c:P.bottom.c}}));const tt=t+(m.toff||0);
     const hf=m.hold?E4HOLD[m.hold]:null;
-    const o={Zc:Z,Xc:X,t:tt,walk,talk:m.talk,t0:m.t0,t1:m.t1,glance:m.look,lean:(m.lean||0)+Math.sin(t*0.9+(m.x||0)*3)*0.9,hold:hf?1:0,holdFn:hf,both:m.shrug,bend:m.bend,spread:m.spread,gest:m.gest||(m.talk&&!m.sit&&!m.path&&m.gesticulate!==false?1:0),stride:m.stride};
+    const o={Zc:Z,Xc:X,t:tt,walk,talk:m.talk,t0:m.t0,t1:m.t1,glance:m.look,lean:(m.lean||0)+Math.sin(t*0.9+(m.x||0)*3)*1.7,idle:1+(m.x||0)*2,hold:hf?1:0,holdFn:hf,both:m.shrug,bend:m.bend,spread:m.spread,gest:m.gest||(m.talk&&!m.sit&&!m.path&&m.gesticulate!==false?1:0),stride:m.stride};
     bodies+=m.sit?seatedBody(P,o):walkBody(P,o);
+    {const scl=P.height/1.7,hp=proj(X,1.8*scl,Z),sh=m.sit?0.47*scl*CAM.F/Z:0,rr=0.17*scl*CAM.F/Z;window.E4FACES.push({x:(hp[0]-fx)*push+fx-pan,y:(hp[1]+sh-fy)*push+fy,r:rr*push});const ft=proj(X,0,Z),bw=0.3*scl*CAM.F/Z;window.E4BODIES.push({x0:(hp[0]-bw-fx)*push+fx-pan,x1:(hp[0]+bw-fx)*push+fx-pan,y0:(hp[1]+sh-rr-fy)*push+fy,y1:(ft[1]-fy)*push+fy});}
   }
   const chips=e4Chips(s,t);
   return `<g transform="translate(${fx},${fy}) scale(${push}) translate(${-fx},${-fy})"><g transform="translate(${-pan*0.45},0)">${R.back}</g><g transform="translate(${-pan},0)">${bodies}</g><g transform="translate(${-pan*1.7},0)">${R.front}</g></g>${chips}`;
@@ -103,19 +106,20 @@ EXTRA.e4_room=function(s,t){
 /* ---------------- shot: closeup with mood + prop ---------------- */
 EXTRA.e4_close=function(s,t,P){
   window.E4={diary:false};
+  window.E4FACES=[{x:360,y:470+(s.dy||0),r:150}];window.E4BODIES=[{x0:40,x1:680,y0:320,y1:1280}];
   const s2=Object.assign({},s,{place:s.place||'room:sharma',prop:'none'});
   const PP=getChar(s.char,Object.assign({},s.over||{},s.mood?{mood:s.mood}:{}));
   let g=shotCloseup(s2,t,PP);
   if(s.hold){ // two hands holding a prop at the bottom of the frame
     const k=ease(clamp(t/0.5,0,1)),y=1010-k*150;
-    g+=`<g transform="translate(0,${(1-k)*40})">`+(s.hold==='diary'?`<g transform="translate(352,${y-95}) rotate(-6)"><rect x="-150" y="-120" width="300" height="400" rx="14" fill="#a8202c" stroke="#5e1018" stroke-width="6"/><rect x="-150" y="-120" width="40" height="400" fill="#7a1420"/><rect x="-80" y="-60" width="190" height="70" rx="8" fill="#e6c36a" opacity=".9"/></g>`:'')+handSVG(PP,230,y+120,1000,-1)+handSVG(PP,480,y+120,1000,1)+`</g>`;
+    g+=`<g transform="translate(${(1-k)*60},${(1-k)*50})"><g transform="translate(520,${y-250}) rotate(-8) scale(.72)">${s.hold==='diary'?`<rect x="-150" y="-120" width="300" height="400" rx="14" fill="#a8202c" stroke="#5e1018" stroke-width="6"/><rect x="-150" y="-120" width="40" height="400" fill="#7a1420"/><rect x="-80" y="-60" width="190" height="70" rx="8" fill="#e6c36a" opacity=".9"/>`:''}</g>${handSVG(PP,470,y-10,820,-1)}${handSVG(PP,590,y-40,820,1)}</g>`;
   }
   return g+e4Chips(s,t);
 };
 
 /* ---------------- shot: top-down diary insert; pen writes the entries ---------------- */
 EXTRA.e4_diary=function(s,t){
-  const e=ease(clamp(t/s.dur,0,1)),z=(s.zoom||1)*(1+0.05*e),cx=360,cy=430;
+  const e=ease(clamp(t/s.dur,0,1)),z=(s.zoom||0.92)*(1+0.05*e),cx=360,cy=560;
   let g=`<rect width="720" height="1280" fill="#7a4e2c"/>`;for(let i=0;i<8;i++)g+=`<rect x="0" y="${i*170}" width="720" height="3" fill="#4a2c16" opacity=".45"/><rect x="0" y="${i*170+60}" width="720" height="130" fill="${i%2?'#86562f':'#80512d'}" opacity=".5"/>`;
   g+=`<rect width="720" height="1280" fill="url(#vig)"/>`;
   let d=`<g transform="rotate(${s.rot==null?-3:s.rot})"><rect x="-300" y="-215" width="600" height="440" rx="18" fill="#000" opacity=".28" transform="translate(10,14)" filter="url(#b6)"/><rect x="-296" y="-212" width="592" height="424" rx="16" fill="#8e1a26" stroke="#4e0c14" stroke-width="5"/>`;
@@ -142,10 +146,10 @@ EXTRA.e4_diary=function(s,t){
 EXTRA.e4_split=function(s,t){
   const e=ease(clamp(t/s.dur,0,1)),n=Math.round(5000*ease(clamp(t/1.0,0,1)));
   let g=`<rect width="720" height="1280" fill="#efe1c4"/><rect width="720" height="1280" fill="url(#vig)"/>`;
-  g+=`<g transform="translate(205,455) rotate(-3) scale(${1+0.03*e})"><rect x="-130" y="-240" width="260" height="480" rx="34" fill="#15151c" stroke="#3a3a48" stroke-width="5"/><rect x="-116" y="-224" width="232" height="448" rx="22" fill="#eef3f8"/><rect x="-116" y="-224" width="232" height="62" rx="22" fill="#0a66c2"/><text x="-96" y="-183" font-size="30" fill="#fff" font-weight="800">LinkedIn</text><circle cx="0" cy="-90" r="36" fill="#9cb3c9"/><rect x="-60" y="-40" width="120" height="14" rx="7" fill="#c9d4df"/><text x="0" y="60" text-anchor="middle" font-size="62" fill="#0a3c75" font-weight="800">${n.toLocaleString('en-IN')}</text><text x="0" y="98" text-anchor="middle" font-size="23" fill="#4a5a6a" font-weight="600">connections</text></g>`;
+  g+=`<g transform="translate(205,505) rotate(-3) scale(${0.8*(1+0.03*e)})"><rect x="-130" y="-240" width="260" height="480" rx="34" fill="#15151c" stroke="#3a3a48" stroke-width="5"/><rect x="-116" y="-224" width="232" height="448" rx="22" fill="#eef3f8"/><rect x="-116" y="-224" width="232" height="62" rx="22" fill="#0a66c2"/><text x="-96" y="-183" font-size="30" fill="#fff" font-weight="800">LinkedIn</text><circle cx="0" cy="-90" r="36" fill="#9cb3c9"/><rect x="-60" y="-40" width="120" height="14" rx="7" fill="#c9d4df"/><text x="0" y="60" text-anchor="middle" font-size="62" fill="#0a3c75" font-weight="800">${n.toLocaleString('en-IN')}</text><text x="0" y="98" text-anchor="middle" font-size="23" fill="#4a5a6a" font-weight="600">connections</text></g>`;
   const k=clamp((t-0.9)/0.5,0,1);
-  g+=`<g transform="translate(520,455) rotate(3) scale(${1+0.03*e})"><rect x="-130" y="-170" width="260" height="360" rx="14" fill="#000" opacity=".25" transform="translate(8,12)" filter="url(#b6)"/><rect x="-128" y="-190" width="256" height="380" rx="14" fill="#a8202c" stroke="#5e1018" stroke-width="5"/><rect x="-128" y="-190" width="34" height="380" fill="#7a1420"/><rect x="-70" y="-140" width="170" height="64" rx="8" fill="#e6c36a"/><text x="15" y="-96" text-anchor="middle" font-size="26" fill="#5e1018" font-family="Lora,serif" font-weight="700">Laal diary</text><text x="15" y="40" text-anchor="middle" font-size="${90*(0.6+0.4*ease(k))}" fill="#fff0c8" font-weight="800" opacity="${ease(k)}">31</text><text x="15" y="86" text-anchor="middle" font-size="26" fill="#fff0c8" font-weight="600" opacity="${ease(k)}">naam</text></g>`;
-  g+=`<text x="360" y="738" text-anchor="middle" font-size="40" fill="#6b4a2c" font-weight="800">VS</text>`;
+  g+=`<g transform="translate(520,505) rotate(3) scale(${0.8*(1+0.03*e)})"><rect x="-130" y="-170" width="260" height="360" rx="14" fill="#000" opacity=".25" transform="translate(8,12)" filter="url(#b6)"/><rect x="-128" y="-190" width="256" height="380" rx="14" fill="#a8202c" stroke="#5e1018" stroke-width="5"/><rect x="-128" y="-190" width="34" height="380" fill="#7a1420"/><rect x="-70" y="-140" width="170" height="64" rx="8" fill="#e6c36a"/><text x="15" y="-96" text-anchor="middle" font-size="26" fill="#5e1018" font-family="Lora,serif" font-weight="700">Laal diary</text><text x="15" y="40" text-anchor="middle" font-size="${90*(0.6+0.4*ease(k))}" fill="#fff0c8" font-weight="800" opacity="${ease(k)}">31</text><text x="15" y="86" text-anchor="middle" font-size="26" fill="#fff0c8" font-weight="600" opacity="${ease(k)}">naam</text></g>`;
+  g+=`<text x="360" y="690" text-anchor="middle" font-size="40" fill="#6b4a2c" font-weight="800">VS</text>`;
   return g+e4Chips(s,t);
 };
 
@@ -154,11 +158,12 @@ EXTRA.e4_card=function(s,t){
   const k=ease(clamp(t/0.4,0,1));let g=s.bg==='room'?room('sharma',t,{}).back:`<rect width="720" height="1280" fill="#efe1c4"/>`;
   g+=`<rect width="720" height="1280" fill="url(#vig)"/><rect width="720" height="1280" fill="#2a1608" opacity="${s.bg==='room'?0.35:0}"/>`;
   const cw=s.w||620,ch=s.h||360,y=s.y||430;
+  if(s.nocard)return g+`<rect width="720" height="1280" fill="#2a1608" opacity=".45"/>`;
   g+=`<g transform="translate(360,${y}) scale(${0.85+0.15*k})" opacity="${k}"><rect x="${-cw/2}" y="${-ch/2}" width="${cw}" height="${ch}" rx="26" fill="#fff6e0" stroke="#7a2a2a" stroke-width="5"/>`;
   let yy=-ch/2+(s.top||70);(s.lines||[]).forEach(l=>{g+=`<text x="0" y="${yy}" text-anchor="middle" font-size="${l.size||40}" fill="${l.hi?'#b3202c':'#3a2a1a'}" font-weight="800">${l.txt}</text>`;yy+=(l.size||40)*1.4;});
   if(s.counter){const c=s.counter,kk=ease(clamp((t-(c.t0||0.3))/(c.dur||1.0),0,1)),v=Math.round(c.to*kk);g+=`<text x="0" y="${ch/2-70}" text-anchor="middle" font-size="${c.size||84}" fill="#1f6a3a" font-weight="800">\u20b9${v.toLocaleString('en-IN')}</text>`;}
   if(s.box){const typed=(s.box.text||'').slice(0,Math.floor(clamp((t-0.6)/1.4,0,1)*(s.box.text||'').length));g+=`<rect x="${-cw/2+30}" y="${ch/2-110}" width="${cw-60}" height="70" rx="14" fill="#fff" stroke="#8a7a68" stroke-width="3"/><text x="${-cw/2+52}" y="${ch/2-64}" font-size="28" fill="${typed?'#2a2a3a':'#9a9aaa'}" font-weight="600">${typed||s.box.ph||''}</text>`;}
   g+=`</g>`;
-  if(s.env){for(let i=0;i<s.env;i++){const kk=ease(clamp((t-0.1*i)/0.4,0,1));g+=`<g transform="translate(${130+i*58},${y+ch/2+70-20*kk}) rotate(${(i%2?4:-4)})" opacity="${kk}"><rect x="-26" y="-17" width="52" height="34" rx="3" fill="#f6e6b8" stroke="#a8802a" stroke-width="3"/><path d="M-26,-17 L0,3 L26,-17" stroke="#a8802a" stroke-width="3" fill="none"/></g>`;}}
+  if(s.env){for(let i=0;i<s.env;i++){const kk=ease(clamp((t-0.1*i)/0.4,0,1));g+=`<g transform="translate(${95+i*106},${y+ch/2+95-24*kk}) rotate(${(i%2?5:-5)}) scale(1.7)" opacity="${kk}"><rect x="-26" y="-17" width="52" height="34" rx="3" fill="#f6e6b8" stroke="#a8802a" stroke-width="3"/><path d="M-26,-17 L0,3 L26,-17" stroke="#a8802a" stroke-width="3" fill="none"/></g>`;}}
   return g+e4Chips(s,t);
 };

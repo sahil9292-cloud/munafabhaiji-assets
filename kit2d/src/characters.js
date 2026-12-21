@@ -195,7 +195,7 @@ function walkBody(P,o){
   if(T.type==='saree'){g+=`<path d="M${PT(loc(-0.2,1.46))} L${PT(loc(0.2,0.9))} L${PT(loc(0.26,0.9))} L${PT(loc(-0.12,1.5))}Z" fill="${T.saree}"/><path d="M${PT(loc(-0.2,1.46))} L${PT(loc(0.2,0.9))}" stroke="${T.border}" stroke-width="${0.035*s}"/>`;}
   if(P.apron)g+=`<path d="M${PT(loc(-0.17,1.25))} L${PT(loc(0.17,1.25))} L${PT(loc(0.22,0.55))} L${PT(loc(-0.22,0.55))}Z" fill="${P.apron}" opacity=".95"/>`;
   // arms
-  for(const side of [-1,1]){const p=walk?ph+(side>0?0:0.5):0;const carry=!!o.holdFn&&side===(o.holdSide||1);const holdIt=carry||(!walk&&((side>0&&(o.hold||o.gest))||o.both));const swv=(walk&&!carry)?Math.sin(p*Math.PI*2)*0.5:(holdIt?0.22:0.04*side);
+  for(const side of [-1,1]){const p=walk?ph+(side>0?0:0.5):0;const carry=!!o.holdFn&&side===(o.holdSide||1);const holdIt=carry||(!walk&&((side>0&&(o.hold||o.gest))||o.both));const swv=(walk&&!carry)?Math.sin(p*Math.PI*2)*0.5:(holdIt?0.22:0.04*side+(o.idle?Math.sin(t*1.25+side*1.7+(o.idle||0))*0.07:0));
     const up=[-Math.sin(swv)*0.3*sc,(1.42-Math.cos(swv)*0.3)*sc];const bend=(walk&&!carry)?0.35+0.55*Math.max(0,-Math.sin(p*Math.PI*2+0.4)):(carry&&!o.both?-1.35:(o.both?-((o.bend==null?1.2:o.bend)+0.18*Math.sin(t*3.1+side)):(holdIt?-(o.hold?1.5:(1.15+0.5*Math.sin(t*5.5))):0.25)));const a2=swv-bend;const fo=[up[0]-Math.sin(a2)*0.27*sc,up[1]-Math.cos(a2)*0.27*sc];
     const P0=loc(side*0.25,1.42),P1=proj(Xc+side*(0.29+(o.spread||0)*0.5)*sc,up[1],Zc+up[0]),P2=proj(Xc+side*(0.3+(o.spread||0))*sc,fo[1],Zc+fo[0]);const zup=Zc+up[0],zfo=Zc+fo[0];
     const sleeve=T.type==='saree'||T.type==='frock'||T.type==='tee'?T.c:T.c;const longS=(T.type==='kurta'||T.type==='saree');
