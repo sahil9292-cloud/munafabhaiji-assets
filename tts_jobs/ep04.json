@@ -1,0 +1,64 @@
+{
+ "jobs": [
+  {
+   "path": "voice/ep04/l01.mp3",
+   "transcript": "<emotion value=\"neutral\"/> मेरे LinkedIn पर 5,000 connections थे, और पापा की लाल डायरी में सिर्फ़ 31 नाम। <break time=\"300ms\"/> हम सब उस पर हँसते थे।",
+   "language": "hi"
+  },
+  {
+   "path": "voice/ep04/l02.mp3",
+   "transcript": "<emotion value=\"frustrated\"/> दीदी की शादी में 2 लाख कम पड़ गए। मैं sales में हूँ, सोचा, फ़ोन घुमाऊँगा, काम हो जाएगा।",
+   "language": "hi"
+  },
+  {
+   "path": "voice/ep04/l03.mp3",
+   "transcript": "<emotion value=\"neutral\"/> बड़े चाचा से छोटी बुआ तक, सबने कहा, \"अभी हाथ तंग है।\"",
+   "language": "hi"
+  },
+  {
+   "path": "voice/ep04/l04.mp3",
+   "transcript": "<emotion value=\"frustrated\"/> <speed ratio=\"1.05\"/> गुस्से में मैंने पापा की डायरी उठाई और सबके सामने पढ़ दी। \"बड़े चाचा, 2009, आपके बेटे की शादी, 21,000।\"",
+   "language": "hi"
+  },
+  {
+   "path": "voice/ep04/l05.mp3",
+   "transcript": "<emotion value=\"surprised\"/> चाचा का चेहरा उतर गया। <break time=\"400ms\"/> कमरे में सन्नाटा छा गया।",
+   "language": "hi"
+  },
+  {
+   "path": "voice/ep04/l06.mp3",
+   "transcript": "<emotion value=\"calm\"/> <speed ratio=\"0.9\"/> पापा ने धीरे से डायरी ले ली। \"ये माँगने के लिए नहीं लिखी थी, बेटा।\"",
+   "language": "hi"
+  },
+  {
+   "path": "voice/ep04/l07.mp3",
+   "transcript": "<emotion value=\"calm\"/> <speed ratio=\"0.9\"/> उन्होंने एक पन्ना खोला। \"1998। घर गिरवी था। मेरी बहन, छोटी बुआ ने 50,000 दिए, बिना माँगे।\" <break time=\"300ms\"/> बुआ की आँखें भर आईं।",
+   "language": "hi"
+  },
+  {
+   "path": "voice/ep04/l08.mp3",
+   "transcript": "<emotion value=\"calm\"/> <speed ratio=\"0.85\"/> पापा बोले, \"मैं ये इसलिए लिखता था कि याद रहे, कौन कब साथ खड़ा था। ये नहीं कि कौन कितना देगा।\"",
+   "language": "hi"
+  },
+  {
+   "path": "voice/ep04/l09.mp3",
+   "transcript": "<emotion value=\"content\"/> अगली सुबह बड़े चाचा 21,000 से ज़्यादा का लिफ़ाफ़ा लाए। फिर 9 और रिश्तेदार, बिना बुलाए। कुल 2 लाख 30 हज़ार।",
+   "language": "hi"
+  },
+  {
+   "path": "voice/ep04/l10.mp3",
+   "transcript": "<emotion value=\"proud\"/> <speed ratio=\"0.9\"/> मेरे पास 5,000 लोग थे। पापा के पास 31, और 31 काफ़ी थे।",
+   "language": "hi"
+  },
+  {
+   "path": "voice/ep04/l11.mp3",
+   "transcript": "<emotion value=\"calm\"/> जो बिना माँगे मदद करता है, वो मुसीबत में अकेला नहीं पड़ता। इस हफ़्ते किसी एक की मदद करो। कमेंट में बताओ, तुम्हारे 31 में कौन-कौन हैं?",
+   "language": "hi"
+  },
+  {
+   "path": "voice/ep04/l12.mp3",
+   "transcript": "<emotion value=\"content\"/> मैं हूँ मुनाफ़ा भाई जी। धंधे की बात, कहानी के साथ!",
+   "language": "hi"
+  }
+ ]
+}
