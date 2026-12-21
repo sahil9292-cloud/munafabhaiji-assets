@@ -20,7 +20,7 @@ function shotCloseup(s,t,P){
   // the room/street is a wide picture: zoom into the part behind the speaker (DOF blur) so the walls look like a close-up backdrop
   const zoom=s.zoom||(place.startsWith('room:')?2.1:1.0),fx=s.fx==null?360:s.fx,fy=s.fy==null?(place.startsWith('room:')?480:560):s.fy;
   let o=`<g transform="translate(${CAMX(s)},${620}) scale(${push*zoom}) translate(${-fx},${-fy})" filter="url(#bdof)">${R.back}</g>`;
-  const ex=expr(t,{talk:s.talk,t0:s.t0,t1:s.t1});const CX=345,sway=Math.sin(t*1.1)*3,tilt=Math.sin(t*0.9)*1.1+0.6,headY=450-Math.sin(t*2*Math.PI*0.3)*2.5;
+  const ex=expr(t,{talk:s.talk,t0:s.t0,t1:s.t1});const CX=345,sway=Math.sin(t*1.1)*3,tilt=Math.sin(t*0.9)*1.1+0.6+(s.rot||0)*ease(Math.min(1,t/0.6)),headY=450-Math.sin(t*2*Math.PI*0.3)*2.5+(s.dy||0)*ease(Math.min(1,t/0.6));
   let c=`<g transform="translate(${CX},610) scale(${cs}) translate(${-CX},-610)">`;
   c+=closeupBody(P,t,{prop:s.prop&&s.prop!=='none'});
   c+=closeupProp(P,s.prop,t);
