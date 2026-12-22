@@ -19,3 +19,18 @@ LICENCE NOTE: generated on the ElevenLabs FREE plan, which does not include comm
 | petals_spread.mp3 | 5 s | Spreading dry flower petals on a rooftop floor, soft crunchy rustle |
 
 Prompt rule: one clear sound per generation, short, concrete, name the space ("distant", "close-mic").
+
+## Ep 04 additions (ElevenLabs eleven_text_to_sound_v3, 17 credits each, Dec 21 2026; not yet ear-checked by Sahil)
+- ep04_tension_drone: very low subtle tense drone, slowly rising, no melody, ~8 s
+- ep04_sad_piano: a single soft sad piano note + gentle sustained string pad, ~7 s
+- ep04_warm_pad: warm soft uplifting string pad swelling gently with one light chime, ~8 s
+- ep04_heartbeat: soft slow heartbeat, two quiet thumps, ~4 s
+- ep04_gulp: one person nervously swallowing, quiet awkward gulp, very short
+- ep04_sniffle: soft sniffle of a woman holding back tears, short
+- ep04_phone_tap: thumb tapping a smartphone touchscreen with soft keypad dialing tones, ~2 s
+- ep04_page_flip: turning a page of a thick paper diary, ~1 s
+- ep04_book_grab: hand snatching a hardcover diary from a wooden table, thud + cloth rustle
+- ep04_ceiling_fan: ceiling fan humming slowly in a quiet room, ~8 s
+- ep04_envelopes: paper envelopes sliding and set down on a wooden table, ~2 s
+- ep04_family_laugh: small family laughing warmly in a living room, ~3 s
+- ep04_gasp: small surprised collective gasp in a room, short
