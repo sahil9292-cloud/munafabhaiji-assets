@@ -1,0 +1,574 @@
+{
+ "ep": "ep04",
+ "caps": "ep04/caps.json",
+ "tail": 1.25,
+ "out": "audio/ep04",
+ "voice": {
+  "clips": [
+   "voice/ep04/l01.mp3",
+   "voice/ep04/l02.mp3",
+   "voice/ep04/l03.mp3",
+   "voice/ep04/l04.mp3",
+   "voice/ep04/l05.mp3",
+   "voice/ep04/l06.mp3",
+   "voice/ep04/l07.mp3",
+   "voice/ep04/l08.mp3",
+   "voice/ep04/l09.mp3",
+   "voice/ep04/l10.mp3",
+   "voice/ep04/l11.mp3",
+   "voice/ep04/l12.mp3"
+  ],
+  "atempo": 1.15,
+  "gap": 0.3
+ },
+ "hits": [
+  {
+   "t": 0.15,
+   "sfx": "ep04_phone_tap",
+   "gain": 0,
+   "tag": "phone: 5,000 counts up"
+  },
+  {
+   "row": 2,
+   "off": 0.2,
+   "sfx": "pen_scribble",
+   "gain": 1,
+   "tag": "pen: 31"
+  },
+  {
+   "row": 3,
+   "off": -0.1,
+   "sfx": "ep04_family_laugh",
+   "gain": 6,
+   "tag": "family laughs",
+   "trim": [
+    0,
+    2.6
+   ],
+   "fo": 0.5
+  },
+  {
+   "row": 4,
+   "off": 0.2,
+   "sfx": "footsteps_tile",
+   "gain": -5,
+   "tag": "main walks",
+   "trim": [
+    0,
+    2.8
+   ],
+   "fo": 0.4,
+   "gate": false
+  },
+  {
+   "row": 6,
+   "off": -1.6,
+   "sfx": "ep04_phone_tap",
+   "gain": 0,
+   "tag": "dials"
+  },
+  {
+   "row": 8,
+   "off": 1.3,
+   "sfx": "ep04_gasp",
+   "gain": 0,
+   "tag": "Chacha: haath tang hai (awkward)",
+   "trim": [
+    0,
+    1.8
+   ]
+  },
+  {
+   "row": 9,
+   "off": 0.05,
+   "sfx": "ep04_book_grab",
+   "gain": 1,
+   "tag": "main snatches diary",
+   "trim": [
+    0,
+    1.2
+   ]
+  },
+  {
+   "row": 9,
+   "off": 0.5,
+   "sfx": "footsteps_tile",
+   "gain": -5,
+   "tag": "main walks angry",
+   "trim": [
+    0,
+    2.4
+   ],
+   "fo": 0.4,
+   "gate": false
+  },
+  {
+   "row": 11,
+   "off": -0.4,
+   "sfx": "ep04_page_flip",
+   "gain": 1,
+   "tag": "diary page"
+  },
+  {
+   "row": 11,
+   "off": 0.25,
+   "sfx": "pen_scribble",
+   "gain": 1,
+   "tag": "pen: Bade Chacha",
+   "speed": 0.92
+  },
+  {
+   "row": 11,
+   "off": 0.65,
+   "sfx": "pen_scribble",
+   "gain": 0,
+   "tag": "pen"
+  },
+  {
+   "row": 11,
+   "off": 1.15,
+   "sfx": "pen_scribble",
+   "gain": 1,
+   "tag": "pen: bete ki shaadi",
+   "speed": 1.05
+  },
+  {
+   "row": 11,
+   "off": 1.55,
+   "sfx": "pen_scribble",
+   "gain": -4,
+   "tag": "pen",
+   "speed": 0.97
+  },
+  {
+   "row": 11,
+   "off": 1.85,
+   "sfx": "pen_scribble",
+   "gain": -3,
+   "tag": "pen: 21,000",
+   "speed": 1.12
+  },
+  {
+   "row": 12,
+   "off": 0.05,
+   "sfx": "ep04_gasp",
+   "gain": 3,
+   "tag": "shock: chehra utar gaya"
+  },
+  {
+   "row": 12,
+   "off": 0.3,
+   "sfx": "ep04_heartbeat",
+   "gain": 1,
+   "tag": "heartbeat: sharm",
+   "trim": [
+    0,
+    2.4
+   ],
+   "fo": 0.4
+  },
+  {
+   "row": 13,
+   "off": 0.1,
+   "sfx": "ep04_heartbeat",
+   "gain": 1,
+   "tag": "heartbeat: sannata",
+   "trim": [
+    0,
+    2.4
+   ],
+   "fo": 0.5
+  },
+  {
+   "row": 12,
+   "off": 0.75,
+   "sfx": "ep04_gulp",
+   "gain": -1,
+   "tag": "Chacha gulp (sharminda)"
+  },
+  {
+   "row": 13,
+   "off": -0.1,
+   "sfx": "wall_clock_tick",
+   "gain": 3,
+   "tag": "silence: clock tick",
+   "trim": [
+    0,
+    2.4
+   ],
+   "fo": 0.5
+  },
+  {
+   "row": 16,
+   "off": 0.1,
+   "sfx": "ep04_page_flip",
+   "gain": 7,
+   "tag": "Papa opens page"
+  },
+  {
+   "row": 17,
+   "off": 0.15,
+   "sfx": "pen_scribble",
+   "gain": 1,
+   "tag": "pen: 1998",
+   "speed": 0.95
+  },
+  {
+   "row": 17,
+   "off": 0.75,
+   "sfx": "pen_scribble",
+   "gain": 4,
+   "tag": "pen",
+   "speed": 1.03
+  },
+  {
+   "row": 18,
+   "off": 0.25,
+   "sfx": "pen_scribble",
+   "gain": 1,
+   "tag": "pen: Chhoti Bua",
+   "speed": 0.9
+  },
+  {
+   "row": 18,
+   "off": 0.9,
+   "sfx": "pen_scribble",
+   "gain": 5,
+   "tag": "pen"
+  },
+  {
+   "row": 18,
+   "off": 1.5,
+   "sfx": "pen_scribble",
+   "gain": 2,
+   "tag": "pen: 50,000",
+   "speed": 1.1
+  },
+  {
+   "row": 19,
+   "off": 0.25,
+   "sfx": "ep04_sniffle",
+   "gain": 9,
+   "tag": "Bua sniffle"
+  },
+  {
+   "row": 23,
+   "off": 0.3,
+   "sfx": "door_chime",
+   "gain": 1,
+   "tag": "door: Chacha aaya",
+   "trim": [
+    0,
+    2.2
+   ],
+   "fo": 0.5
+  },
+  {
+   "row": 23,
+   "off": 0.35,
+   "sfx": "footsteps_tile",
+   "gain": -5,
+   "tag": "Chacha walks in",
+   "trim": [
+    0,
+    2.6
+   ],
+   "fo": 0.4,
+   "gate": false
+  },
+  {
+   "row": 23,
+   "off": 2.0,
+   "sfx": "ep04_envelopes",
+   "gain": 9,
+   "tag": "lifafa on table"
+  },
+  {
+   "row": 24,
+   "off": 0.1,
+   "sfx": "footsteps_tile",
+   "gain": -6,
+   "tag": "relatives walk in",
+   "trim": [
+    0,
+    2.0
+   ],
+   "fo": 0.4,
+   "gate": false
+  },
+  {
+   "row": 24,
+   "off": 1.0,
+   "sfx": "ep04_envelopes",
+   "gain": 9,
+   "tag": "more lifafe"
+  },
+  {
+   "row": 25,
+   "off": 0.05,
+   "sfx": "notes_count",
+   "gain": 7,
+   "tag": "notes count: 2,30,000",
+   "trim": [
+    0,
+    2.0
+   ],
+   "fo": 0.3
+  },
+  {
+   "row": 30,
+   "off": 0.5,
+   "sfx": "pen_scribble",
+   "gain": 1,
+   "tag": "pen: likh lo"
+  }
+ ],
+ "beds": [
+  {
+   "row": 4,
+   "off": 0.2,
+   "sfx": "ep04_tension_drone",
+   "dur": 6.0,
+   "tier": "tens",
+   "gain": -2,
+   "fi": 1.0,
+   "fo": 1.2,
+   "tag": "tension: Didi ki shaadi, paise kam"
+  },
+  {
+   "row": 7,
+   "off": 0.0,
+   "sfx": "ep04_tension_drone",
+   "dur": 7.0,
+   "tier": "tens",
+   "gain": 0,
+   "fi": 1.0,
+   "fo": 1.2,
+   "tag": "tension: haath tang hai -> diary"
+  },
+  {
+   "row": 11,
+   "off": 0.5,
+   "sfx": "ep04_tension_drone",
+   "dur": 8.0,
+   "tier": "tens",
+   "gain": 2,
+   "fi": 1.0,
+   "fo": 1.2,
+   "tag": "tension climax: Chacha ka naam padha"
+  },
+  {
+   "row": 15,
+   "off": 0.2,
+   "sfx": "ep04_sad_piano",
+   "dur": 7.0,
+   "tier": "pad",
+   "gain": 0,
+   "fi": 0.8,
+   "fo": 1.8,
+   "tag": "sad: ye maangne ke liye nahi likhi thi"
+  },
+  {
+   "row": 18,
+   "off": 1.5,
+   "sfx": "ep04_sad_piano",
+   "dur": 7.0,
+   "tier": "pad",
+   "gain": 1,
+   "fi": 0.8,
+   "fo": 1.8,
+   "tag": "sad: Bua ki aankhein bhar aayi"
+  },
+  {
+   "row": 21,
+   "off": 0.2,
+   "sfx": "ep04_warm_pad",
+   "dur": 8.0,
+   "tier": "pad",
+   "gain": 0,
+   "fi": 1.0,
+   "fo": 1.2,
+   "tag": "warm: kaun kab saath khada tha"
+  },
+  {
+   "row": 26,
+   "off": 0.0,
+   "sfx": "ep04_warm_pad",
+   "dur": 8.0,
+   "tier": "pad",
+   "gain": 0,
+   "fi": 1.0,
+   "fo": 1.2,
+   "tag": "warm: 5,000 vs 31"
+  },
+  {
+   "row": 30,
+   "off": 0.0,
+   "sfx": "ep04_warm_pad",
+   "dur": 8.32,
+   "tier": "pad",
+   "gain": -1,
+   "fi": 0.8,
+   "fo": 1.6,
+   "tag": "warm: takeaway + end"
+  }
+ ],
+ "loops": [
+  {
+   "sfx": "ep04_ceiling_fan",
+   "from": {
+    "row": 3,
+    "off": 0.0
+   },
+   "to": {
+    "row": 29,
+    "off": 0.5,
+    "at": "e"
+   },
+   "tier": "amb",
+   "tag": "fan room tone"
+  },
+  {
+   "sfx": "crowd_murmur",
+   "from": {
+    "row": 24,
+    "off": 0.2
+   },
+   "to": {
+    "row": 25,
+    "off": 0.6,
+    "at": "e"
+   },
+   "tier": "amb",
+   "fi": 1.0,
+   "fo": 1.0,
+   "tag": "relatives murmur"
+  }
+ ],
+ "palette": [
+  {
+   "row": 4,
+   "off": 0.12,
+   "sfx": "pop",
+   "opts": {}
+  },
+  {
+   "row": 23,
+   "off": 0.0,
+   "sfx": "pop",
+   "opts": {}
+  },
+  {
+   "row": 26,
+   "off": 0.0,
+   "sfx": "pop",
+   "opts": {}
+  },
+  {
+   "row": 28,
+   "off": 0.0,
+   "sfx": "pop",
+   "opts": {}
+  },
+  {
+   "row": 30,
+   "off": 0.0,
+   "sfx": "pop",
+   "opts": {}
+  },
+  {
+   "row": 31,
+   "off": 0.0,
+   "sfx": "pop",
+   "opts": {}
+  },
+  {
+   "row": 27,
+   "off": 0.0,
+   "sfx": "pop",
+   "opts": {
+    "pitch": "C6"
+   }
+  },
+  {
+   "row": 9,
+   "off": 0.0,
+   "sfx": "thud",
+   "opts": {}
+  },
+  {
+   "row": 12,
+   "off": 0.0,
+   "sfx": "sub",
+   "opts": {}
+  },
+  {
+   "row": 14,
+   "off": 0.3,
+   "sfx": "tok",
+   "opts": {}
+  },
+  {
+   "row": 25,
+   "off": 0.8,
+   "sfx": "coins",
+   "opts": {
+    "gain": 0.45
+   }
+  },
+  {
+   "row": 25,
+   "off": 1.3,
+   "sfx": "coins",
+   "opts": {
+    "gain": 0.4,
+    "pitch": "E5"
+   }
+  },
+  {
+   "row": 27,
+   "off": 1.9,
+   "sfx": "bell",
+   "opts": {
+    "gain": 0.4,
+    "pitch": "G5",
+    "len": 2,
+    "verb": 0.4
+   }
+  },
+  {
+   "row": 29,
+   "off": 0.9,
+   "sfx": "bell",
+   "opts": {
+    "gain": 0.4,
+    "pitch": "C6",
+    "len": 2,
+    "verb": 0.4
+   }
+  },
+  {
+   "row": 32,
+   "off": 0.1,
+   "sfx": "bell",
+   "opts": {
+    "gain": 0.4,
+    "pitch": "G5",
+    "len": 2.4,
+    "verb": 0.4
+   }
+  }
+ ],
+ "palette_repeat": [
+  {
+   "sfx": "type",
+   "row": 31,
+   "off": 0.9,
+   "step": 0.13,
+   "count": 11,
+   "opts": {
+    "gain": 0.35
+   }
+  }
+ ]
+}
