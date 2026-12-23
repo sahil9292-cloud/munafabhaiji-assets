@@ -84,3 +84,10 @@ Bug jo mila aur fix hua: bot commit mein "unstaged changes" -> `git pull --rebas
 - Upload order jo chala: render -> frames check -> YouTube (notify off) -> Instagram (pehli 1-2 koshish par "still processing" aata hai, 3-4 min baad dobara).
 
 - **ANIMATION RULES**: scene banane se pehle `kit2d/ANIMATION_RULES.md` padho (chehra na chhupe, kirdaar zinda, har shot mein kaam + camera, andar aane par camera andar, border `edgeW` 44).
+
+## AUDIO (SFX/voice levels) -- Dec 2026 update
+- Har episode ke mix se pehle `AUDIO_LEVELS.md` padho. SFX kabhi fixed gain par mat lagao: raw sounds mein 30+ LUFS ka farak hota hai (Ep 04: phone_tap -49 LUFS, warm_pad -16 LUFS).
+- Naye SFX naapo: `python3 tools/loudness_report.py report sfx/epNN_*.mp3`; final mix check: `python3 tools/loudness_report.py check final.mp4` (target -14 LUFS, true peak <= -1.5 dBTP).
+- Mix template: `ep04/mix04.py` (action hits peak-normalised, beds/pads RMS-normalised + ducked, emotion beds tension/sharm/udaasi/garmi, audibility table). Ep 04 ka poora build: `ep04/STORYBOARD.md`, `ep04/spec04.py`, `ep04/build_scene.py`, `ep04/check_faces.py`.
+- Kit2d ka Ep 04 kaam `kit2d/src/ep04.js` mein hai (Rule 0: naya banana allowed); caption layout keys `capX/capY/capScale` scene mein set hote hain.
+- Push: GitHub connector (push_files) text files ke liye bina token ke chalta hai; mp4/binary ke liye Claude GitHub App ya token chahiye.
