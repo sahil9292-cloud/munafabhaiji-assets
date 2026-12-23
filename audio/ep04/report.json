@@ -1,0 +1,11 @@
+{
+ "gate": "PASS",
+ "lufs": -14.2,
+ "true_peak": -1.5,
+ "fails": [],
+ "warns": [
+  "0.15s phone: 5,000 counts up: only -19.1 dB vs voice"
+ ],
+ "voice_rms": -11.363012977555364,
+ "total": 72.32
+}
