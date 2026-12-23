@@ -13,3 +13,11 @@ TODO: remaining shots, narrator/Didi poses, capsFile rows after voice, SFX sheet
 - ep04/spec04.py = 21 shots keyed to rows; ep04/build_scene.py -> scene JSON (python3 ep04/build_scene.py out.json; E4CAPS=<caps file> for real caps). Render with kit2d/render.py; kit2d scene keys capX/capY/capScale set captions centred, lower, smaller.
 - ep04/check_faces.py scene.json = face/body-box checker (chips, caption, logo must not cover faces or bodies). Chips live in the top-right band.
 - Silent preview video done (71 s). NOT DONE: voice (Cartesia via GitHub Action), SFX sheet + mix, caps alignment, final render with audio.
+
+## Audio + final build (Dec 22-23 2026)
+- Voice: tts_jobs/ep04.json -> voice/ep04/l01..l12.mp3 (12 sentence clips, Cartesia). Each clip atempo 1.15, 0.30 s gaps -> voice.wav (71.07 s). Captions aligned with kit3d/tools/align_whisper.py -> ep04/caps.json (32 rows, REAL timings). ep04/audio/clips.json = clip starts.
+- SFX: 13 new ElevenLabs sounds in sfx/ep04_*.mp3 (see sfx/README.md) + library sounds. Mix script: python3 ep04/mix04.py voice.wav out_prefix  (levels relative to voice: action sounds peak-normalised, emotion beds tension/sad/warm ducked under speech, palette hits via node tools/sfx_palette.mjs).
+- Emotion beds: tension drone rows 4,7,11; heartbeat+gulp+gasp rows 12-13 (sharm); clock tick row 13; sad piano rows 15 and 18-19; warm pad rows 21, 26, 30-32.
+- Build final: E4CAPS=caps.json python3 ep04/build_scene.py scene.json ; render with kit2d (chunked, ~2.7 fps) ; mux ep04_mix.wav.
+- Cards redesigned (kinds: cash, takeaway, step, comment) in kit2d/src/ep04.js.
+- Final video delivered as ep04_final_with_audio.mp4 (72.3 s). Audio v1 NOT yet ear-approved by Sahil.

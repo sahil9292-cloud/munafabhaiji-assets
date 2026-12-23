@@ -167,3 +167,46 @@ EXTRA.e4_card=function(s,t){
   if(s.env){for(let i=0;i<s.env;i++){const kk=ease(clamp((t-0.1*i)/0.4,0,1));g+=`<g transform="translate(${95+i*106},${y+ch/2+95-24*kk}) rotate(${(i%2?5:-5)}) scale(1.7)" opacity="${kk}"><rect x="-26" y="-17" width="52" height="34" rx="3" fill="#f6e6b8" stroke="#a8802a" stroke-width="3"/><path d="M-26,-17 L0,3 L26,-17" stroke="#a8802a" stroke-width="3" fill="none"/></g>`;}}
   return g+e4Chips(s,t);
 };
+
+/* ---------------- designed cards (Dec 2026): takeaway / step / comment / cash ---------------- */
+const e4Back=(s,t)=>{const R=room('sharma',t,{});return R.back+`<rect width="720" height="1280" fill="#2a1608" opacity=".62"/><rect width="720" height="1280" fill="url(#vig)"/>`;};
+const e4Pop=(t,t0,d)=>{const k=clamp((t-t0)/(d||0.4),0,1),c=1.70158;return k<=0?0:1+(c+1)*Math.pow(k-1,3)+c*Math.pow(k-1,2);}; // easeOutBack (0 -> ~1)
+const e4Fade=(t,t0,d)=>clamp((t-t0)/(d||0.3),0,1);
+const E4CARD={
+ takeaway:(s,t)=>{
+  const cw=590,ch=480,y=s.y||525,p=e4Pop(t,0,0.5),L=s.lines||[];let g=e4Back(s,t);
+  g+=`<g transform="translate(360,${y}) scale(${Math.max(0.01,0.8+0.2*p)})" opacity="${e4Fade(t,0,0.25)}"><rect x="${-cw/2+8}" y="${-ch/2+12}" width="${cw}" height="${ch}" rx="30" fill="#000" opacity=".3"/><rect x="${-cw/2}" y="${-ch/2}" width="${cw}" height="${ch}" rx="30" fill="#fff6e0" stroke="#7a2a2a" stroke-width="6"/><rect x="${-cw/2+14}" y="${-ch/2+14}" width="${cw-28}" height="${ch-28}" rx="22" fill="none" stroke="#c9983c" stroke-width="3"/>`;
+  for(const [sx,sy] of [[-1,-1],[1,-1],[-1,1],[1,1]])g+=`<circle cx="${sx*(cw/2-30)}" cy="${sy*(ch/2-30)}" r="11" fill="#f08a1c" stroke="#a8561a" stroke-width="2"/><circle cx="${sx*(cw/2-30)}" cy="${sy*(ch/2-30)}" r="5" fill="#f6c21c"/>`;
+  g+=`<g transform="translate(0,${-ch/2-4})"><path d="M-150,-26 h300 l22,26 l-22,26 h-300 l-22,-26 l22,-26Z" fill="#b3202c" stroke="#5e1018" stroke-width="4"/><text x="0" y="9" text-anchor="middle" font-size="27" fill="#fff0c8" font-weight="800" letter-spacing="1.5">KAAM KI BAAT</text></g>`;
+  let yy=-ch/2+105;L.forEach((l,i)=>{const k=e4Fade(t,0.35+i*0.28,0.3),sz=l.size||48;
+   if(l.mark){const m=clamp((t-(0.35+i*0.28+0.55))/0.5,0,1);g+=`<rect x="${-sz*l.txt.length*0.29-10}" y="${yy-sz*0.82}" width="${(sz*l.txt.length*0.58+20)*ease(m)}" height="${sz*1.05}" rx="8" fill="#f7d54a" opacity=".75"/>`;}
+   g+=`<text x="0" y="${yy+(1-k)*14}" text-anchor="middle" font-size="${sz}" fill="${l.hi?'#b3202c':'#3a2a1a'}" font-weight="800" opacity="${k}">${l.txt}</text>`;yy+=sz*1.42;});
+  g+=`<g transform="translate(0,${ch/2-62})" opacity="${e4Fade(t,1.6,0.4)}"><rect x="-26" y="-26" width="52" height="52" rx="6" fill="#a8202c" stroke="#5e1018" stroke-width="3"/><rect x="-26" y="-26" width="9" height="52" fill="#7a1420"/><rect x="-8" y="-14" width="26" height="12" rx="2" fill="#e6c36a"/></g></g>`;
+  return g;},
+ step:(s,t)=>{
+  const cw=590,ch=440,y=s.y||520,p=e4Pop(t,0,0.5);let g=e4Back(s,t);
+  g+=`<g transform="translate(360,${y}) scale(${Math.max(0.01,0.8+0.2*p)})" opacity="${e4Fade(t,0,0.25)}"><rect x="${-cw/2+8}" y="${-ch/2+12}" width="${cw}" height="${ch}" rx="30" fill="#000" opacity=".3"/><rect x="${-cw/2}" y="${-ch/2}" width="${cw}" height="${ch}" rx="30" fill="#fff6e0" stroke="#7a2a2a" stroke-width="6"/><rect x="${-cw/2+14}" y="${-ch/2+14}" width="${cw-28}" height="${ch-28}" rx="22" fill="none" stroke="#c9983c" stroke-width="3"/>`;
+  const bp=e4Pop(t,0.2,0.5);g+=`<g transform="translate(${-cw/2+86},${-ch/2+96}) scale(${Math.max(0.01,bp)})"><circle r="58" fill="#b3202c" stroke="#5e1018" stroke-width="5"/><text x="0" y="22" text-anchor="middle" font-size="68" fill="#fff0c8" font-weight="800">1</text></g>`;
+  g+=`<text x="70" y="${-ch/2+84}" text-anchor="middle" font-size="40" fill="#3a2a1a" font-weight="800" opacity="${e4Fade(t,0.4)}">Is hafte</text><text x="70" y="${-ch/2+148}" text-anchor="middle" font-size="42" fill="#b3202c" font-weight="800" opacity="${e4Fade(t,0.6)}">kisi ki madad karo</text>`;
+  g+=`<line x1="${-cw/2+50}" y1="${-ch/2+190}" x2="${cw/2-50}" y2="${-ch/2+190}" stroke="#c9983c" stroke-width="3" stroke-dasharray="4 10"/>`;
+  g+=`<g transform="translate(${-cw/2+96},${40})"><rect x="-40" y="-40" width="80" height="80" rx="12" fill="#fff" stroke="#3a2a1a" stroke-width="6"/><path d="M-22,2 L-6,20 L26,-24" fill="none" stroke="#1f9a4a" stroke-width="13" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="90" stroke-dashoffset="${90*(1-ease(clamp((t-1.1)/0.45,0,1)))}"/></g><text x="62" y="52" text-anchor="middle" font-size="44" fill="#3a2a1a" font-weight="800" opacity="${e4Fade(t,0.9)}">aur diary mein</text><text x="62" y="108" text-anchor="middle" font-size="44" fill="#3a2a1a" font-weight="800" opacity="${e4Fade(t,1.0)}">likh lo</text></g>`;
+  return g;},
+ comment:(s,t)=>{
+  const cw=600,ch=520,y=s.y||525,p=e4Pop(t,0,0.5);let g=e4Back(s,t);const rowsC=[['Maa','#d8504a','Mere 31 mein sabse upar'],['Papa','#4f78b4','Sabse pehle wahi'],['Mishra ji','#2f7a8a','Unhone bahut kiya']];
+  g+=`<g transform="translate(360,${y}) scale(${Math.max(0.01,0.8+0.2*p)})" opacity="${e4Fade(t,0,0.25)}"><rect x="${-cw/2+8}" y="${-ch/2+12}" width="${cw}" height="${ch}" rx="30" fill="#000" opacity=".3"/><rect x="${-cw/2}" y="${-ch/2}" width="${cw}" height="${ch}" rx="30" fill="#fff6e0" stroke="#7a2a2a" stroke-width="6"/>`;
+  g+=`<text x="0" y="${-ch/2+68}" text-anchor="middle" font-size="42" fill="#3a2a1a" font-weight="800">Tumhare 31 mein</text><text x="0" y="${-ch/2+124}" text-anchor="middle" font-size="48" fill="#b3202c" font-weight="800">kaun kaun hain?</text>`;
+  rowsC.forEach((r,i)=>{const k=e4Pop(t,0.45+i*0.4,0.4),yy=-ch/2+190+i*78;if(k<=0)return;
+   g+=`<g transform="translate(${(1-clamp(k,0,1))*60},${yy})" opacity="${clamp(k,0,1)}"><circle cx="${-cw/2+62}" cy="0" r="26" fill="${r[1]}"/><text x="${-cw/2+62}" y="9" text-anchor="middle" font-size="26" fill="#fff" font-weight="800">${r[0][0]}</text><rect x="${-cw/2+102}" y="-30" width="${cw-170}" height="60" rx="30" fill="#f2e6cc" stroke="#d6c39a" stroke-width="2"/><text x="${-cw/2+124}" y="-4" font-size="19" fill="#7a2a2a" font-weight="800">${r[0]}</text><text x="${-cw/2+124}" y="20" font-size="21" fill="#3a2a1a" font-weight="600">${r[2]}</text><path d="M${cw/2-64},-8 c-8,-12 -24,-2 -12,10 l12,12 l12,-12 c12,-12 -4,-22 -12,-10z" fill="#d8304a"/></g>`;});
+  const txt='Mere 31 mein...',n=Math.floor(clamp((t-1.9)/1.2,0,1)*txt.length),cur=(Math.floor(t*2.5)%2===0)?'|':'';
+  g+=`<rect x="${-cw/2+30}" y="${ch/2-96}" width="${cw-60}" height="66" rx="33" fill="#fff" stroke="#8a7a68" stroke-width="3"/><text x="${-cw/2+60}" y="${ch/2-54}" font-size="28" fill="${n?'#2a2a3a':'#9a9aaa'}" font-weight="600">${n?txt.slice(0,n):'Comment mein likho'}${cur}</text></g>`;
+  return g;},
+ cash:(s,t)=>{
+  let g=e4Back(s,t);const cx=360,y=s.y||470,k=clamp((t-(s.t0||0.15))/(s.dur0||1.0),0,1),v=Math.round(230000*ease(k)),p=e4Pop(t,0,0.4);
+  g+=`<g transform="translate(360,${y}) scale(${Math.max(0.01,0.85+0.15*p)})"><rect x="-290" y="-150" width="590" height="320" rx="30" fill="#000" opacity=".3" transform="translate(8,12)"/><rect x="-295" y="-160" width="590" height="320" rx="30" fill="#fff6e0" stroke="#7a2a2a" stroke-width="6"/><rect x="-281" y="-146" width="562" height="292" rx="22" fill="none" stroke="#c9983c" stroke-width="3"/><text x="0" y="-82" text-anchor="middle" font-size="46" fill="#b3202c" font-weight="800">Kul</text><text x="0" y="46" text-anchor="middle" font-size="${k>=1?96:88}" fill="#1f6a3a" font-weight="800">\u20b9${v.toLocaleString('en-IN')}</text></g>`;
+  for(let i=0;i<7;i++){const kk=e4Pop(t,0.1+i*0.12,0.45),sx=105+i*85,sy=y+235-12*Math.sin(i*2),rot=(i%2?7:-7)+i*2;if(kk<=0)continue;
+   g+=`<g transform="translate(${sx},${sy}) rotate(${rot}) scale(${1.9*Math.max(0.01,kk)})"><rect x="-26" y="-17" width="52" height="34" rx="3" fill="#f6e6b8" stroke="#a8802a" stroke-width="2.5"/><path d="M-26,-17 L0,3 L26,-17" stroke="#a8802a" stroke-width="2.5" fill="none"/><rect x="-5" y="-4" width="10" height="12" fill="#b3202c"/></g>`;}
+  if(k>=1){const tt=t-((s.t0||0.15)+(s.dur0||1.0));for(let i=0;i<10;i++){const a=i*0.628+0.3,d=60+tt*200,al=clamp(1-tt*1.4,0,1);g+=`<circle cx="${360+Math.cos(a)*(d+130)}" cy="${y+Math.sin(a)*(d*0.6+60)-10}" r="${7-tt*3}" fill="#f6c21c" stroke="#a8802a" stroke-width="2" opacity="${al}"/>`;}}
+  return g;}
+};
+const _card0=EXTRA.e4_card;
+EXTRA.e4_card=function(s,t){return (s.kind&&E4CARD[s.kind])?E4CARD[s.kind](s,t)+e4Chips(s,t):_card0(s,t);};
