@@ -1,1 +1,27 @@
 job ep05/render_job.json scene ep05/scene15.json out video/ep05_premium_15s.mp4 total frames 470
+[mov,mp4,m4a,3gp,3g2,mj2 @ 0x559b513eb140] Auto-inserting h264_mp4toannexb bitstream filter
+Input #0, concat, from 'out/ep05_list.txt':
+  Duration: N/A, start: 0.000000, bitrate: 1613 kb/s
+  Stream #0:0(und): Video: h264 (High) (avc1 / 0x31637661), yuv420p(progressive), 720x1280, 1613 kb/s, 30 fps, 30 tbr, 15360 tbn
+    Metadata:
+      handler_name    : VideoHandler
+      vendor_id       : [0][0][0][0]
+      encoder         : Lavc62.11.100 libx264
+Stream mapping:
+  Stream #0:0 -> #0:0 (copy)
+Output #0, mp4, to 'video/ep05_premium_15s.mp4':
+  Metadata:
+    encoder         : Lavf62.3.100
+  Stream #0:0(und): Video: h264 (High) (avc1 / 0x31637661), yuv420p(progressive), 720x1280, q=2-31, 1613 kb/s, 30 fps, 30 tbr, 15360 tbn
+    Metadata:
+      handler_name    : VideoHandler
+      vendor_id       : [0][0][0][0]
+      encoder         : Lavc62.11.100 libx264
+Press [q] to stop, [?] for help
+[mov,mp4,m4a,3gp,3g2,mj2 @ 0x559b513eb140] Auto-inserting h264_mp4toannexb bitstream filter
+    Last message repeated 2 times
+[mp4 @ 0x559b51483840] Starting second pass: moving the moov atom to the beginning of the file
+[out#0/mp4 @ 0x559b51435840] video:3509KiB audio:0KiB subtitle:0KiB other streams:0KiB global headers:0KiB muxing overhead: 0.178926%
+frame=  470 fps=0.0 q=-1.0 Lsize=    3516KiB time=00:00:15.60 bitrate=1846.2kbits/s speed= 561x elapsed=0:00:00.02    
+  Duration: 00:00:15.67, start: 0.000000, bitrate: 1838 kb/s
+  Stream #0:0[0x1](und): Video: h264 (High) (avc1 / 0x31637661), yuv420p(progressive), 720x1280, 1835 kb/s, 30 fps, 30 tbr, 15360 tbn (default)
