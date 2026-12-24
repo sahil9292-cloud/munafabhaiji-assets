@@ -40,11 +40,12 @@ jobs:
           done
           FAIL=0
           for p in $PIDS; do wait $p || FAIL=1; done
+          ls -la out
           : > out/ep05_list.txt
-          for i in 0 1 2 3; do [ -f "out/ep05_p$i.mp4" ] && echo "file 'out/ep05_p$i.mp4'" >> out/ep05_list.txt; done
+          for i in 0 1 2 3; do [ -f "out/ep05_p$i.mp4" ] && echo "file '$PWD/out/ep05_p$i.mp4'" >> out/ep05_list.txt; done
           cat out/ep05_list.txt
-          ffmpeg -loglevel error -y -f concat -safe 0 -i out/ep05_list.txt -c copy -movflags +faststart "$OUT"
-          ffmpeg -hide_banner -i "$OUT" 2>&1 | grep -E "Duration|Stream" | tee -a logs/render_ep05.txt
+          ffmpeg -hide_banner -y -f concat -safe 0 -i out/ep05_list.txt -c copy -movflags +faststart "$OUT" 2>&1 | tee -a logs/render_ep05.txt | tail -8
+          ffmpeg -hide_banner -i "$OUT" 2>&1 | grep -E "Duration|Stream" | tee -a logs/render_ep05.txt || FAIL=1
           exit $FAIL
       - name: commit video and log
         if: always()
