@@ -1,0 +1,30 @@
+{
+ "fps": 30,
+ "edge": false,
+ "scale": 1,
+ "capsFile": "ep05/caps15.json",
+ "endRow": 8,
+ "endCard": false,
+ "badge": {
+  "ep": "EP 05",
+  "sub": "Mama ka ulta dabba"
+ },
+ "shots": [
+  {
+   "type": "p5_dukaan",
+   "dur": 4.9333
+  },
+  {
+   "type": "p5_dabbe",
+   "dur": 3.6
+  },
+  {
+   "type": "p5_subah",
+   "dur": 2.3
+  },
+  {
+   "type": "p5_mall",
+   "dur": 4.8333
+  }
+ ]
+}
