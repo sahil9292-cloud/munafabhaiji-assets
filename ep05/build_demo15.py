@@ -21,7 +21,7 @@ for typ, texts in PLAN:
     first = len(caps) + 1
     for t in texts:
         w = len(plain(t).split())
-        d = round(0.34 * w + 0.20, 2)
+        d = round(0.33 * w + 0.24, 2)
         caps.append({"n": len(caps) + 1, "s": round(s, 2), "e": round(s + d, 2), "t": t})
         s = round(s + d + 0.06, 2)
     last = len(caps)

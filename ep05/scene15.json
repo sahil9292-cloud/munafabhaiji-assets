@@ -12,19 +12,19 @@
  "shots": [
   {
    "type": "p5_dukaan",
-   "dur": 4.9333
+   "dur": 4.9
   },
   {
    "type": "p5_dabbe",
-   "dur": 3.6
+   "dur": 3.5667
   },
   {
    "type": "p5_subah",
-   "dur": 2.3
+   "dur": 2.2667
   },
   {
    "type": "p5_mall",
-   "dur": 4.8333
+   "dur": 4.8667
   }
  ]
 }
