@@ -1,0 +1,4 @@
+total frames 470 fps 30 scale 1.0 range 236 354
+chunk 236-335 done | 100/118 | 67.4s | 0.67 s/frame
+chunk 336-353 done | 118/118 | 81.3s | 0.69 s/frame
+ok out/ep05_p2.mp4 470 frames
