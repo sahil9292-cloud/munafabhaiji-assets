@@ -66,5 +66,13 @@
  "voice/ep05/m02.mp3": {
   "name": "Dev",
   "id": "910fb75e-1d20-4840-ac63-ac6b26a71bdc"
+ },
+ "voice/ep05/m01_deepak.mp3": {
+  "name": "Deepak",
+  "id": "3c965b27-4380-4f07-b758-70aa547d4650"
+ },
+ "voice/ep05/m02_deepak.mp3": {
+  "name": "Deepak",
+  "id": "3c965b27-4380-4f07-b758-70aa547d4650"
  }
 }

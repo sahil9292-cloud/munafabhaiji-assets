@@ -1,8 +1,8 @@
 [
  {
-  "id": "910fb75e-1d20-4840-ac63-ac6b26a71bdc",
-  "name": "Dev",
-  "description": "Warm, genuine Hindi male perfect for conversational platforms."
+  "id": "3c965b27-4380-4f07-b758-70aa547d4650",
+  "name": "Deepak",
+  "description": "Calm troubleshooting when codes bounce and the backup email must verify."
  },
  {
   "id": "cb9c954d-bcaa-43ed-82bf-aeb5e88a3cb5",
@@ -20,6 +20,11 @@
   "description": "Clear, measured Hindi male suited for corporate communication."
  },
  {
+  "id": "910fb75e-1d20-4840-ac63-ac6b26a71bdc",
+  "name": "Dev",
+  "description": "Warm, genuine Hindi male perfect for conversational platforms."
+ },
+ {
   "id": "7e8cb11d-37af-476b-ab8f-25da99b18644",
   "name": "Anuj",
   "description": "Expressive male voice for storytelling and conversational content"
@@ -33,11 +38,6 @@
   "id": "205fc552-2cce-4307-baa1-598b9dc3dd01",
   "name": "Rehan",
   "description": "Combines clarity with a friendly demeanor, ideal for engaging listeners in narratives and educational content with its approachable yet refined delivery."
- },
- {
-  "id": "3c965b27-4380-4f07-b758-70aa547d4650",
-  "name": "Deepak",
-  "description": "Calm troubleshooting when codes bounce and the backup email must verify."
  },
  {
   "id": "53199cc1-d10d-4fe0-9129-af434b8dde20",
