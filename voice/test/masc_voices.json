@@ -1,0 +1,187 @@
+[
+ {
+  "id": "4cd9f881-58f7-4969-876a-00983214c362",
+  "name": "Varun",
+  "description": "Offers a steady and articulate presence, adept at resolving inquiries and providing confident, helpful responses."
+ },
+ {
+  "id": "3c965b27-4380-4f07-b758-70aa547d4650",
+  "name": "Deepak",
+  "description": "Calm troubleshooting when codes bounce and the backup email must verify."
+ },
+ {
+  "id": "00a472d9-32a2-4648-a733-f53e484a381e",
+  "name": "Harsh",
+  "description": "With steady clarity and warmth, Harsh fits approachable analyst use cases that need confident, natural support."
+ },
+ {
+  "id": "9b953e7b-86a8-42f0-b625-1434fb15392b",
+  "name": "Neeraj",
+  "description": "Deep male for excellent storytelling and providing instructions"
+ },
+ {
+  "id": "78e608e9-7258-464d-83c0-badcef173bab",
+  "name": "Ritesh",
+  "description": "Ritesh provides measured, confident Hindi delivery suited for professional updates and support."
+ },
+ {
+  "id": "cb9c954d-bcaa-43ed-82bf-aeb5e88a3cb5",
+  "name": "Kabir",
+  "description": "Offering a composed and structured delivery, this voice seamlessly connects information, perfect for detailed service updates and coordination."
+ },
+ {
+  "id": "4877b818-c7fe-4c89-b1cf-eadf8e23da72",
+  "name": "Rohan",
+  "description": "Clear, measured Hindi male suited for corporate communication."
+ },
+ {
+  "id": "910fb75e-1d20-4840-ac63-ac6b26a71bdc",
+  "name": "Dev",
+  "description": "Warm, genuine Hindi male perfect for conversational platforms."
+ },
+ {
+  "id": "7e8cb11d-37af-476b-ab8f-25da99b18644",
+  "name": "Anuj",
+  "description": "Expressive male voice for storytelling and conversational content"
+ },
+ {
+  "id": "6303e5fb-a0a7-48f9-bb1a-dd42c216dc5d",
+  "name": "Sagar",
+  "description": "Energetic adult male for engaging customer support and conversations"
+ },
+ {
+  "id": "205fc552-2cce-4307-baa1-598b9dc3dd01",
+  "name": "Rehan",
+  "description": "Combines clarity with a friendly demeanor, ideal for engaging listeners in narratives and educational content with its approachable yet refined delivery."
+ },
+ {
+  "id": "53199cc1-d10d-4fe0-9129-af434b8dde20",
+  "name": "Atharv",
+  "description": "With a measured pace and clear articulation, Atharv brings a professional and reliable voice to any corporate or educational context."
+ },
+ {
+  "id": "e90e2f90-43e7-4570-95ef-2490ff829187",
+  "name": "Gaurav",
+  "description": "Practical coordination for curbside handoffs, trunk returns, and QR codes."
+ },
+ {
+  "id": "9bde82b6-70e6-4df6-b964-e897cc526b2b",
+  "name": "Aryan",
+  "description": "Provides clear, composed guidance for digital interactions, offering a reassuring and systematic approach to assistance."
+ },
+ {
+  "id": "f5a7e270-a91b-463e-8997-8ed08b6a6a77",
+  "name": "Samar",
+  "description": "A warm and natural sound makes this voice perfect for interactive tutorials and friendly customer interactions."
+ },
+ {
+  "id": "b5fbb8ab-ef8c-4b92-b040-31b5ec2ec2e9",
+  "name": "Soham",
+  "description": "A meticulous and reassuring presence, this voice ensures accurate validation and provides clear, trust-inspiring confirmations."
+ },
+ {
+  "id": "97303aad-1a66-4edf-870a-58e6ba545005",
+  "name": "Amrit",
+  "description": "Warm, conversational Hindi male voice for customer support, guided assistance, and conversational assistant flows."
+ },
+ {
+  "id": "c7be5dde-c1e6-4ebe-9096-ddc4b4edb1cc",
+  "name": "Shreeraj",
+  "description": "Neutral, conversational Hindi male voice for customer support, guided assistance, and conversational assistant flows."
+ },
+ {
+  "id": "4e1a8eca-d53a-45ea-bb73-5c00be75f03e",
+  "name": "Paar",
+  "description": "Warm, conversational Hindi male voice for customer support, guided assistance, and conversational assistant flows."
+ },
+ {
+  "id": "993981f6-28bd-4325-bde7-428afd33ad7f",
+  "name": "Vihaan",
+  "description": "Vihaan brings a warm, reassuring Hindi presence ideal for guided assistance and customer care."
+ },
+ {
+  "id": "f3222e9e-2798-4b2e-9830-e3f0393f8cc2",
+  "name": "Nikhil",
+  "description": "Nikhil provides precise and efficient support, ideal for navigating services and tech solutions."
+ },
+ {
+  "id": "22fbe8dd-0c36-4ac8-9586-3eb36f18fc6a",
+  "name": "Reyansh",
+  "description": "Decisive coordination for driver ETAs, hub handoffs, and doorstep drops."
+ },
+ {
+  "id": "901c8b5f-b601-4ae2-899d-25bb4297d91a",
+  "name": "Anil",
+  "description": "Polite manner for grace periods, reinstatement steps, and back-premium quotes."
+ },
+ {
+  "id": "c639dd79-7351-49d3-b59e-0a7723d7274f",
+  "name": "Abhay",
+  "description": "Upbeat tone for welcome flows, first-login checks, and MFA enrollment."
+ },
+ {
+  "id": "74c2be98-6afd-4be8-ba67-48cfc95a42cc",
+  "name": "Tarun",
+  "description": "Organized manner for multi-leg trips, handoff scans, and port departures."
+ },
+ {
+  "id": "e9ab930a-e2e1-4f75-a7e1-5ce4fdb8d358",
+  "name": "Rekha",
+  "description": "Professional, organized delivery for notices, fee reminders and scheduled meetings."
+ },
+ {
+  "id": "797747ae-3c10-45b7-8214-005aa6f6691b",
+  "name": "Vinay",
+  "description": "Steady, helpful delivery for insurance approvals, network hospitals and claim paperwork."
+ },
+ {
+  "id": "1e4c7c49-2f43-4422-8d33-4bfa2d38ce02",
+  "name": "Ravi",
+  "description": "Patient, step-by-step read for problem walkthroughs, practice drills and concept explainers."
+ },
+ {
+  "id": "de549829-2338-4efb-be8c-e0d423396925",
+  "name": "Nitin",
+  "description": "Informative read for tax filing steps, deadlines and refund status checks."
+ },
+ {
+  "id": "9f5e2b9d-df5e-483a-b527-9b54e4cf3b07",
+  "name": "Dhruv",
+  "description": "Polite, organized read for branch hours, document checklists and account opening steps."
+ },
+ {
+  "id": "21696f6f-8ae0-4ed4-81ec-f592c443c960",
+  "name": "Rishabh",
+  "description": "Concise, friendly delivery for order tracking, shipping delays and delivery confirmations."
+ },
+ {
+  "id": "098fb15d-2597-4186-8b74-25340050b6e7",
+  "name": "Vishal",
+  "description": "Grounded, knowledgeable delivery for professional communication."
+ },
+ {
+  "id": "20e68f5c-08e5-42d0-8e9b-6e716fd1ae66",
+  "name": "Vivek",
+  "description": "Low-pitched, grounded male voice for formal communication"
+ },
+ {
+  "id": "6b7468f5-d6b0-4d6b-b38a-46f6d6e5bac7",
+  "name": "Rakesh",
+  "description": "Expressive male voice for informative narration and explanations"
+ },
+ {
+  "id": "adf97b9d-905c-41de-9fe9-afb387116d06",
+  "name": "Vikas",
+  "description": "Polite, friendly male voice for customer support and service conversations"
+ },
+ {
+  "id": "55e2a153-c61e-4784-85c8-e954cb22fe29",
+  "name": "Sanjay",
+  "description": "Formal male voice with clear pronunciation for professional narration and announcements"
+ },
+ {
+  "id": "393dd459-f8d8-4c3e-a86b-ec43a1113d0b",
+  "name": "Rahul",
+  "description": "Approachable adult male voice for casual conversations and everyday interactions"
+ }
+]
