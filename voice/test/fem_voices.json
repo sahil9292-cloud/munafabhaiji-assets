@@ -1,8 +1,8 @@
 [
  {
-  "id": "5283efe8-07d1-4e3a-b615-2ae4a81c1b73",
-  "name": "Kriti",
-  "description": "Inviting and clear voice offers a friendly presence, perfect for guiding listeners through content with warmth and approachability."
+  "id": "56e35e2d-6eb6-4226-ab8b-9776515a7094",
+  "name": "Kavita",
+  "description": "Mature Indian female for customer care use cases"
  },
  {
   "id": "4459a9a5-69d6-4680-b970-e13dc51845b6",
@@ -13,21 +13,6 @@
   "id": "e6b71342-48f1-4c70-a13a-d197b176ff24",
   "name": "Sana",
   "description": "With a precise yet friendly delivery, this voice clarifies options and resolves queries effectively."
- },
- {
-  "id": "a81fccdc-5595-4dfc-ae76-4de6a515b8a2",
-  "name": "Meera",
-  "description": "Friendly, approachable Hindi female perfect for everyday interactions."
- },
- {
-  "id": "8438df7a-1760-441d-8262-578401260ed2",
-  "name": "Bhumika",
-  "description": "Friendly, persuasive tone for plan upgrades, bundle offers and add-on packs."
- },
- {
-  "id": "56e35e2d-6eb6-4226-ab8b-9776515a7094",
-  "name": "Kavita",
-  "description": "Mature Indian female for customer care use cases"
  },
  {
   "id": "32b0f12b-67c3-421d-8850-b46c019ced91",
@@ -50,6 +35,11 @@
   "description": "Refined, composed Hindi female perfect for formal announcements."
  },
  {
+  "id": "a81fccdc-5595-4dfc-ae76-4de6a515b8a2",
+  "name": "Meera",
+  "description": "Friendly, approachable Hindi female perfect for everyday interactions."
+ },
+ {
   "id": "47f3bbb1-e98f-4e0c-92c5-5f0325e1e206",
   "name": "Neha",
   "description": "Clear, composed female voice for virtual assistants and system prompts"
@@ -58,6 +48,11 @@
   "id": "ce45ddca-5f4b-4047-ada3-3fce2bc78acd",
   "name": "Kavya",
   "description": "Guides with a welcoming and clear tone, perfect for navigating services and providing engaging, practical assistance."
+ },
+ {
+  "id": "5283efe8-07d1-4e3a-b615-2ae4a81c1b73",
+  "name": "Kriti",
+  "description": "Inviting and clear voice offers a friendly presence, perfect for guiding listeners through content with warmth and approachability."
  },
  {
   "id": "72656902-fb4b-4c31-af52-c3b68e2cae26",
@@ -133,6 +128,11 @@
   "id": "b1e4133b-57a0-4e4e-b2e5-cddcbcf53871",
   "name": "Chhaya",
   "description": "Quick, helpful read for orders, substitutions and delivery slots."
+ },
+ {
+  "id": "8438df7a-1760-441d-8262-578401260ed2",
+  "name": "Bhumika",
+  "description": "Friendly, persuasive tone for plan upgrades, bundle offers and add-on packs."
  },
  {
   "id": "e8aaa870-e1f8-4846-92df-8cdbc75d9ba6",
