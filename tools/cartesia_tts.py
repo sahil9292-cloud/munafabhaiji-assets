@@ -25,6 +25,34 @@ if not keys:
     raise SystemExit("No CARTESIA_KEY_N secrets found")
 dead = set()
 
+def find_voice(rank):
+    """Pick a public Hindi female voice (older-sounding names first) and save the list."""
+    for name, key in keys:
+        found, after = [], None
+        try:
+            for _ in range(20):
+                url = "https://api.cartesia.ai/voices?limit=100" + (f"&starting_after={after}" if after else "")
+                req = urllib.request.Request(url, headers={"Authorization": f"Bearer {key}", "Cartesia-Version": "2026-08-14"})
+                res = json.loads(urllib.request.urlopen(req, timeout=60).read())
+                page = res.get("data", []) if isinstance(res, dict) else res
+                found += [v for v in page if str(v.get("language", "")).startswith("hi")
+                          and str(v.get("gender", "")).lower().startswith("fem")]
+                if not (isinstance(res, dict) and res.get("has_more") and page):
+                    break
+                after = page[-1]["id"]
+        except urllib.error.HTTPError as e:
+            print(f"  voices via {name}: HTTP {e.code}")
+            continue
+        words = ("old", "elder", "grand", "dadi", "nani", "senior", "aged", "wise", "mature", "mother", "aunt")
+        text = lambda v: (v.get("name", "") + " " + (v.get("description") or "")).lower()
+        found.sort(key=lambda v: -sum(w in text(v) for w in words))
+        out = pathlib.Path("voice/test/female_voices.json")
+        out.parent.mkdir(parents=True, exist_ok=True)
+        out.write_text(json.dumps([{k: v.get(k) for k in ("id", "name", "description")} for v in found], ensure_ascii=False, indent=1))
+        if found:
+            return found[min(rank, len(found) - 1)]["id"]
+    raise SystemExit("No Hindi female voice found")
+
 def synth(job):
     body = {
         "model_id": job.get("model_id", "sonic-3.6"),
@@ -37,10 +65,11 @@ def synth(job):
         body["generation_config"] = gc
     n = len(job["transcript"])
     body["voice"] = {"mode": "id", "id": ""}
+    public = find_voice(job["find_voice"]) if "find_voice" in job else None
     for name, key in keys:
         if name in dead or used.get(name, 0) + n > BUDGET:
             continue
-        body["voice"]["id"] = VOICE_IDS.get(name) or job.get("voice_id", VOICE_IDS["CARTESIA_KEY_1"])
+        body["voice"]["id"] = public or VOICE_IDS.get(name) or job.get("voice_id", VOICE_IDS["CARTESIA_KEY_1"])
         req = urllib.request.Request("https://api.cartesia.ai/tts/bytes", data=json.dumps(body).encode(),
             headers={"Authorization": f"Bearer {key}", "Cartesia-Version": "2026-08-14", "Content-Type": "application/json"})
         try:

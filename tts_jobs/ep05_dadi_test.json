@@ -1,0 +1,5 @@
+{"jobs": [
+ {"path": "voice/test/dadi_a.mp3", "find_voice": 0, "speed": 0.8, "emotion": "sad", "language": "hi", "transcript": "बेटा... बेटा तो फ़ोन तक नहीं करता। <break time=\"500ms\"/> तुम्हें कैसे पता चला... कि मैं बीमार हूँ?"},
+ {"path": "voice/test/dadi_b.mp3", "find_voice": 1, "speed": 0.8, "emotion": "sad", "language": "hi", "transcript": "बेटा... बेटा तो फ़ोन तक नहीं करता। <break time=\"500ms\"/> तुम्हें कैसे पता चला... कि मैं बीमार हूँ?"},
+ {"path": "voice/test/dadi_c.mp3", "find_voice": 2, "speed": 0.8, "emotion": "sad", "language": "hi", "transcript": "बेटा... बेटा तो फ़ोन तक नहीं करता। <break time=\"500ms\"/> तुम्हें कैसे पता चला... कि मैं बीमार हूँ?"}
+]}
