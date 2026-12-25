@@ -1,0 +1,336 @@
+{
+ "ep": "ep06",
+ "caps": "ep06/caps.json",
+ "tail": 3.0,
+ "out": "audio/ep06",
+ "voice": {
+  "clips": [
+   "ep06/voice_timed.flac"
+  ],
+  "atempo": 1.0,
+  "gap": 0
+ },
+ "hits": [
+  {
+   "row": 1,
+   "off": 0.1,
+   "sfx": "notes_count",
+   "gain": 10,
+   "tag": "notes_count",
+   "gate": true,
+   "trim": [
+    0.81,
+    1.8
+   ],
+   "fo": 0.3
+  },
+  {
+   "row": 3,
+   "off": 0.2,
+   "sfx": "flowers_rustle",
+   "gain": 10,
+   "tag": "cloth on board",
+   "gate": true,
+   "trim": [
+    0.8,
+    1.6
+   ],
+   "fo": 0.3
+  },
+  {
+   "row": 5,
+   "off": 0.3,
+   "sfx": "flowers_rustle",
+   "gain": 10,
+   "tag": "cloth",
+   "gate": true,
+   "trim": [
+    0.8,
+    1.8
+   ],
+   "fo": 0.3
+  },
+  {
+   "row": 6,
+   "off": 1.4,
+   "sfx": "flowers_rustle",
+   "gain": 10,
+   "tag": "cloth",
+   "gate": true,
+   "trim": [
+    0.8,
+    1.8
+   ],
+   "fo": 0.3
+  },
+  {
+   "row": 7,
+   "off": 0.0,
+   "sfx": "footsteps_tile",
+   "gain": 4,
+   "tag": "company walks in",
+   "gate": false,
+   "trim": [
+    1.68,
+    2.0
+   ],
+   "fo": 0.3
+  },
+  {
+   "row": 8,
+   "off": 0.9,
+   "sfx": "bag_drop",
+   "gain": 10,
+   "tag": "new board lands",
+   "gate": true,
+   "trim": [
+    1.12,
+    1.2
+   ],
+   "fo": 0.3
+  },
+  {
+   "row": 10,
+   "off": 0.2,
+   "sfx": "pen_scribble",
+   "gain": 10,
+   "tag": "khaata",
+   "gate": true,
+   "trim": [
+    0.22,
+    1.3
+   ],
+   "fo": 0.3
+  },
+  {
+   "row": 11,
+   "off": 1.0,
+   "sfx": "ep04_page_flip",
+   "gain": 10,
+   "tag": "fees slip",
+   "gate": true,
+   "trim": [
+    0.36,
+    1.2
+   ],
+   "fo": 0.3
+  },
+  {
+   "row": 12,
+   "off": 0.0,
+   "sfx": "chair_pull",
+   "gain": 10,
+   "tag": "chair_pull",
+   "gate": true,
+   "trim": [
+    0.58,
+    1.2
+   ],
+   "fo": 0.3
+  },
+  {
+   "row": 13,
+   "off": 0.1,
+   "sfx": "steel_glass_water",
+   "gain": 10,
+   "tag": "glass set down",
+   "gate": true,
+   "trim": [
+    2.71,
+    1.4
+   ],
+   "fo": 0.3
+  },
+  {
+   "row": 16,
+   "off": 0.2,
+   "sfx": "ep04_gasp",
+   "gain": 10,
+   "tag": "ep04_gasp",
+   "gate": true,
+   "trim": [
+    0.33,
+    1.2
+   ],
+   "fo": 0.3
+  },
+  {
+   "row": 16,
+   "off": 1.6,
+   "sfx": "footsteps_tile",
+   "gain": 4,
+   "tag": "looks for Papa",
+   "gate": false,
+   "trim": [
+    1.68,
+    1.6
+   ],
+   "fo": 0.3
+  },
+  {
+   "row": 17,
+   "off": 0.0,
+   "sfx": "footsteps_dirt",
+   "gain": 4,
+   "tag": "walk to shop",
+   "gate": false,
+   "trim": [
+    1.19,
+    1.3
+   ],
+   "fo": 0.3
+  },
+  {
+   "row": 18,
+   "off": 1.6,
+   "sfx": "flowers_rustle",
+   "gain": 10,
+   "tag": "cloth at night",
+   "gate": true,
+   "trim": [
+    0.8,
+    2.0
+   ],
+   "fo": 0.3
+  },
+  {
+   "row": 20,
+   "off": 0.1,
+   "sfx": "ep04_sniffle",
+   "gain": 10,
+   "tag": "ep04_sniffle",
+   "gate": true,
+   "trim": [
+    0.71,
+    1.5
+   ],
+   "fo": 0.3
+  },
+  {
+   "row": 21,
+   "off": 0.1,
+   "sfx": "shutter_up",
+   "gain": 10,
+   "tag": "shutter_up",
+   "gate": true,
+   "trim": [
+    0.04,
+    1.8
+   ],
+   "fo": 0.3
+  },
+  {
+   "row": 22,
+   "off": 0.8,
+   "sfx": "ep04_page_flip",
+   "gain": 10,
+   "tag": "kagaz",
+   "gate": true,
+   "trim": [
+    0.36,
+    1.0
+   ],
+   "fo": 0.3
+  },
+  {
+   "row": 23,
+   "off": 1.6,
+   "sfx": "ep04_heartbeat",
+   "gain": 10,
+   "tag": "ep04_heartbeat",
+   "gate": true,
+   "trim": [
+    0.61,
+    2.4
+   ],
+   "fo": 0.3
+  },
+  {
+   "row": 24,
+   "off": 0.0,
+   "sfx": "door_chime",
+   "gain": 10,
+   "tag": "sawaal",
+   "gate": true,
+   "trim": [
+    0.0,
+    1.4
+   ],
+   "fo": 0.3
+  }
+ ],
+ "loops": [
+  {
+   "sfx": "street_amb",
+   "tier": "amb",
+   "gain": -3,
+   "from": {
+    "row": 1
+   },
+   "to": {
+    "row": 12
+   }
+  },
+  {
+   "sfx": "wall_clock_tick",
+   "tier": "amb",
+   "gain": -2,
+   "from": {
+    "row": 12
+   },
+   "to": {
+    "row": 16,
+    "at": "e"
+   }
+  },
+  {
+   "sfx": "wind_soft",
+   "tier": "amb",
+   "from": {
+    "row": 17
+   },
+   "to": {
+    "row": 20,
+    "at": "e"
+   }
+  },
+  {
+   "sfx": "birds_morning",
+   "tier": "amb",
+   "from": {
+    "row": 21
+   },
+   "to": {
+    "row": 22,
+    "at": "e"
+   }
+  }
+ ],
+ "beds": [
+  {
+   "sfx": "ep04_sad_piano",
+   "tier": "pad",
+   "row": 3,
+   "dur": 12,
+   "gain": -1
+  },
+  {
+   "sfx": "ep04_tension_drone",
+   "tier": "tens",
+   "row": 9,
+   "dur": 9
+  },
+  {
+   "sfx": "ep04_sad_piano",
+   "tier": "pad",
+   "row": 18,
+   "dur": 14
+  },
+  {
+   "sfx": "ep04_warm_pad",
+   "tier": "pad",
+   "row": 24,
+   "dur": 14
+  }
+ ]
+}
