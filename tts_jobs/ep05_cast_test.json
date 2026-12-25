@@ -1,0 +1,9 @@
+{"jobs": [
+ {"path": "voice/test/mama_1.mp3", "find_voice": 0, "gender": "masc", "words": ["mature","calm","warm","elder","old"], "speed": 0.92, "language": "hi", "transcript": "मुझे पता है किसका क्या कब ख़त्म होता है, पर पूछने वाला कोई नहीं।"},
+ {"path": "voice/test/mama_2.mp3", "find_voice": 1, "gender": "masc", "words": ["mature","calm","warm","elder","old"], "speed": 0.92, "language": "hi", "transcript": "मुझे पता है किसका क्या कब ख़त्म होता है, पर पूछने वाला कोई नहीं।"},
+ {"path": "voice/test/raju_1.mp3", "find_voice": 0, "gender": "masc", "words": ["young","energetic","casual","lively","friendly"], "speed": 1.1, "emotion": "excited", "language": "hi", "transcript": "मामा जी! बत्तीस डब्बे उल्टे! पूरे बत्तीस!"},
+ {"path": "voice/test/raju_2.mp3", "find_voice": 1, "gender": "masc", "words": ["young","energetic","casual","lively","friendly"], "speed": 1.1, "emotion": "excited", "language": "hi", "transcript": "मामा जी! बत्तीस डब्बे उल्टे! पूरे बत्तीस!"},
+ {"path": "voice/test/gupta_1.mp3", "find_voice": 0, "gender": "masc", "words": ["deep","bold","confident","strong","rich"], "language": "hi", "transcript": "खाली डब्बा बेच रहे हो? अब तो पक्का बंद!"},
+ {"path": "voice/test/gupta_2.mp3", "find_voice": 1, "gender": "masc", "words": ["deep","bold","confident","strong","rich"], "language": "hi", "transcript": "खाली डब्बा बेच रहे हो? अब तो पक्का बंद!"},
+ {"path": "voice/test/aunty_1.mp3", "find_voice": 1, "gender": "fem", "words": ["friendly","warm","expressive","mature"], "language": "hi", "transcript": "कुछ ख़त्म हो, तो डब्बा दरवाज़े पर उल्टा रख देना।"}
+]}

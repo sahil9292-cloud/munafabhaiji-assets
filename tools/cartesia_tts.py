@@ -25,8 +25,8 @@ if not keys:
     raise SystemExit("No CARTESIA_KEY_N secrets found")
 dead = set()
 
-def find_voice(rank):
-    """Pick a public Hindi female voice (older-sounding names first) and save the list."""
+def find_voice(rank, gender="fem", words=None, path=""):
+    """Pick a public Hindi voice (names matching the words first) and save the list."""
     for name, key in keys:
         found, after = [], None
         try:
@@ -36,22 +36,27 @@ def find_voice(rank):
                 res = json.loads(urllib.request.urlopen(req, timeout=60).read())
                 page = res.get("data", []) if isinstance(res, dict) else res
                 found += [v for v in page if str(v.get("language", "")).startswith("hi")
-                          and str(v.get("gender", "")).lower().startswith("fem")]
+                          and str(v.get("gender", "")).lower().startswith(gender)]
                 if not (isinstance(res, dict) and res.get("has_more") and page):
                     break
                 after = page[-1]["id"]
         except urllib.error.HTTPError as e:
             print(f"  voices via {name}: HTTP {e.code}")
             continue
-        words = ("old", "elder", "grand", "dadi", "nani", "senior", "aged", "wise", "mature", "mother", "aunt")
+        words = words or ("old", "elder", "grand", "dadi", "nani", "senior", "aged", "wise", "mature", "mother", "aunt")
         text = lambda v: (v.get("name", "") + " " + (v.get("description") or "")).lower()
         found.sort(key=lambda v: -sum(w in text(v) for w in words))
-        out = pathlib.Path("voice/test/female_voices.json")
+        out = pathlib.Path("voice/test/" + gender + "_voices.json")
         out.parent.mkdir(parents=True, exist_ok=True)
         out.write_text(json.dumps([{k: v.get(k) for k in ("id", "name", "description")} for v in found], ensure_ascii=False, indent=1))
         if found:
-            return found[min(rank, len(found) - 1)]["id"]
-    raise SystemExit("No Hindi female voice found")
+            pick = found[min(rank, len(found) - 1)]
+            log = pathlib.Path("voice/test/picks.json")
+            picks = json.loads(log.read_text()) if log.exists() else {}
+            picks[path] = {"name": pick.get("name"), "id": pick["id"]}
+            log.write_text(json.dumps(picks, ensure_ascii=False, indent=1))
+            return pick["id"]
+    raise SystemExit("No matching Hindi voice found")
 
 def synth(job):
     body = {
@@ -65,7 +70,7 @@ def synth(job):
         body["generation_config"] = gc
     n = len(job["transcript"])
     body["voice"] = {"mode": "id", "id": ""}
-    public = find_voice(job["find_voice"]) if "find_voice" in job else None
+    public = find_voice(job["find_voice"], job.get("gender", "fem"), job.get("words"), job["path"]) if "find_voice" in job else None
     for name, key in keys:
         if name in dead or used.get(name, 0) + n > BUDGET:
             continue
