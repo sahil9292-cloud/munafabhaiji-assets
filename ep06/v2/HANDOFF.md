@@ -42,3 +42,5 @@ Frames land in `_frames_out/`.
 - Next: audio mix (reuse mix_jobs/ep06.json rows), full render, check, push.
 - Audio mix done, gate PASS (-14.4 LUFS): `python3 tools/mix_episode.py ep06/v2/mix.json` -> `ep06/v2/mix/` (needs numpy, soundfile).
 - Full 1080x1920 render: `cd ep06/v2 && python3 make_scene.py && python3 render_par.py` -> `ep06_v2.mp4`.
+- DONE: `ep06/v2/ep06_v2.mp4` (1080x1920, 76.4 s, with voice + SFX). Waiting for Sahil's review and audio by-ear approval. NOT uploaded.
+- Open points: extra SFX (real cloth wipe, ladder creak, board thud) not generated; movement is basic (breathing, push-ins, wipe, board slide); no dedicated quiet gap before "Maaf karna" beyond the voice's own pause.

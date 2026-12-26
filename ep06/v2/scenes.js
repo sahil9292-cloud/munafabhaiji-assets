@@ -76,7 +76,7 @@ EXTRA.e6_night=(s,t)=>{if(!s.day)return E6nightBase(s,t);
  g+=E6.person(getChar('papa',{mood:'warm'}),0.5,2.75,t,{hz:420});const hx=448+Math.sin(t*3)*34;
  g+=`<path d="M486,520 Q${hx+85},440 ${hx},335" stroke="#e9dfc8" stroke-width="30" fill="none" stroke-linecap="round"/>`+handSVG(getChar('papa'),hx,325,660,1)+E6.cloth(hx,305,0.95);
  g+=E6.glow(120,240,420,0.6);return E6push(g,s,t,420,460);};
-EXTRA.e6_company=(s,t)=>{const tm=s.time||'day';let g=E6.shop(tm);const k=E6back((t-0.15)/0.55),x=225-(1-k)*520;
+EXTRA.e6_company=(s,t)=>{const tm=s.time||'day';let g=E6.shop(tm);const k=E6back((t+0.2)/0.55),x=225-(1-k)*150;
  const B=getChar('boss',{specs:false,stache:'#1c1512',top:{type:'shirt',c:'#2a6ab8'}});
  g+=E6.person(B,-0.43,2.45,t,{hz:700,talk:s.talk,t0:0.3});g+=E6.person(getChar('papa',{mood:s.mood||'worry'}),0.43,2.35,t,{hz:700});
  g+=E6.tie(178,652)+E6.board(x,790,0.6,{rot:-5-(1-k)*12,bg:'#1757a6',edge:'#fff',txt:'SuperMart',sub:s.sub||'har mahine \u20b930,000'})+handSVG(B,x-153,796,620,-1)+handSVG(B,x+155,780,620,1);
