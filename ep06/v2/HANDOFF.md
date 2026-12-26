@@ -1,0 +1,37 @@
+# Ep 06 "Shanti Store" v2 -- handoff (26 Dec 2026)
+
+## Decisions (Sahil)
+- Old Ep 06 (top-down style) archived. Rebuild in **Ep 04 style** (kit2d characters) with animation-director direction.
+- Keep the SAME script and the SAME voice: `ep06/voice_timed.flac` (74.4 s), captions `ep06/caps.json` (28 rows; rows 24-28 are the A/B card, text empty), lines `ep06/voice.txt`.
+- Watermark: channel name only, NO episode number (all new videos).
+- Extra SFX may be generated if needed. Old mix sheet: `mix_jobs/ep06.json`.
+- Stills first; full video only after Sahil's OK. No upload without his go-ahead.
+
+## Done
+- 4 test stills (`shanti_store_stills.png`): hook (caption row 1), night ladder (row 18), close-up (row 20), pen (row 23).
+- Fixed: Papa bigger in night shot, company man has a tie, captions raised (capY 935).
+- kit2d source NOT changed. New code only in `ep06/v2/`.
+
+## Run (from ep06/v2)
+    python3 make_scene.py && python3 render.py stills.json out.mp4 45 135 225 315
+Frames land in `_frames_out/`.
+
+## Waiting for Sahil
+- OK on the fixed stills.
+
+## Remaining
+1. Shot list for all 28 caption rows (real timings, not the 3 s test shots in make_scene.py).
+2. Missing scenes: Maa memory (garland photo / Papa wiping by day), fees/half income, Papa silent at home, son wakes up + walks to shop, morning board arrives, A/B card, follow card.
+3. Movement: wind-up, overshoot, settle, blink/breathing; quiet ~0.5 s before "Maaf karna Shanti" (check against voice gap).
+4. Night shot: ladder feet sit behind the caption; board is partly covered by Papa -- check in motion.
+5. SFX: real cloth wipe, ladder creak, board thud (current mix uses flower rustle for cloth).
+6. Mix (tools/mix_episode.py), render, loudness check, Sahil by-ear approval.
+
+## Direction sheet
+| Time | Beat | Camera / light |
+|---|---|---|
+| 0-9 s | company man offers board + 30,000, Papa | push to Papa, warm |
+| 9-26 s | Maa, Papa wipes board; company, money trouble | slow push, light fades |
+| 26-38 s | "naam se pet nahi bharta", Papa silent | still camera |
+| 38-52 s | PEAK: 2 AM ladder, "Maaf karna Shanti" | one yellow bulb, blue night |
+| 52-74 s | pen in son's hand, A/B card | morning light, pen close-up |
