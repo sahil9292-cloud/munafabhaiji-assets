@@ -1,0 +1,9 @@
+{
+ "gate": "PASS",
+ "lufs": -14.4,
+ "true_peak": -1.4,
+ "fails": [],
+ "warns": [],
+ "voice_rms": -11.268726052969338,
+ "total": 77.41
+}

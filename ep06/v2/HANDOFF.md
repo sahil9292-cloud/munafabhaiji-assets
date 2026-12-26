@@ -40,3 +40,5 @@ Frames land in `_frames_out/`.
 - All 22 shots keyed to the 28 caption rows: `make_scene.py` -> `full.json`; contact sheet `all_shots.png`.
 - Render: `python3 make_scene.py && python3 render.py full.json full.mp4` (run from ep06/v2).
 - Next: audio mix (reuse mix_jobs/ep06.json rows), full render, check, push.
+- Audio mix done, gate PASS (-14.4 LUFS): `python3 tools/mix_episode.py ep06/v2/mix.json` -> `ep06/v2/mix/` (needs numpy, soundfile).
+- Full 1080x1920 render: `cd ep06/v2 && python3 make_scene.py && python3 render_par.py` -> `ep06_v2.mp4`.
