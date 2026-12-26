@@ -35,3 +35,8 @@ Frames land in `_frames_out/`.
 | 26-38 s | "naam se pet nahi bharta", Papa silent | still camera |
 | 38-52 s | PEAK: 2 AM ladder, "Maaf karna Shanti" | one yellow bulb, blue night |
 | 52-74 s | pen in son's hand, A/B card | morning light, pen close-up |
+
+## Progress 26 Dec (later) -- full scene list done
+- All 22 shots keyed to the 28 caption rows: `make_scene.py` -> `full.json`; contact sheet `all_shots.png`.
+- Render: `python3 make_scene.py && python3 render.py full.json full.mp4` (run from ep06/v2).
+- Next: audio mix (reuse mix_jobs/ep06.json rows), full render, check, push.

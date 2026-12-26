@@ -1,0 +1,1 @@
+{"fps": 30, "edge": true, "capsFile": "ep06/v2/caps_stills.json", "scale": 1, "edgeW": 44, "capX": 360, "capY": 935, "capScale": 0.84, "shots": [{"type": "e6_offer", "dur": 3, "text": ""}, {"type": "e6_night", "dur": 3, "text": ""}, {"type": "e6_close", "dur": 3, "text": "", "talk": false}, {"type": "e6_pen", "dur": 3, "text": ""}]}

@@ -1,4 +1,5 @@
 _frames_*/
-stills.json
-caps_stills.json
-out.mp4
+full.json
+caps_full.json
+full.mp4
+_silent*

@@ -15,7 +15,7 @@ const E6={goods:(y)=>{let g='';const C=['#c8402e','#e6b43c','#2f8f8a','#d8742a',
  person:(P,X,Z,t,o={})=>{CAM.F=1040;CAM.CAMH=1.4;CAM.HZ=o.hz==null?520:o.hz;return walkBody(P,Object.assign({Zc:Z,Xc:X,t,walk:false},o));},
  tie:(x,y)=>`<path d="M${x-15},${y} h30 l-7,24 l17,100 l-25,30 l-25,-30 l17,-100z" fill="#b3202c" stroke="#5e1018" stroke-width="4"/>`,
  cloth:(x,y,u)=>`<g transform="translate(${x},${y}) scale(${u})"><path d="M-52,-28 C-20,-44 24,-36 54,-22 C46,2 58,26 30,36 C6,28 -28,44 -50,24 C-42,6 -62,-10 -52,-28Z" fill="#e9dfc8" stroke="#9a8a6a" stroke-width="4"/></g>`};
-const E6push=(g,s,t,fx=360,fy=620)=>{const z=(s.zoom||1)*(1+(s.push==null?0.07:s.push)*ease(t/s.dur));return `<g transform="translate(${fx},${fy}) scale(${z}) translate(${-fx},${-fy})">${g}</g>`;};
+const E6push=(g,s,t,fx=360,fy=620)=>{const z=(s.zoom||1)*(1+(s.push==null?0.07:s.push)*ease(t/(s.dur||3.5)));return `<g transform="translate(${fx},${fy}) scale(${z}) translate(${-fx},${-fy})">${g}</g>`;};
 
 /* hook: company wala naya board aage karta hai */
 EXTRA.e6_offer=(s,t)=>{let g=E6.shop('day');
@@ -53,3 +53,56 @@ EXTRA.e6_pen=(s,t)=>{const P=getChar('papa',{mood:'sad'});
  g+=E6.glow(600,260,420,0.6);return E6push(g,s,t,345,640);};
 /* logo path: this folder is two levels deep */
 {const c=OV.credits;OV.credits=(...a)=>c(...a).split('href="../kit3d').join('href="../../kit3d');}
+
+/* ---------- full episode shots ---------- */
+const E6back=(k)=>{const c1=1.70158,x=Math.max(0,Math.min(1,k));return 1+(c1+1)*Math.pow(x-1,3)+c1*Math.pow(x-1,2);};
+const E6ghar=(night)=>{const R=room('sharma',window.CURT,{});return R.back;};
+const E6face=(P,t,o={})=>closeupBody(P,t,{})+`<g transform="translate(345,${(o.y||470)+Math.sin(t*1.6)*3}) rotate(${o.rot||0}) scale(${P.faceW*(o.s||0.95)},${o.s||0.95})">${headFront(P,expr(t,{talk:o.talk,t0:0.2,t1:o.t1}))}</g>`;
+EXTRA.e6_board=(s,t)=>{let g=E6.shop(s.time||'day',{board:false})+E6.board(360,343,0.92*E6back(t/0.6));
+ for(let i=0;i<19;i++){const x=110+i*28,y=262+Math.sin(i/18*Math.PI)*-14+Math.sin(t*1.5+i)*2;g+=`<circle cx="${x}" cy="${y}" r="13" fill="${i%2?'#f6c21c':'#f08a1c'}" stroke="#a8561a" stroke-width="2"/>`;}
+ g+=E6.glow(360,343,330,0.35+0.15*Math.sin(t*2));return E6push(g,{push:0.22,zoom:1},t,360,343);};
+EXTRA.e6_memory=(s,t)=>{let g=E6ghar()+`<rect width="720" height="1280" fill="#2a1608" opacity=".55"/>`;
+ const P=getChar('maa');g+=`<g transform="translate(360,540)"><rect x="-210" y="-260" width="420" height="500" rx="16" fill="#8a5a34" stroke="#e6b43c" stroke-width="12"/><rect x="-180" y="-230" width="360" height="440" fill="#f1dfbd"/><clipPath id="e6ph"><rect x="-180" y="-230" width="360" height="440"/></clipPath><g clip-path="url(#e6ph)"><g transform="translate(-345,-600)">${closeupBody(P,0,{})}</g><g transform="translate(0,-40) scale(.92)">${headFront(P,{blink:1,talk:0,brow:2,glance:0})}</g></g>`;
+ for(let i=0;i<23;i++){const a=i/22*Math.PI,x=-215+430*i/22,y=-262+Math.sin(a)*120;g+=`<circle cx="${x}" cy="${y}" r="17" fill="${i%2?'#f6c21c':'#f08a1c'}" stroke="#a8561a" stroke-width="2"/>`;}
+ g+=`</g>`;const f=1+0.12*Math.sin(t*9)+0.06*Math.sin(t*23);
+ g+=E6.glow(360,850,230*f,0.8)+`<path d="M300,862 q60,44 120,0 z" fill="#a8532e"/><path d="M360,${858-52*f} q${20*f},30 0,44 q${-20*f},-14 0,-44z" fill="#ffd05a"/>`;
+ return E6push(g,{push:0.1},t,360,520);};
+EXTRA.e6_wipe=(s,t)=>EXTRA.e6_night(Object.assign({day:true},s),t);
+const E6nightBase=EXTRA.e6_night;
+EXTRA.e6_night=(s,t)=>{if(!s.day)return E6nightBase(s,t);
+ let g=E6.shop('morning',{board:false})+E6.board(272,305,0.76);
+ const lad=x=>`<line x1="${x}" y1="1010" x2="${x+(x<360?38:-38)}" y2="520" stroke="#6b4a2c" stroke-width="16" stroke-linecap="round"/>`;
+ g+='<g transform="translate(175,0)">'+lad(245)+lad(475);for(let y=960;y>560;y-=68)g+=`<line x1="${255+(960-y)*0.075}" y1="${y}" x2="${465-(960-y)*0.075}" y2="${y}" stroke="#8a6238" stroke-width="12"/>`;g+='</g>';
+ g+=E6.person(getChar('papa',{mood:'warm'}),0.5,2.75,t,{hz:420});const hx=448+Math.sin(t*3)*34;
+ g+=`<path d="M486,520 Q${hx+85},440 ${hx},335" stroke="#e9dfc8" stroke-width="30" fill="none" stroke-linecap="round"/>`+handSVG(getChar('papa'),hx,325,660,1)+E6.cloth(hx,305,0.95);
+ g+=E6.glow(120,240,420,0.6);return E6push(g,s,t,420,460);};
+EXTRA.e6_company=(s,t)=>{const tm=s.time||'day';let g=E6.shop(tm);const k=E6back((t-0.15)/0.55),x=225-(1-k)*520;
+ const B=getChar('boss',{specs:false,stache:'#1c1512',top:{type:'shirt',c:'#2a6ab8'}});
+ g+=E6.person(B,-0.43,2.45,t,{hz:700,talk:s.talk,t0:0.3});g+=E6.person(getChar('papa',{mood:s.mood||'worry'}),0.43,2.35,t,{hz:700});
+ g+=E6.tie(178,652)+E6.board(x,790,0.6,{rot:-5-(1-k)*12,bg:'#1757a6',edge:'#fff',txt:'SuperMart',sub:s.sub||'har mahine \u20b930,000'})+handSVG(B,x-153,796,620,-1)+handSVG(B,x+155,780,620,1);
+ return E6push(g,s,t,360,560);};
+EXTRA.e6_money=(s,t)=>{let g=`<g filter="url(#b2)">${E6ghar()}</g><rect width="720" height="1280" fill="#2a1608" opacity=".3"/>`;
+ g+=E6face(getChar('main26',{mood:'worry'}),t,{y:520,s:0.85});
+ if(s.chart){const k=ease(clamp((t-0.2)/1.1,0,1));g+=`<g transform="translate(360,340)"><rect x="-230" y="-85" width="460" height="170" rx="22" fill="#fff6e0" stroke="#7a2a2a" stroke-width="5"/><text x="-205" y="-40" font-size="32" font-weight="800" fill="#3a2a1a">Kamai</text>${[0,1,2,3,4].map(i=>{const h=(100-i*14*k);return `<rect x="${-60+i*52}" y="${65-h}" width="36" height="${h}" rx="6" fill="${i>2&&k>0.7?'#b3202c':'#2f8f8a'}"/>`;}).join('')}</g>`;}
+ return E6push(g,s,t,360,520);};
+EXTRA.e6_fees=(s,t)=>{let g=`<g filter="url(#b2)">${E6ghar()}</g><rect width="720" height="1280" fill="#2a1608" opacity=".3"/>`;
+ g+=E6face(getChar('didi',{mood:'worry'}),t,{y:490,s:0.9});const k=E6back((t-0.3)/0.5);
+ g+=`<g transform="translate(360,${800+(1-k)*420}) rotate(-4)"><rect x="-170" y="-90" width="340" height="190" rx="12" fill="#fdf8ea" stroke="#8a7a58" stroke-width="4"/><text x="0" y="-35" text-anchor="middle" font-size="32" font-weight="800" fill="#3a2a1a">College Fees</text><text x="0" y="35" text-anchor="middle" font-size="44" font-weight="800" fill="#b3202c">BAAKI</text></g>`;
+ return E6push(g,s,t,360,520);};
+EXTRA.e6_talk=(s,t)=>{let g=E6ghar();CAM.F=1040;
+ g+=E6.person(getChar('main26',{mood:s.smood||'stern'}),-0.55,3.1,t,{hz:520,talk:s.son,t0:0.2});
+ g+=E6.person(getChar('papa',{mood:s.pmood||'sad'}),0.55,3.1,t,{hz:520,talk:s.papa,t0:0.3});
+ if(s.dim)g+=E6.dim('#3a3560',s.dim);return E6push(g,s,t,s.fx||360,600);};
+EXTRA.e6_face=(s,t)=>{let g=`<g filter="url(#b2)">${E6ghar()}</g>`;
+ g+=E6face(getChar(s.char,{mood:s.mood}),t,{talk:s.talk,rot:s.rot});
+ if(s.night)g+=E6.dim('#27337a',0.55)+E6.glow(90,330,480,0.7);else g+=E6.dim('#8a6a50',0.25);
+ return E6push(g,s,t,345,490);};
+EXTRA.e6_walk=(s,t)=>{let g=E6.shop('night',{board:false})+E6.board(360,343,0.92);
+ const Z=4.6-ease(Math.min(1,t/s.dur))*1.5;g+=E6.person(getChar('main26',{mood:'worry'}),-0.3,Z,t,{hz:470,walk:true});
+ g+=E6.dim('#27337a',0.62)+E6.bulb(150,285)+E6.glow(150,290,330);return E6push(g,s,t,360,520);};
+EXTRA.e6_card=(s,t)=>{let g=`<g filter="url(#b6)">${E6.shop('morning')}</g><rect width="720" height="1280" fill="#2a1608" opacity=".45"/>`;
+ const box=(y,h,fill,lines,t0)=>{const k=E6back((t-t0)/0.45);if(t<t0)return'';let o=`<g transform="translate(360,${y}) scale(${Math.max(0.01,k)})"><rect x="-285" y="${-h/2}" width="570" height="${h}" rx="26" fill="${fill}" stroke="#7a2a2a" stroke-width="5"/>`;const lh=46,y0=-(lines.length-1)*lh/2+13;lines.forEach((l,i)=>o+=`<text x="0" y="${y0+i*lh}" text-anchor="middle" font-size="36" font-weight="800" fill="#3a2a1a">${l}</text>`);return o+'</g>';};
+ const at=s.at||[0,0,0,0];
+ if(s.follow){g+=box(520,150,'#fff6e0',['Aisi aur kahaniyon ke liye'],0)+box(720,120,'#f7d54a',['FOLLOW karo'],0.5);}
+ else{g+=box(330,130,'#fff6e0',['Aap kya karte?'],at[0])+box(500,150,'#d8f0d0',['A: Sign kar dete','behen ki padhai pehle'],at[1])+box(690,150,'#d8e6f8',['B: Mana kar dete','kamai ka naya raasta'],at[2]);if(at[3]<900)g+=box(870,110,'#f7d54a',['A ya B comment karo'],at[3]);}
+ return g;};
