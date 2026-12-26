@@ -10,7 +10,7 @@ shots=[sh(1,'e6_company',time='day',push=0.1),sh(3,'e6_board'),sh(5,'e6_memory')
  sh(16,'e6_face',char='main26',mood='shock',night=True,push=0.16),sh(17,'e6_walk'),
  sh(18,'e6_night',push=0.1),sh(19,'e6_close',push=0.05),sh(20,'e6_close',talk=True,zoom=1.12,push=0.08),
  sh(21,'e6_company',time='morning',sub='naya board',mood='sad'),sh(22,'e6_pen'),
- sh(23,'e6_face',char='papa',mood='sad',talk=True,push=0.14),
+ sh(23,'e6_face',char='papa',mood='sad',talk=True,push=0.14,shop='morning'),
  sh(24,'e6_card'),sh(28,'e6_card',follow=True)]
 END=round(caps[-1]['e']+2.0,2)
 starts=[0 if i==0 else S(x['row']) for i,x in enumerate(shots)]+[END]

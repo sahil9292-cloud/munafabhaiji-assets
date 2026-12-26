@@ -99,7 +99,7 @@ EXTRA.e6_talk=(s,t)=>{let g=E6ghar();CAM.F=1040;
  g+=E6.person(getChar('main26',{mood:s.smood||'stern'}),-0.55,3.1,t,{hz:520,talk:s.son,t0:0.2});
  g+=E6.person(getChar('papa',{mood:s.pmood||'sad'}),0.55,3.1,t,{hz:520,talk:s.papa,t0:0.3});
  if(s.dim)g+=E6.dim('#3a3560',s.dim);return E6push(g,s,t,s.fx||360,600);};
-EXTRA.e6_face=(s,t)=>{let g=`<g filter="url(#b2)">${E6ghar()}</g>`;
+EXTRA.e6_face=(s,t)=>{let g=`<g filter="url(#b2)">${s.shop?E6.shop(s.shop):E6ghar()}</g>`;
  g+=E6face(getChar(s.char,{mood:s.mood}),t,{talk:s.talk,rot:s.rot,droop:s.mood==='sad'});
  if(s.night)g+=E6.dim('#27337a',0.55)+E6.glow(90,330,480,0.7);else g+=E6.dim('#8a6a50',0.25);
  return E6push(g,s,t,345,490);};
