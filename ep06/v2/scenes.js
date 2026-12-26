@@ -15,6 +15,11 @@ const E6={goods:(y)=>{let g='';const C=['#c8402e','#e6b43c','#2f8f8a','#d8742a',
  person:(P,X,Z,t,o={})=>{CAM.F=1040;CAM.CAMH=1.4;CAM.HZ=o.hz==null?520:o.hz;return walkBody(P,Object.assign({Zc:Z,Xc:X,t,walk:false},o));},
  tie:(x,y)=>`<path d="M${x-15},${y} h30 l-7,24 l17,100 l-25,30 l-25,-30 l17,-100z" fill="#b3202c" stroke="#5e1018" stroke-width="4"/>`,
  cloth:(x,y,u)=>`<g transform="translate(${x},${y}) scale(${u})"><path d="M-52,-28 C-20,-44 24,-36 54,-22 C46,2 58,26 30,36 C6,28 -28,44 -50,24 C-42,6 -62,-10 -52,-28Z" fill="#e9dfc8" stroke="#9a8a6a" stroke-width="4"/></g>`};
+const E6cl=v=>Math.max(0,Math.min(1,v));
+const E6io=v=>{v=E6cl(v);return v*v*(3-2*v)};
+const E6act=(t,t0,d=0.7)=>{const k=E6cl((t-t0)/d);if(k<0.28)return -0.14*E6io(k/0.28);const u=(k-0.28)/0.72,c=1.9;return -0.14+1.14*(1+(c+1)*Math.pow(u-1,3)+c*Math.pow(u-1,2));};
+const E6stroke=t=>{const s=Math.sin(t*2.6+0.55*Math.sin(t*2.6));return s*(0.75+0.25*Math.sin(t*0.9));};
+const E6shake=(t,t0)=>{const d=t-t0;return d<0||d>0.4?0:Math.sin(d*55)*9*(1-d/0.4);};
 const E6push=(g,s,t,fx=360,fy=620)=>{const z=(s.zoom||1)*(1+(s.push==null?0.07:s.push)*ease(t/(s.dur||3.5)));return `<g transform="translate(${fx},${fy}) scale(${z}) translate(${-fx},${-fy})">${g}</g>`;};
 
 /* hook: company wala naya board aage karta hai */
@@ -30,15 +35,16 @@ EXTRA.e6_night=(s,t)=>{let g=E6.shop('night',{board:false})+E6.board(272,305,0.7
  const lad=x=>`<line x1="${x}" y1="1010" x2="${x+(x<360?38:-38)}" y2="520" stroke="#6b4a2c" stroke-width="16" stroke-linecap="round"/>`;
  g+='<g transform="translate(175,0)">'+lad(245)+lad(475);for(let y=960;y>560;y-=68)g+=`<line x1="${255+(960-y)*0.075}" y1="${y}" x2="${465-(960-y)*0.075}" y2="${y}" stroke="#8a6238" stroke-width="12"/>`;g+='</g>';
  g+=E6.person(getChar('papa',{mood:'sad'}),0.5,2.75,t,{hz:420});
- const hx=448+Math.sin(t*2.2)*26;g+=`<path d="M486,520 Q${hx+85},440 ${hx},335" stroke="#e9dfc8" stroke-width="30" fill="none" stroke-linecap="round"/>`+handSVG(getChar('papa'),hx,325,660,1)+E6.cloth(hx,305,0.95);
+ const hx=448+E6stroke(t)*30,cx=448+E6stroke(t-0.12)*34;g+=`<path d="M486,520 Q${hx+85},440 ${hx},335" stroke="#e9dfc8" stroke-width="30" fill="none" stroke-linecap="round"/>`+handSVG(getChar('papa'),hx,325,660,1)+`<g transform="rotate(${E6stroke(t-0.12)*9},${cx},305)">${E6.cloth(cx,305,0.95)}</g>`;
  g+=E6.dim('#27337a',0.62)+E6.bulb(150,285)+E6.glow(150,290,330)+E6.glow(470,390,280,0.55);
  return E6push(g,s,t,460,480);};
 
 /* sabse bada pal: chehra paas se */
 EXTRA.e6_close=(s,t)=>{const P=getChar('papa',{mood:'sad'});
  let g=`<rect width="720" height="1280" fill="#101640"/><g filter="url(#b2)">${E6.board(290,300,0.98)}</g>`;
- let c=closeupBody(P,t,{})+`<g transform="translate(345,${500+Math.sin(t*1.6)*3}) rotate(4) scale(${P.faceW*1.05},1.05)">${headFront(P,expr(t,{talk:s.talk,t0:0.4}))}</g>`;
- g+=c;const hx=585+Math.sin(t*2)*30;g+=`<path d="M560,830 Q680,640 ${hx},390" stroke="#d8cdb4" stroke-width="66" fill="none" stroke-linecap="round"/>`+handSVG(P,hx,372,1050,1)+E6.cloth(hx,335,1.3);
+ const stop=s.talk?1-E6io((t-0.9)/1.4):1,droop=E6io((t-(s.talk?0.6:1.6))/1.8);
+ let c=closeupBody(P,t,{})+`<g transform="translate(345,${500+Math.sin(t*1.6)*3+droop*22}) rotate(${4+droop*7}) scale(${P.faceW*1.05},1.05)">${headFront(P,expr(t,{talk:s.talk,t0:0.4}))}</g>`;
+ g+=c;const hx=585+E6stroke(t)*34*stop,cx=585+E6stroke(t-0.12)*38*stop,fall=(1-stop)*34;g+=`<path d="M560,830 Q680,640 ${hx},${390+fall}" stroke="#d8cdb4" stroke-width="66" fill="none" stroke-linecap="round"/>`+handSVG(P,hx,372+fall,1050,1)+E6.cloth(cx,335+fall,1.3);
  g+=E6.dim('#3a4590',0.45)+E6.glow(80,420,520,0.85);
  return E6push(g,s,t,345,520);};
 
@@ -46,10 +52,10 @@ EXTRA.e6_close=(s,t)=>{const P=getChar('papa',{mood:'sad'});
 EXTRA.e6_pen=(s,t)=>{const P=getChar('papa',{mood:'sad'});
  let g=`<g filter="url(#b2)">${E6.shop('morning')}</g>`;
  g+=`<g transform="translate(0,-40)">`+closeupBody(P,t,{})+`<g transform="translate(345,470) rotate(-5) scale(${P.faceW*0.9},0.9)">${headFront(P,expr(t,{}))}</g></g>`;
- const y=760-30*ease(Math.min(1,t/0.8));
+ const y=760-30*ease(Math.min(1,t/0.8));const reach=E6io((t-0.5)/0.8)-0.65*E6io((t-1.7)/0.5),sh_=t>1.7?Math.sin(t*31)*2.4*E6cl((t-1.7)/0.3):0;
  g+=`<g transform="translate(330,${y}) rotate(-5) scale(.82)"><rect x="-205" y="-150" width="410" height="340" rx="10" fill="#fdf8ea" stroke="#8a7a58" stroke-width="4"/><text x="0" y="-98" text-anchor="middle" font-size="32" font-weight="800" fill="#1757a6">SuperMart Agreement</text>${[0,1,2,3].map(i=>`<rect x="-165" y="${-65+i*36}" width="${i==3?200:330}" height="9" rx="4" fill="#b9b2a0"/>`).join('')}<line x1="-20" y1="130" x2="165" y2="130" stroke="#3a2a1a" stroke-width="3"/><text x="-10" y="158" font-size="20" font-weight="600" fill="#6a5a4a">sign</text></g>`;
- g+=`<g transform="translate(505,${y+20}) rotate(35)"><rect x="-13" y="-130" width="26" height="230" rx="11" fill="#1f2a6a"/><path d="M-13,100 L13,100 L0,138Z" fill="#c9983c"/></g>`;
- g+=handSVG(P,165,y+75,850,-1)+handSVG(P,520,y+45,850,1);
+ g+=`<g transform="translate(${505-reach*75+sh_},${y+20+reach*45}) rotate(${35+sh_})"><rect x="-13" y="-130" width="26" height="230" rx="11" fill="#1f2a6a"/><path d="M-13,100 L13,100 L0,138Z" fill="#c9983c"/></g>`;
+ g+=handSVG(P,165,y+75,850,-1)+handSVG(P,520-reach*75+sh_,y+45+reach*45,850,1);
  g+=E6.glow(600,260,420,0.6);return E6push(g,s,t,345,640);};
 /* logo path: this folder is two levels deep */
 {const c=OV.credits;OV.credits=(...a)=>c(...a).split('href="../kit3d').join('href="../../kit3d');}
@@ -57,7 +63,7 @@ EXTRA.e6_pen=(s,t)=>{const P=getChar('papa',{mood:'sad'});
 /* ---------- full episode shots ---------- */
 const E6back=(k)=>{const c1=1.70158,x=Math.max(0,Math.min(1,k));return 1+(c1+1)*Math.pow(x-1,3)+c1*Math.pow(x-1,2);};
 const E6ghar=(night)=>{const R=room('sharma',window.CURT,{});return R.back;};
-const E6face=(P,t,o={})=>closeupBody(P,t,{})+`<g transform="translate(345,${(o.y||470)+Math.sin(t*1.6)*3}) rotate(${o.rot||0}) scale(${P.faceW*(o.s||0.95)},${o.s||0.95})">${headFront(P,expr(t,{talk:o.talk,t0:0.2,t1:o.t1}))}</g>`;
+const E6face=(P,t,o={})=>closeupBody(P,t,{})+`<g transform="translate(345,${(o.y||470)+Math.sin(t*1.6)*3+(o.droop?E6io((t-0.5)/1.6)*20:0)}) rotate(${(o.rot||0)+(o.droop?E6io((t-0.5)/1.6)*6:0)}) scale(${P.faceW*(o.s||0.95)},${o.s||0.95})">${headFront(P,expr(t,{talk:o.talk,t0:0.2,t1:o.t1}))}</g>`;
 EXTRA.e6_board=(s,t)=>{let g=E6.shop(s.time||'day',{board:false})+E6.board(360,343,0.92*E6back(t/0.6));
  for(let i=0;i<19;i++){const x=110+i*28,y=262+Math.sin(i/18*Math.PI)*-14+Math.sin(t*1.5+i)*2;g+=`<circle cx="${x}" cy="${y}" r="13" fill="${i%2?'#f6c21c':'#f08a1c'}" stroke="#a8561a" stroke-width="2"/>`;}
  g+=E6.glow(360,343,330,0.35+0.15*Math.sin(t*2));return E6push(g,{push:0.22,zoom:1},t,360,343);};
@@ -76,10 +82,10 @@ EXTRA.e6_night=(s,t)=>{if(!s.day)return E6nightBase(s,t);
  g+=E6.person(getChar('papa',{mood:'warm'}),0.5,2.75,t,{hz:420});const hx=448+Math.sin(t*3)*34;
  g+=`<path d="M486,520 Q${hx+85},440 ${hx},335" stroke="#e9dfc8" stroke-width="30" fill="none" stroke-linecap="round"/>`+handSVG(getChar('papa'),hx,325,660,1)+E6.cloth(hx,305,0.95);
  g+=E6.glow(120,240,420,0.6);return E6push(g,s,t,420,460);};
-EXTRA.e6_company=(s,t)=>{const tm=s.time||'day';let g=E6.shop(tm);const k=E6back((t+0.2)/0.55),x=225-(1-k)*150;
+EXTRA.e6_company=(s,t)=>{const tm=s.time||'day';let g=E6.shop(tm);const k=E6act(t,0.05,0.8),x=225-(1-k)*170;
  const B=getChar('boss',{specs:false,stache:'#1c1512',top:{type:'shirt',c:'#2a6ab8'}});
- g+=E6.person(B,-0.43,2.45,t,{hz:700,talk:s.talk,t0:0.3});g+=E6.person(getChar('papa',{mood:s.mood||'worry'}),0.43,2.35,t,{hz:700});
- g+=E6.tie(178,652)+E6.board(x,790,0.6,{rot:-5-(1-k)*12,bg:'#1757a6',edge:'#fff',txt:'SuperMart',sub:s.sub||'har mahine \u20b930,000'})+handSVG(B,x-153,796,620,-1)+handSVG(B,x+155,780,620,1);
+ g+=E6.person(B,-0.43,2.45,t,{hz:700,talk:s.talk,t0:0.3});g+=`<g transform="translate(0,${E6io((t-0.9)/1.2)*14})">`+E6.person(getChar('papa',{mood:s.mood||'worry'}),0.43,2.35,t,{hz:700})+'</g>';
+ g+=E6.tie(178,652)+E6.board(x,790+E6shake(t,0.75),0.6,{rot:-5-(1-k)*12,bg:'#1757a6',edge:'#fff',txt:'SuperMart',sub:s.sub||'har mahine \u20b930,000'})+handSVG(B,x-153,796,620,-1)+handSVG(B,x+155,780,620,1);
  return E6push(g,s,t,360,560);};
 EXTRA.e6_money=(s,t)=>{let g=`<g filter="url(#b2)">${E6ghar()}</g><rect width="720" height="1280" fill="#2a1608" opacity=".3"/>`;
  g+=E6face(getChar('main26',{mood:'worry'}),t,{y:520,s:0.85});
@@ -94,7 +100,7 @@ EXTRA.e6_talk=(s,t)=>{let g=E6ghar();CAM.F=1040;
  g+=E6.person(getChar('papa',{mood:s.pmood||'sad'}),0.55,3.1,t,{hz:520,talk:s.papa,t0:0.3});
  if(s.dim)g+=E6.dim('#3a3560',s.dim);return E6push(g,s,t,s.fx||360,600);};
 EXTRA.e6_face=(s,t)=>{let g=`<g filter="url(#b2)">${E6ghar()}</g>`;
- g+=E6face(getChar(s.char,{mood:s.mood}),t,{talk:s.talk,rot:s.rot});
+ g+=E6face(getChar(s.char,{mood:s.mood}),t,{talk:s.talk,rot:s.rot,droop:s.mood==='sad'});
  if(s.night)g+=E6.dim('#27337a',0.55)+E6.glow(90,330,480,0.7);else g+=E6.dim('#8a6a50',0.25);
  return E6push(g,s,t,345,490);};
 EXTRA.e6_walk=(s,t)=>{let g=E6.shop('night',{board:false})+E6.board(360,343,0.92);

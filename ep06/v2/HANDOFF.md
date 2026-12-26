@@ -44,3 +44,10 @@ Frames land in `_frames_out/`.
 - Full 1080x1920 render: `cd ep06/v2 && python3 make_scene.py && python3 render_par.py` -> `ep06_v2.mp4`.
 - DONE: `ep06/v2/ep06_v2.mp4` (1080x1920, 76.4 s, with voice + SFX). Waiting for Sahil's review and audio by-ear approval. NOT uploaded.
 - Open points: extra SFX (real cloth wipe, ladder creak, board thud) not generated; movement is basic (breathing, push-ins, wipe, board slide); no dedicated quiet gap before "Maaf karna" beyond the voice's own pause.
+
+## Progress 26 Dec (acting + SFX pass)
+- Done in `scenes.js`: company board wind-up/overshoot/landing shake, Papa slumps; uneven wipe strokes with cloth lag; close-up hand stops and head droops; pen reach/hesitate/tremble; sad face head drop.
+- New SFX: `sfx/cloth_wipe.mp3`, `sfx/ladder_creak.mp3` (ElevenLabs, via `sfx_jobs/ep06.json`), `sfx/board_thud.mp3` (file Sahil uploaded). In `mix.json`; gate PASS -14.5 LUFS. Quiet dip 48.30-48.80 s added in `render_par.py`.
+- Stills: `ep06/v2/acting_stills.png`.
+- **`ep06_v2.mp4` is still the OLD render** (no new movement/SFX). After Sahil OKs the stills: `cd ep06/v2 && python3 make_scene.py && python3 render_par.py` (render in frame chunks if a command has a time limit).
+- Still open: row 23 "Tu hi kar de beta" shows the home room though the story is at the shop in the morning; night ladder framing (feet behind caption, board partly covered); Sahil's by-ear audio check.

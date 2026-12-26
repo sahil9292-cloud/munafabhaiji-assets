@@ -27,39 +27,39 @@
   {
    "row": 3,
    "off": 0.2,
-   "sfx": "flowers_rustle",
+   "sfx": "cloth_wipe",
    "gain": 10,
    "tag": "cloth on board",
    "gate": true,
    "trim": [
-    0.8,
-    1.6
+    0.21,
+    2.4
    ],
    "fo": 0.3
   },
   {
    "row": 5,
    "off": 0.3,
-   "sfx": "flowers_rustle",
+   "sfx": "cloth_wipe",
    "gain": 10,
    "tag": "cloth",
    "gate": true,
    "trim": [
-    0.8,
-    1.8
+    0.21,
+    2.4
    ],
    "fo": 0.3
   },
   {
    "row": 6,
    "off": 1.4,
-   "sfx": "flowers_rustle",
+   "sfx": "cloth_wipe",
    "gain": 10,
    "tag": "cloth",
    "gate": true,
    "trim": [
-    0.8,
-    1.8
+    0.21,
+    2.4
    ],
    "fo": 0.3
   },
@@ -79,13 +79,13 @@
   {
    "row": 8,
    "off": 0.9,
-   "sfx": "bag_drop",
+   "sfx": "board_thud",
    "gain": 10,
    "tag": "new board lands",
    "gate": true,
    "trim": [
-    1.12,
-    1.2
+    0.74,
+    1.5
    ],
    "fo": 0.3
   },
@@ -183,13 +183,13 @@
   {
    "row": 18,
    "off": 1.6,
-   "sfx": "flowers_rustle",
+   "sfx": "cloth_wipe",
    "gain": 10,
    "tag": "cloth at night",
    "gate": true,
    "trim": [
-    0.8,
-    2.0
+    0.21,
+    2.4
    ],
    "fo": 0.3
   },
@@ -255,6 +255,32 @@
    "trim": [
     0.0,
     1.4
+   ],
+   "fo": 0.3
+  },
+  {
+   "row": 18,
+   "off": 0.2,
+   "sfx": "ladder_creak",
+   "gain": 8,
+   "tag": "ladder 18",
+   "gate": true,
+   "trim": [
+    0.62,
+    1.6
+   ],
+   "fo": 0.3
+  },
+  {
+   "row": 19,
+   "off": 0.1,
+   "sfx": "ladder_creak",
+   "gain": 4,
+   "tag": "ladder 19",
+   "gate": true,
+   "trim": [
+    0.62,
+    1.6
    ],
    "fo": 0.3
   }
