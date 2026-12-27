@@ -42,3 +42,26 @@ Phir stills -> Sahil OK -> voice -> caption align -> SFX mix -> Sahil by-ear OK 
 
 ## Growth notes
 docs/SHORTS_GROWTH_NOTES.md
+
+## Insights se niyam (27 Dec 2026, Ep 08 se)
+Data sirf 2 reels ke retention ka hai (Ep 07 aur Ep 06 v2), isliye yeh test hain, pakka pattern nahi.
+
+| | Ep 07 | Ep 06 v2 |
+|---|---|---|
+| Length | 1:21 | 1:16 |
+| Avg watch | 33s (~41%) | 24s (~32%) |
+| Skip rate | 26.8% | 34.7% |
+| Shares / Saves / Follows | 8 / 3 / 0 | 2 / 0 / 0 |
+
+- Pehla frame: seedha jhagda, nuksaan ya deadline. Intro/setup baad mein.
+- Pehle 7 sec mein ek sawaal khula chhodo, jawab end ke paas.
+- Length 50-60 sec try karo.
+- End: alag outro card nahi. Takeaway, Sawaal aur follow line aakhri scene ke upar hi, chhota rakho, phir video turant khatam.
+- Family emotion wali kahaniyan (maa, papa, ghar ka paisa) 3+ baar test karo.
+- Har comment ka jawab do aur ek follow-up sawaal poocho.
+- Har reel ke retention aur skip rate note karo, agle episode se pehle compare karo.
+
+## Profile (follow badhane ke liye)
+- Name field: Munafa Bhai Ji | Hindi Kahani
+- Bio: "Paise aur dhandhe ki cartoon kahaniyan 🎬 / Har kahani mein ek seekh 💡 / Nayi kahani ke liye follow karein 👇" (suggestion, Sahil ne abhi lagaya nahi)
+- 3 best reels pin karo.
