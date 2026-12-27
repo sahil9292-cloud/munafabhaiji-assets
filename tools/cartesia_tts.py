@@ -74,7 +74,7 @@ def synth(job):
     for name, key in keys:
         if name in dead or used.get(name, 0) + n > BUDGET:
             continue
-        body["voice"]["id"] = public or VOICE_IDS.get(name) or job.get("voice_id", VOICE_IDS["CARTESIA_KEY_1"])
+        body["voice"]["id"] = public or job.get("voice_id") or VOICE_IDS.get(name) or VOICE_IDS["CARTESIA_KEY_1"]
         req = urllib.request.Request("https://api.cartesia.ai/tts/bytes", data=json.dumps(body).encode(),
             headers={"Authorization": f"Bearer {key}", "Cartesia-Version": "2026-08-14", "Content-Type": "application/json"})
         try:
@@ -84,6 +84,8 @@ def synth(job):
             return data
         except urllib.error.HTTPError as e:
             print(f"  {name}: HTTP {e.code}")
+            if job.get("voice_id") and e.code in (400, 403, 404):
+                continue  # this key's account does not have that voice: try the next key
             if e.code in (401, 402, 429):
                 dead.add(name); used[name] = BUDGET
                 continue
