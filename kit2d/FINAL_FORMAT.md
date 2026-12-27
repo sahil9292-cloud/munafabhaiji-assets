@@ -64,4 +64,29 @@ Data sirf 2 reels ke retention ka hai (Ep 07 aur Ep 06 v2), isliye yeh test hain
 ## Profile (follow badhane ke liye)
 - Name field: Munafa Bhai Ji | Hindi Kahani
 - Bio: "Paise aur dhandhe ki cartoon kahaniyan 🎬 / Har kahani mein ek seekh 💡 / Nayi kahani ke liye follow karein 👇" (suggestion, Sahil ne abhi lagaya nahi)
-- 3 best reels pin karo.
+- 3 best reels pin karo ("Maa ke 5 rupaye" wali zaroor).
+- Har cover par bada, saaf title, taaki grid dekh kar kahani samajh aaye.
+
+## Khud jaanch karo (Sahil, 28 Dec 2026) - SABSE ZAROORI
+Kuch bhi dikhane se pehle KHUD kamzori nikalo, verify karo aur theek karo, taaki Sahil ko wahi sawaal dobara na poochna pade.
+- Script: retention (sawaal kab khulta hai, jawab kab milta hai), kahani ke logic ke chhed (koi deadline ya cheez adhoori na rahe), asli length.
+- Stills: har kirdaar wala shot zoom karke (kamar, kandhe, gardan), sirf Maa nahi, sab. Koi text ya chip chehra na dhake.
+- Jo kamzori bach jaaye, woh saaf batao.
+
+## Narrator voice (28 Dec 2026 se)
+- Cartesia voice id: `4cd9f881-58f7-4969-876a-00983214c362` (har episode, dobara poochna nahi).
+- tts_jobs mein har job par `voice_id` likho (tools/cartesia_tts.py ab ise maanta hai).
+- Har line par emotion do (angry, sad, curious, calm, surprised, happy, scared, excited...).
+
+## Audio levels (Ep 08 mein Sahil ne OK kiya)
+- SFX aur peeche ka halka emotional music lagataar, par SFX bajte waqt music neeche (duck), dono saath confusion na karein.
+- Ep 08 ke mix se shuru karo: music voice se kaafi neeche (udaas, phir mod par warm), bolne wale ki awaaz sabse upar.
+
+## Indian look (Ep 08 mein pasand aaya)
+- Chehra: gehua rang, badami aankhein, mahilaon mein kajal; Maa: bindi, sindoor, nose pin, jhumke, mangalsutra (kahani ke hisaab se).
+- Kapde: halka Indian design (buti, gale ki kadhai). Beta: side-part desi hairstyle, patli moochh, kurta.
+- Buzurg par tilak nahi.
+- Gardan chhoti, gale par gol kaala shadow nahi, gaal aur chin ki chhaya bahut halki, maathe par safed lakeerein nahi.
+
+## Caption style (Ep 07 jaisa)
+Hook line + emoji, ek line jo jawab na khole, "आप क्या करते?" A/B, "ऐसी और कहानियाँ सुनने के लिए @munafabhaiji को फ़ॉलो करें।", Keywords line, hashtags, @munafabhaiji. YouTube title mein #Shorts, Instagram caption mein nahi. Caption pehle Sahil ko dikhao, wahi ka wahi post karo.
