@@ -1,5 +1,5 @@
 # Ep 07 "Pachaas rupaye wali Maa" (Ep 04 style, kit2d/FINAL_FORMAT.md)
-Status (27 Dec 2026): 27-shot stills bane, Sahil ka OK baaki. Voice, caption align, SFX, movement polish, full render baaki.
+Status (27 Dec 2026): v1 (40 shots, 81.6 s) release/ mein, Instagram upload ke liye. Agli baar: SFX zyada aur saaf; sabzi kharidne aur seedhi chadhne ki drawing behtar. Render: python3 build.py, render.py mix, render.py 0..7 8.
 Run: `python3 build.py` -> contact.png (caps_est.json = andaazan timing, ~97 s).
 
 ## Direction sheet
