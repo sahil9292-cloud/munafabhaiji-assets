@@ -33,8 +33,15 @@ def dump(page):
             d = el.evaluate("e => [e.tagName, e.type, e.innerText, e.getAttribute('aria-label'), e.title, e.placeholder, e.disabled]")
             print(safe(" | ".join(str(x)[:80] for x in d if x)))
 
+    print("frames:", sorted({f.url.split("/")[2] for f in page.frames if f.url.startswith("http")}))
+    for el in page.locator("input[type=email], input[type=password]").all():
+        print(el.get_attribute("type"), "filled:", bool(el.input_value()), "valid:", el.evaluate("e => e.validity.valid"))
+    print("captcha widget:", page.locator(".cf-turnstile, .g-recaptcha, .h-captcha, [name='cf-turnstile-response'], iframe[src*='captcha'], iframe[src*='challenges.cloudflare']").count())
+
 def login(page):
     page.goto(CFG["url"])
+    try: page.wait_for_load_state("networkidle", timeout=20000)  # page poora load ho, tab type karo
+    except Exception: pass
     page.locator("input[type=email]").fill(EMAIL)
     page.locator("input[type=password]").fill(PASSWORD)
     page.locator(CFG["sign_in_button"]).click()
