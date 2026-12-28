@@ -36,7 +36,7 @@ turn=starts[9]
 loop('ep04_sad_piano',0,turn+.8,-36);loop('ep04_warm_pad',turn-.4,N/SR,-35)
 w=int(.25*SR);env=np.convolve((np.abs(sfx)>0.004).astype(np.float32),np.ones(w)/w,'same')
 bed*=1-0.6*np.clip(env*3,0,1)
-mix=voice*db(1.5)+sfx+bed
+mix=voice*db(3.0)+sfx+bed
 p=np.abs(mix).max();mix*=min(1,0.97/p)
 open('/tmp/m.f32','wb').write(mix.astype(np.float32).tobytes())
 subprocess.run(['ffmpeg','-v','error','-y','-f','f32le','-ar',str(SR),'-ac','1','-i','/tmp/m.f32','-af','loudnorm=I=-14:TP=-1.5:LRA=11','-ar','44100','-b:a','192k',H+'/ep08_mix.mp3'],check=True)
