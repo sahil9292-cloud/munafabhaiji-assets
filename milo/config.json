@@ -1,0 +1,11 @@
+{
+  "url": "https://app.milovoice.pro/dashboard",
+  "sign_in_button": "button:text-is('Sign In')",
+  "text_box": "textarea[placeholder*='script text']",
+  "generate_button": "button:has-text('Generate')",
+  "download_button": "button:has-text('Download'), button[aria-label*='ownload'], button[title*='ownload'], a[download]",
+  "newest": "first",
+  "max_chars": 500,
+  "timeout_sec": 180,
+  "gap_sec": 10
+}
