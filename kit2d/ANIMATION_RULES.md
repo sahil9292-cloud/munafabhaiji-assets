@@ -49,3 +49,29 @@ Har shot ka shuru, beech aur aakhir frame: (1) chehra dikh raha? (2) kuch hil ra
 
 ## H. Jo kit2d mein abhi nahi hai wo BANANA hai (kaam chalao nahi)
 Gesture/emotion presets (hairat, shak, garv, thakaan), haath ke props (needle, notebook, sikka, kainchi), "enter" shot (door cut + dolly), camera presets (push/pan/whip/follow) har shot type par, face-box overlap checker, nayi jagahein/props jo kahani maange. Episode mein inki zaroorat padte hi pehle inhe banao, phir scene.
+
+## I. DIRECTION (DRAFT, 31 Dec 2026) -- drawing se PEHLE
+Maqsad: script ko film director ki tarah socho (asli shoot hoti to camera kahan hota), phir drawing. Look 2D hi rahega, real 3D nahi.
+Jab tak ye DRAFT hai, takraav ho to ye section A/B se upar maana jaye.
+
+### I.1 Har line par pehle 4 sawaal
+1. Abhi kiski kahani hai?
+2. Kiski nazar se dekh rahe hain?
+3. Darshak ko is shot se kya NAYA pata chalega? (kuch naya nahi to shot mat banao)
+4. Pichhle shot se kaise juda hai? (nazar, haath, cheez, awaaz)
+
+### I.2 Shot plan table (likhna zaroori)
+`# | line | shot size | camera kahan | kya hota hai | agle shot se jod`
+
+### I.3 Film ke niyam
+- Nayi jagah = pehle establishing shot, phir paas.
+- Line of action: do log apni side nahi badalte (A baayein, B daayein), har angle mein.
+- Koi kisi cheez ko dekhe to agla shot wahi cheez (eyeline). Uske baad uske chehre ka asar.
+- Pehle wajah, phir reaction. Close-up sirf mod wale pal par.
+- Shot sizes badlo: wide / medium / over-shoulder / insert / close. Lagataar do ek jaise nahi.
+- Camera sirf wajah se hile. Sthir camera theek hai; jaan kirdaar ke kaam se.
+- Ek shot mein ek hi baat. Kahani samajhne ke liye padhna na pade.
+- Flashback alag rang se pehchana jaye.
+
+### I.4 Kaam ka kram
+Shot plan -> rough sketch (seedhi lines, bina caption) -> Sahil pass/fail -> tabhi final drawing -> stills -> voice/video.
