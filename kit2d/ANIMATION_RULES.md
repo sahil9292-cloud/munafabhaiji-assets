@@ -1,4 +1,5 @@
 # kit2d -- ANIMATION RULES (har episode ke scene se pehle padho)
+> Poori reading list: repo ke root mein CLAUDE.md (paper inserts, SFX tools, hook check).
 Maqsad: "do log baat kar rahe hain" nahi, **zinda duniya** -- har shot mein emotion, harkat, detail aur camera. (Ep 03 ke review se, Dec 2026.)
 
 ## 0. SABSE PEHLA NIYAM: kit2d sirf template nahi, CREATE karne ki jagah hai

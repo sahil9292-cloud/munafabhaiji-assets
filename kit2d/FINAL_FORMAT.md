@@ -1,4 +1,5 @@
 # FINAL FORMAT (Sahil, 27 Dec 2026): Ep 04 style + animation-director
+> Poori reading list: repo ke root mein CLAUDE.md (paper inserts, SFX tools, hook check).
 Har naye episode ka yahi format hai. Jahan purane docs takraayein, yeh file maani jaaye.
 
 ## Look
