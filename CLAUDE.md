@@ -5,9 +5,10 @@ Sahil writes Hinglish; reply in Hinglish. Discuss first, show PNG stills before 
 1. kit2d/ANIMATION_RULES.md -- section I (DIRECTION) beats everything else.
 2. kit2d/FINAL_FORMAT.md -- current format, audio, caption, upload rules.
 3. docs/toolbox/HOOK_NOVELTY.md -- while writing the script.
-4. kit2d/paper/PAPER_STYLE.md -- optional paper inserts (test stage).
+4. kit2d/paper/PAPER_STYLE.md -- paper inserts, part of the format since 31 Dec 2026.
 5. docs/toolbox/SFX.md -- sound effects.
 6. skills/README.md -- skill copies.
+7. The episode's HANDOFF.md (now: ep09/HANDOFF.md) -- where work stopped and what is weak.
 
 ## Order of work
 script (hook check) -> shot plan table -> rough sketch -> Sahil OK -> final stills -> voice -> captions from the voice -> animation -> SFX -> Sahil by ear -> render.

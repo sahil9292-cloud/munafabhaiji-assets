@@ -56,7 +56,7 @@ Data sirf 2 reels ke retention ka hai (Ep 07 aur Ep 06 v2), isliye yeh test hain
 
 - Pehla frame: seedha jhagda, nuksaan ya deadline. Intro/setup baad mein.
 - Pehle 7 sec mein ek sawaal khula chhodo, jawab end ke paas.
-- Length 50-60 sec try karo.
+- Length ki koi pabandi nahi (Sahil, 31 Dec 2026): kahani jitni maange.
 - End: alag outro card nahi. Takeaway, Sawaal aur follow line aakhri scene ke upar hi, chhota rakho, phir video turant khatam.
 - Family emotion wali kahaniyan (maa, papa, ghar ka paisa) 3+ baar test karo.
 - Har comment ka jawab do aur ek follow-up sawaal poocho.
@@ -91,3 +91,8 @@ Kuch bhi dikhane se pehle KHUD kamzori nikalo, verify karo aur theek karo, taaki
 
 ## Caption style (Ep 07 jaisa)
 Hook line + emoji, ek line jo jawab na khole, "आप क्या करते?" A/B, "ऐसी और कहानियाँ सुनने के लिए @munafabhaiji को फ़ॉलो करें।", Keywords line, hashtags, @munafabhaiji. YouTube title mein #Shorts, Instagram caption mein nahi. Caption pehle Sahil ko dikhao, wahi ka wahi post karo.
+
+## Mixed style (Sahil OK, 31 Dec 2026) -- ab se har episode mein
+- Cartoon = log, chehra, acting, lena-dena. Paper insert = jahan cheez ya number hi asli baat hai (parchi, sign, keemat, flashback tareekh), video ka lagbhag chauthai hissa.
+- Style badalte waqt torn-sheet wipe; prop ka design dono mein same. Code: kit2d/paper/paper.js.
+- SFX: ElevenLabs aur earshot (skill SFX) dono use karo, jiski awaaz scene pe behtar baithe. Dekho docs/toolbox/SFX.md.

@@ -1,4 +1,4 @@
-# Paper-documentary INSERT (our notes on the VOX-like paper look; status: TEST, Sahil has not approved it yet)
+# Paper-documentary INSERT (our notes on the VOX-like paper look; status: APPROVED by Sahil 31 Dec 2026 after the Ep 09 test, use from now on)
 Use only for moments where an object or a number is the point (slip, signature, price, flashback date). People and acting stay cartoon.
 Keep it to about a quarter of the video.
 

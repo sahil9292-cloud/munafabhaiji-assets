@@ -13,5 +13,8 @@ Setup: `sh tools/setup_sfx_tools.sh` (about 410 MB, outside the repo).
 - For now `ep09/test/mix.py` (ffmpeg, peak of the sound on the frame) is the method in use. From real-sfx keep the idea: cue list, then measure.
 - No LICENSE file in that repo (README says scripts are MIT), so it is linked, not copied.
 
+## Rule (Sahil, 31 Dec 2026)
+ElevenLabs SFX and skill SFX (earshot) both help: use both, pick per moment. Reuse `sfx/` first (ElevenLabs costs credits).
+
 ## Other sources already in the project
 `sfx/` (reuse first), `tools/sfx_palette.mjs` (synth accents, no credits), ElevenLabs connector.
