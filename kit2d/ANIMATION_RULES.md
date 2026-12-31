@@ -50,9 +50,10 @@ Har shot ka shuru, beech aur aakhir frame: (1) chehra dikh raha? (2) kuch hil ra
 ## H. Jo kit2d mein abhi nahi hai wo BANANA hai (kaam chalao nahi)
 Gesture/emotion presets (hairat, shak, garv, thakaan), haath ke props (needle, notebook, sikka, kainchi), "enter" shot (door cut + dolly), camera presets (push/pan/whip/follow) har shot type par, face-box overlap checker, nayi jagahein/props jo kahani maange. Episode mein inki zaroorat padte hi pehle inhe banao, phir scene.
 
-## I. DIRECTION (DRAFT, 31 Dec 2026) -- drawing se PEHLE
+## I. DIRECTION (FINAL, 31 Dec 2026) -- drawing se PEHLE
 Maqsad: script ko film director ki tarah socho (asli shoot hoti to camera kahan hota), phir drawing. Look 2D hi rahega, real 3D nahi.
-Jab tak ye DRAFT hai, takraav ho to ye section A/B se upar maana jaye.
+**DIRECTION sabse zaroori hai.** Asli sawaal drawing ya animation ka nahi, ye hai ki kahani ko PRESENT kaise karna hai taaki samne wale ko logically samajh aaye: pehle kya dikhe, kiski nazar se, aur usse kya samjhe. Achhi drawing galat direction ko nahi bachati. Dekhne wale ko kahani pata nahi hai aur wo samajhne ke liye rukega nahi.
+Takraav ho to ye section baaki sections (A se H) se upar hai, jaise A4: camera sirf wajah se hilega.
 
 ### I.1 Har line par pehle 4 sawaal
 1. Abhi kiski kahani hai?
@@ -75,3 +76,9 @@ Jab tak ye DRAFT hai, takraav ho to ye section A/B se upar maana jaye.
 
 ### I.4 Kaam ka kram
 Shot plan -> rough sketch (seedhi lines, bina caption) -> Sahil pass/fail -> tabhi final drawing -> stills -> voice/video.
+
+### I.5 Ep 09 sketch se seekh
+- Akela chehra mat dikhao; saath mein wo cheez ho jis par reaction hai (phone, parchi, paisa).
+- Flashback sirf rang se nahi: frame border, alag samay ke nishaan (kam saamaan, udte calendar panne).
+- Number, tick/cross ke dabbe scene ki jagah nahi le sakte; aadmi ko kaam karte dikhao.
+- Ek hi din mein do ghatna ho to din/raat khidki se dikhao.

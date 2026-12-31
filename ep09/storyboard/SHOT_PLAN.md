@@ -1,4 +1,4 @@
-# Ep 09 shot plan (DRAFT, direction check; kit2d/ANIMATION_RULES.md section I)
+# Ep 09 shot plan (direction OK by Sahil 31 Dec; kit2d/ANIMATION_RULES.md section I)
 Vikas hamesha baayein (hara), Sonu daayein (orange), Reena gulabi.
 
 | # | line | shot | kya hota hai / jod |
@@ -20,7 +20,7 @@ Vikas hamesha baayein (hara), Sonu daayein (orange), Reena gulabi.
 | 15 | sign | insert | pen |
 | 16 | rehne de | wide, Sonu ka ghar | sofe se message |
 | 17 | parchi ki photo | insert phone | Vikas bhejta hai |
-| 18 | EMI | medium | phone EMI bhari, udhaar baaki |
-| 19 | paise aaye | insert | do baar ek hazaar |
+| 18 | EMI | wide, phone dukaan | Sonu khushi se EMI bharta hai, parchi neeche padi |
+| 19 | paise aaye | split din/raat | do baar paise, din phir raat |
 | 20 | teen tareekhein | medium | Reena dabbe mein paise, 4 mein 1 khana bhara |
 | 21 | ant | wide | chai, parchi beech mein |

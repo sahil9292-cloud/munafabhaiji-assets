@@ -136,6 +136,55 @@ def p21(d): # wide chai, sides kept
     shelf(d);person(d,85,540,310,V,'happy',rh=(140,430),look=1);person(d,275,540,310,S,'flat',lh=(220,430),look=-1);counter(d)
     for x in(135,220):box(d,[x-14,422,x+14,450],(200,120,70))
     parchi(d,180,475,56,44,True)
+
+# ---- v2: weak frames redone ----
+def hand(d,x,y,r=30):d.ellipse([x-r,y-r,x+r,y+r],fill=(250,220,185),outline=INK,width=4)
+def bust(d,x,y,r,col,mood,look=0):
+    d.polygon([(x-r*1.3,640),(x-r*.9,y+r+8),(x+r*.9,y+r+8),(x+r*1.3,640)],fill=col,outline=INK,width=4);face(d,x,y,r,mood,look)
+def window(d,x,y,night=False):
+    box(d,[x,y,x+110,y+120],(40,50,95) if night else (190,225,250))
+    d.ellipse([x+55,y+20,x+90,y+55],fill=(245,245,220) if night else (255,210,60))
+    if night:d.ellipse([x+45,y+14,x+78,y+47],fill=(40,50,95))
+def old(d):
+    d.rounded_rectangle([6,6,354,634],30,outline=(130,95,60),width=14)
+    for x,y in((200,28),(250,48),(300,28)):box(d,[x,y,x+34,y+40]);box(d,[x,y,x+34,y+11],(230,90,80),2)
+def p1(d):
+    phone(d,180,205,250,370);person(d,170,370,260,S,'happy',rh=(225,200));phone(d,238,175,48,84,(120,220,255))
+    box(d,[90,38,280,80],(255,235,90));txt(d,185,59,'₹18,000',30)
+    bust(d,105,495,85,V,'sad',1);box(d,[205,505,345,575],N);txt(d,275,540,'₹8,000',30);hand(d,215,575)
+def p2(d):
+    shelf(d);bust(d,180,285,105,V,'shock');phone(d,180,520,150,200);person(d,170,600,140,S,'happy');phone(d,205,505,24,40)
+    hand(d,100,560);hand(d,260,560)
+def p4(d):
+    ln(d,[(20,170),(230,170)],4);box(d,[40,130,70,170],G,3)
+    person(d,95,560,320,V,'happy',rh=(175,395),look=1);person(d,265,560,320,S,'happy',lh=(190,395),look=-1)
+    counter(d);notes(d,182,385);old(d)
+def p5(d):
+    d.polygon([(0,330),(130,300),(160,360),(0,430)],fill=V,outline=INK,width=4)
+    d.polygon([(360,330),(230,300),(200,360),(360,430)],fill=S,outline=INK,width=4)
+    notes(d,180,320,5);hand(d,135,340,34);hand(d,228,340,34);bust(d,270,160,55,S,'happy',-1) if False else face(d,265,185,55,'happy',-1)
+    face(d,95,185,55,'happy',1);old(d)
+def p13(d):
+    shelf(d);bust(d,180,270,110,V,'serious',1);parchi(d,230,500,140,170);hand(d,165,560,34)
+def p14(d):
+    shelf(d);bust(d,180,270,110,S,'sad',-1);parchi(d,110,520,120,140);hand(d,170,560,34)
+    ln(d,[(300,200),(315,235)],8,(80,150,230))
+def p18(d):  # Sonu happily pays the phone shop, Vikas' slip waits
+    window(d,20,30);box(d,[215,40,345,90],(255,235,90));txt(d,280,65,'EMI',30)
+    person(d,90,570,330,S,'happy',rh=(185,405),look=1);person(d,285,570,320,(170,170,220),'happy',lh=(200,405),look=-1)
+    counter(d,460);notes(d,192,395);parchi(d,75,555,90,100,True)
+def p19(d):
+    for top,night in((0,False),(320,True)):
+        box(d,[0,top,360,top+320],(70,75,120) if night else (250,248,242))
+        window(d,125,top+15,night);face(d,75,top+165,50,'happy',1);face(d,285,top+165,50,'flat',-1)
+        d.rectangle([30,top+220,120,top+320],fill=V,outline=INK,width=4);d.rectangle([240,top+220,330,top+320],fill=S,outline=INK,width=4)
+        hand(d,135,top+255,24);notes(d,180,top+255,3);hand(d,230,top+255,24)
+def p20(d):
+    box(d,[30,40,170,190]);box(d,[30,40,170,75],(230,90,80))
+    for i in range(3):
+        x=55+i*45;txt(d,x,130,'1',30);d.ellipse([x-20,110,x+20,150],outline=(210,40,40),width=4)
+    box(d,[200,50,335,185],(255,252,235));machine(d,262,110,.75)
+    person(d,120,590,340,R,'happy',rh=(215,440),look=1,hair=True);box(d,[190,450,320,560],(200,160,110));notes(d,250,430,3)
 for i,f in enumerate([p1,p2,p3,p4,p5,p6,p7,p8,p9,p10,p11,p12,p13,p14,p15,p16,p17,p18,p19,p20,p21]):
     panel(f,SEPIA if i in(3,4) else None)
 for n,(a,b) in enumerate([(0,8),(8,16),(16,21)],1):
@@ -145,3 +194,8 @@ for n,(a,b) in enumerate([(0,8),(8,16),(16,21)],1):
         x=16+(j%cols)*(W_+16);y=16+(j//cols)*(H_+16);sheet.paste(P[i],(x,y))
         d.ellipse([x+6,y+6,x+54,y+54],fill=INK);txt(d,x+30,y+30,str(i+1),24,W)
     sheet.save(f'ep09_board_{n}.png')
+pick=[0,1,3,4,12,13,17,18,19]
+sh=Image.new('RGB',(5*W_+96,2*H_+48),(60,60,60));d=ImageDraw.Draw(sh)
+for j,i in enumerate(pick):
+    x=16+(j%5)*(W_+16);y=16+(j//5)*(H_+16);sh.paste(P[i],(x,y));d.ellipse([x+6,y+6,x+54,y+54],fill=INK);txt(d,x+30,y+30,str(i+1),24,W)
+sh.save('ep09_fixed.png')
