@@ -82,3 +82,10 @@ Shot plan -> rough sketch (seedhi lines, bina caption) -> Sahil pass/fail -> tab
 - Flashback sirf rang se nahi: frame border, alag samay ke nishaan (kam saamaan, udte calendar panne).
 - Number, tick/cross ke dabbe scene ki jagah nahi le sakte; aadmi ko kaam karte dikhao.
 - Ek hi din mein do ghatna ho to din/raat khidki se dikhao.
+
+### I.6 Jagah ka naksha aur POV (31 Dec 2026)
+- Shot se PEHLE jagah ka naksha: kaun andar, kaun bahar, counter/darwaza kahan. Grahak bahar, dukaandaar andar.
+- Andar-bahar dikhana ho to counter side se dikhao (saamne se dono andar lagte hain).
+- Har shot mein likho "kiski aankh se". Kisi ka POV = uske haath + jo wo dekh raha hai; agla shot ulta angle (uska chehra, cheez ki peeth).
+- Frame 4 aur 21 jaise len-den / chai wale shots: final mein animation (haath, cheez ka safar) par alag se kaam.
+

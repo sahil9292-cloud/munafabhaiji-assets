@@ -24,3 +24,11 @@ Vikas hamesha baayein (hara), Sonu daayein (orange), Reena gulabi.
 | 19 | paise aaye | split din/raat | do baar paise, din phir raat |
 | 20 | teen tareekhein | medium | Reena dabbe mein paise, 4 mein 1 khana bhara |
 | 21 | ant | wide | chai, parchi beech mein |
+
+## Update: naksha aur POV (frames ep09_pov.png, Sahil OK)
+Counter side se: Vikas baayein andar, Sonu daayein bahar. Ye purane boards se upar hai.
+- 1: Vikas ki aankh se (haath, phone mein Sonu, khata "SONU 8,000")
+- 2: ulta angle, Vikas ka chehra, phone ki peeth
+- 4, 21: andar-bahar wale naksha se; final mein animation par kaam baaki
+- 3, 7, 8, 10, 12: isi naksha se dobara banane hain
+
