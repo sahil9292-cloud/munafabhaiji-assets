@@ -67,3 +67,15 @@ Hindi text ko GSAP SplitText se todna test nahi hua (matra toot sakti hai).
 - Gussa aur beech wale pose mein muh lagbhag ek jaisa; moochh hilti nahi.
 - Bhaunh chashme ke frame ke paas hai: zyada neeche karo to chhup jaati hai (bu >= 2 rakho).
 - Sirf Vikas, sirf saamne wala chehra. side.js / dusre character pe test nahi.
+
+## Aage ka kaam -- emotional chehra (Sahil, 1 Jan 2027: face test kaam karta hai; ek-ek cheez dhyan se)
+Ek baar mein EK cheez: badlo -> pehle/baad stills -> Sahil OK -> tab agli.
+| # | Cheez | Kya karna | Kaise check |
+|---|---|---|---|
+| 1 | Muh | bolte waqt bhi kone (dukh neeche, gussa tight) saaf dikhe; 3-4 shape (band, aa, oo, ee); dheemi line pe kam khule | muh band aur khula, dono mein emotion pehchana jaaye |
+| 2 | Aankh | upar ki palak ke saath neeche ki bhi; dukh mein nami/chamak; gusse mein aankh sikudi | sirf aankh crop karke bhi bhaav samajh aaye |
+| 3 | Bhaunh | chashme se na chhupe; andar/bahar sira alag; gusse mein beech mein sikudan ki line | 4 pose mein alag dikhe |
+| 4 | Sir | tilt halka (dukhi -7 zyada lag sakta hai, -4 se compare karo); bolte waqt chhota nod | side by side |
+| 5 | Moochh | muh ke saath halki hile | zoom crop |
+| 6 | Saans aur blink | emotion ke hisaab se: dukh mein dheema blink, gusse mein kam | video |
+Beat hamesha line ke matlab se: kaunsa shabd bhaari hai, uske pehle anticipation, baad mein hold.
