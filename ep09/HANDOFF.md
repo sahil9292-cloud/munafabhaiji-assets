@@ -31,6 +31,9 @@ Code: ep09/test/act.js, act_render.py; tareeka: skills/gsap-acting/SKILL.md.
 
 Note: voice/ep09/v2/ mein line 9, 14, 17 dobara record ho chuki hain -- upar wali "awaaz baad mein" baat un teen ke liye purani hai; baaki check karo.
 
+## Face test (1 Jan 2027)
+ep09/test/face.js + face_render.py, stills face_4_stills.png. characters.js NAHI badla. Implement + kamzori: skills/gsap-acting/SKILL.md. Sahil review baaki.
+
 ## Test dobara chalana
     python3 ep09/test/render.py /tmp/ep09     # playwright + chromium + ffmpeg
     python3 ep09/test/mix.py /tmp/ep09/silent.mp4 /tmp/ep09/test.mp4

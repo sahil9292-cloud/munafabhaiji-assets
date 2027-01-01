@@ -33,8 +33,12 @@ Pehle voice suno/naapo, tab keys ka time rakho: beat shabd aur pause pe girna ch
 - Har haath kandhe se shuru (armOn), floating forearm nahi.
 - Value tabhi key karo jab wo drawing tak pahunchti ho. Check: value badal ke do still banao, farak dikhe.
 
-## Chehra -- wahi pattern (PLAN, abhi bana nahi)
-head() / headFront() aaj kya leta hai:
+## Chehra -- wahi pattern (TEST bana: ep09/test/face.js)
+    python3 ep09/test/face_render.py /tmp/face --video   # 4 pose stills + face_compare.mp4 (purana | naya)
+Stills: ep09/test/face_4_stills.png (normal, dukhi, beech, gussa).
+Test mein naye option: ang (bhaunh andar ka sira, + dukh / - gussa), bu, lid, gy, mw, mc, tilt, turn. face.js asli headFront ka source badal kar chalata hai -- ye jugaad sirf test ke liye hai.
+
+head() / headFront() aaj (bina test patch ke) kya leta hai:
 | Cheez | Aaj | Chahiye |
 |---|---|---|
 | Palak (blink) | 0..1, chalta hai | bas keys lagani |
@@ -50,3 +54,16 @@ Character code badalne se pehle: ek hi chehre pe stills, Sahil ki OK, aur purane
 ## License
 GSAP: "no charge" Standard license, commercial use allowed bataya gaya hai; video rendering alag se likha nahi. Animation-builder tool banane mein mana. Library repo mein copy nahi karte.
 Hindi text ko GSAP SplitText se todna test nahi hua (matra toot sakti hai).
+
+## Implement karne ka tareeka (main repo code)
+1. Sahil se 4 stills ki OK lo.
+2. kit2d/src/characters.js headFront mein upar wale option jodo (face.js ke sw() lines batati hain kahan). Default = aaj jaisa.
+3. head() (ep09/scenes.js) mein tilt = rotate(deg 0 150), turn = P.turn pass karo.
+4. Purane episode ke 3-4 frames pehle/baad compare karo: pixel same hone chahiye.
+5. POSE table aur GROUP delay (aankh 0, bhaunh .08, sir .15, muh .2 s) ek shared file mein le jao.
+
+## Chehre ke kamzor hisse
+- Muh khulna abhi bhi "band/khula" jaisa; bolte waqt kone ka bhaav kam dikhta hai. Alag phoneme shapes nahi.
+- Gussa aur beech wale pose mein muh lagbhag ek jaisa; moochh hilti nahi.
+- Bhaunh chashme ke frame ke paas hai: zyada neeche karo to chhup jaati hai (bu >= 2 rakho).
+- Sirf Vikas, sirf saamne wala chehra. side.js / dusre character pe test nahi.
