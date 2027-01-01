@@ -21,11 +21,13 @@ function paperInsert(t,o){
    g+=`<text x="${w.x-(1-k)*40}" y="${w.y}" text-anchor="middle" font-size="${w.size}" fill="${PC.ink}" opacity="${k}" style="font-weight:800;font-family:'Noto Serif Devanagari',Lora,serif">${w.s}</text>`;});
  const c=o.crossAt, A=[[cx-175,cy-190],[cx+5,cy-20],[cx+170,cy+180]], B=[[cx+175,cy-200],[cx+10,cy+20],[cx-170,cy+175]];
  const k1=pout((t-c)/.16), k2=pout((t-c-.25)/.16);
+ const cs=o.crossScale||1,dy=o.crossDy||0;g+=`<g transform="translate(${cx},${cy+dy}) scale(${cs}) translate(${-cx},${-cy})">`;
  g+=redStroke(...A,t>c?k1:0)+redStroke(...B,t>c+.25?k2:0);
  if(t>c-.35&&t<c+.8){let p;if(t<c){const k=pout((t-c+.35)/.35);p=[A[0][0]+(1-k)*330,A[0][1]+(1-k)*200];}
    else if(t<c+.25){const k=t<c+.16?k1:1;p=[0,1].map(i=>(1-k)*(1-k)*A[0][i]+2*(1-k)*k*A[1][i]+k*k*A[2][i]);if(t>=c+.16){const j=(t-c-.16)/.09;p=[0,1].map(i=>A[2][i]+(B[0][i]-A[2][i])*j);}}
    else{const k=k2;p=[0,1].map(i=>(1-k)*(1-k)*B[0][i]+2*(1-k)*k*B[1][i]+k*k*B[2][i]);if(t>c+.45){const j=pcl((t-c-.45)/.35);p=[p[0]+j*560,p[1]+j*330];}}
    g+=penBody(p[0],p[1]);}
+ g+='</g>';
  g+=`</g><rect width="720" height="1280" filter="url(#pgr)"/><rect width="720" height="1280" fill="url(#pvg)"/>`;
  return g;}
 function tornWipe(k){if(k<=0||k>=1)return'';const x=760-k*1800;return sheet(x,-40,1000,1360,31,PC.page);}

@@ -12,10 +12,12 @@ Object.assign(PRESETS,{
  clk:{skin:'#a8714a',desi:1,hair:{style:'spiky',c:'#3a2a20'},top:{type:'shirt',c:'#6a3a9a'},bottom:{type:'pants',c:'#2a2a3a'},shoe:'#222',faceW:1},
  ree:{skin:'#c08a60',desi:1,hair:{style:'bun',c:'#2a1e18'},bindi:'#c8302e',sindoor:1,jhumka:1,earrings:'#e6b43c',lip:'#a8463c',brow:{w:.8,arch:6},top:{type:'kurta',c:'#cc5a82'},bottom:{type:'pants',c:'#7a3458'},shoe:'#6a4a3a',faceW:.95,bangles:'#c8302e'}
 });
-const who=(n,mood)=>getChar(n,{mood:mood,turn:0});
+const who=(n,mood)=>Object.assign(getChar(n,{mood:mood,turn:0}),{nm:n});
+/* A = {u: shot progress 0..1, t: seconds, talk:{vik,son,ree}, blink} set by anim.js */
+const U=()=>window.A?window.A.u:1, glide=(a,d)=>{const x=Math.max(0,Math.min(1,(U()-a)/d));return 1-Math.pow(1-x,3);};
 /* head: cx,cy = face centre, k = scale */
 const specs=c=>[-46,46].map(x=>`<rect x="${x-39}" y="-46" width="78" height="62" rx="24" fill="#ffffff" fill-opacity=".07" stroke="${c}" stroke-width="7"/>`).join('')+`<path d="M-7,-24 Q0,-32 7,-24 M-85,-24 L-110,-30 M85,-24 L110,-30" fill="none" stroke="${c}" stroke-width="7" stroke-linecap="round"/>`;
-function head(P,cx,cy,k,o){o=o||{};return G(`translate(${cx},${cy}) scale(${k*(P.faceW||1)},${k})`,headFront(P,{blink:o.blink==null?1:o.blink,talk:o.talk||0,brow:o.brow||0,glance:o.gl||0})+(P.glass?specs(P.glass):''));}
+function head(P,cx,cy,k,o){o=o||{};if(window.A)o=Object.assign({},o,{talk:window.A.talk[P.nm]||0,blink:window.A.blink});return G(`translate(${cx},${cy}) scale(${k*(P.faceW||1)},${k})`,headFront(P,{blink:o.blink==null?1:o.blink,talk:o.talk||0,brow:o.brow||0,glance:o.gl||0})+(P.glass?specs(P.glass):''));}
 /* limb: outline + fill, joints round -> no gaps */
 const seg=(pts,w,f)=>{const d='M'+pts.map(p=>p.join(',')).join(' L');return `<path d="${d}" fill="none" stroke="${mix(f,'#2a140a',.55)}" stroke-width="${w+7}" stroke-linecap="round" stroke-linejoin="round"/><path d="${d}" fill="none" stroke="${f}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"/>`;};
 /* hand: wrist at 0,0, fingers toward +y before rotation */
@@ -62,6 +64,9 @@ function bust(n,o){const P=who(n,o.mood,o.turn),x=o.x,y=o.y,k=o.k,c=P.top.c;
 /* forearm coming from a frame edge to a wrist point */
 function forearm(n,from,to,k,mode,ang){const P=who(n);const c=P.top.c,m=[from[0]*.45+to[0]*.55,from[1]*.45+to[1]*.55];
  return {arm:seg([m,to],42*k,P.skin)+seg([from,m],64*k,c),hand:hand(P,to[0],to[1],ang==null?angTo(from,to):ang,1.35*k,mode||'grip')};}
+function shArm(n,sh,el,wr,mode,k){const P=who(n),c=P.top.c,mid=(a,b,u)=>[a[0]+(b[0]-a[0])*u,a[1]+(b[1]-a[1])*u];
+ const sleeve=n==='son'?[sh,mid(sh,el,.6)]:[sh,el,mid(el,wr,.55)];
+ return {arm:seg([sh,el,wr],40*k,P.skin)+seg(sleeve,60*k,c),hand:hand(P,wr[0],wr[1],angTo(el,wr),1.3*k,mode||'grip')};}
 /* ---------- props ---------- */
 const note=(x,y,r,s,band)=>G(`translate(${x},${y}) rotate(${r||0}) scale(${s||1})`,[0,1,2].map(i=>R(-86+i*5,-44-i*9,172,88,8,'#a9d98a','#3d6a30')).join('')+E(10,-18,28,28,'#d9efc0','#3d6a30')+T(10,-6,34,'#2f5a24','₹')+(band?R(-60,-62,32,88,3,'#f4d57a'):''));
 const slip=(x,y,r,s,signed)=>G(`translate(${x},${y}) rotate(${r||0}) scale(${s||1})`,R(-112,-138,224,276,6,'#00000030',0)+R(-118,-146,224,276,6,'#fff8e0')+[0,1,2,3,4].map(i=>P_(`M-100,${-70+i*40} H88`,'none','#a9c4e0',2)).join('')+T(-6,-104,34,'#a31d2a','उधार पर्ची')+T(-6,-42,30,'#1f2a3a','हर महीने की 1 तारीख़')+T(-6,12,52,'#1f2a3a','₹2,000')+T(-6,52,26,'#1f2a3a','कुल बाकी ₹8,000')+P_('M-90,96 H82','none',INK,3)+T(-60,120,20,'#7a5a3a','दस्तख़त')+(signed?P_('M-30,86 q14,-34 22,-6 t24,-8 q10,-20 16,6 t36,-10','none','#2140b0',5):''));
@@ -106,9 +111,12 @@ const sonuSelfie=(cx,by,s)=>{const m=man('son',{x:0,fy:0,h:600,mood:'warm',talk:
 /* ---------- shots ---------- */
 E4MOOD.chup={brow:-3,lid:.3,mouth:'flat'};
 const S={};
-const hall=()=>{let g=R(0,0,720,1280,0,'#f3ddb0',0)+R(50,210,620,80,12,'#7a2438')+T(360,263,40,'#ffe9b0','विकास किराना स्टोर');
- for(let j=0;j<2;j++){const y=420+j*125;g+=R(70,y,330,14,3,'#8a5a30');for(let i=0;i<5;i++){const x=88+i*62,c=['#d8403a','#e0902a','#5a8a3a','#3a78c0','#8a4a8a'][(i+j*2)%5];g+=R(x,y-78,44,78,9,'#dfeef0')+R(x+5,y-52,34,46,5,c,0)+R(x+6,y-92,32,15,4,'#9aa0a8');}}
+const hall=()=>{let g=R(0,0,720,1280,0,'#f3ddb0',0);
+ for(let x=40;x<720;x+=64)g+=P_(`M${x},0 V870`,'none','#ead09c',10);
+ for(let j=-1;j<2;j++){const y=420+j*125;g+=R(70,y,330,14,3,'#8a5a30');for(let i=0;i<5;i++){const x=88+i*62,c=['#d8403a','#e0902a','#5a8a3a','#3a78c0','#8a4a8a'][(i+j*2+5)%5];g+=R(x,y-78,44,78,9,'#dfeef0')+R(x+5,y-52,34,46,5,c,0)+R(x+6,y-92,32,15,4,'#9aa0a8');}}
+ g+=cal(440,400,'1',.7,0)+P_('M620,0 V190','none',INK,3)+`<circle cx="620" cy="208" r="90" fill="url(#glow)" opacity=".55"/>`+E(620,208,17,22,'#fff6c8');
  g+=R(0,870,720,410,0,'#c9a06c',0)+P_('M0,940 H720 M0,1050 H720','none','#b48a58',3);return g;};
+const near=c=>`<g transform="translate(360,540) scale(1.17) translate(-360,-540)">${c}</g>`;
 const desk=()=>R(55,640,350,250,8,'#a86c38')+R(75,685,310,180,5,'#b98048')+R(40,615,382,32,8,'#6a4224')+T(230,782,32,'#ffe9b0','गल्ला');
 S[1]=()=>{let g=R(0,0,720,1280,0,'#8a5a30',0);for(let y=60;y<1280;y+=120)g+=P_(`M0,${y} C200,${y+30} 500,${y-30} 720,${y+10}`,'none','#7a4c26',6);
  /* khata */ g+=G('translate(360,848) rotate(-3)',R(-270,-85,540,230,10,'#fff6e0')+P_('M0,-85 V145','none','#c9b48e',4)+T(-132,-30,30,'#1f2a3a','खाता')+T(-135,30,34,'#b3202c','सोनू')+T(135,30,46,'#b3202c','₹8,000')+P_('M-240,55 H240','none','#a9c4e0',3)+T(135,100,26,'#1f2a3a','6 महीने से बाकी'));
@@ -116,7 +124,7 @@ S[1]=()=>{let g=R(0,0,720,1280,0,'#8a5a30',0);for(let y=60;y<1280;y+=120)g+=P_(`
  scr+=R(-187,-206,374,460,0,'#d8c8f0',0)+[0,1,2].map(i=>R(-170+i*118,-170,100,140,8,'#fff')+R(-155+i*118,-155,70,100,10,'#3a3a52')).join('')+R(-150,-200+2,300,0,0,'none',0);
  scr+=sonuSelfie(-25,270,.62)+R(-160,168,320,66,33,'#ffe25a')+T(0,213,36,'#1f2a3a','नया फ़ोन • ₹18,000');
  const r=forearm('ree',[705,800],[600,640],1,'grip');
- g+=r.arm+phoneF(360,480,420,590,G('translate(0,8)',scr))+holdHand('ree',570,600,1,1)+E(622,700,34,13,'none','#c8302e',9);return g;};
+ g+=G(`translate(${(1-glide(0,.35))*420},0)`,r.arm+phoneF(360,480,420,590,G('translate(0,8)',scr))+holdHand('ree',570,600,1,1)+E(622,700,34,13,'none','#c8302e',9));return g;};
 S[2]=()=>{let g=shopBg();g+=bust('vik',{x:400,y:410,k:1.22,mood:'shock'});
  const r=forearm('ree',[30,945],[215,855],.95);
  g+=r.arm+R(195,660,200,330,30,'#2d2d3a',null,5)+E(240,708,21,21,'#111')+E(240,708,9,9,'#4a6a9a',0)+holdHand('ree',205,810,-1,.95);
@@ -124,7 +132,7 @@ S[2]=()=>{let g=shopBg();g+=bust('vik',{x:400,y:410,k:1.22,mood:'shock'});
 S[3]=()=>{let g=naksha();const v=man('vik',{x:165,fy:905,h:640,mood:'chup',gl:8}),r=man('ree',{x:385,fy:910,h:610,mood:'stern',gl:-8,talk:.6,L:[290,560]});
  g+=v.body+r.body+phoneF(275,505,96,166,R(-42,-72,84,142,0,'#d8c8f0',0)+sonuSelfie(-6,70,.22),-8)+v.hands+r.hands+counter(500,620,100)+frontPosts();return g;};
 S[4]=()=>{let g=naksha({few:1});const v=man('vik',{x:215,fy:905,h:630,mood:'warm',turn:.5,gl:8,R:[405,555]}),s=man('son',{x:530,fy:915,h:620,mood:'warm',turn:-.5,gl:-8,L:[485,565]});
- g+=v.body+s.body+counter(400,650,90)+note(445,545,-6,.85,1)+v.hands+s.hands;return FLASH(g);};
+ g+=v.body+s.body+counter(400,650,90)+note(330+115*glide(.25,.4),545,-6,.85,1)+v.hands+s.hands;return FLASH(g);};
 S[5]=()=>{let g=R(0,0,720,1280,0,'#d9b98a',0)+shelves(52,668,[260,390],1)+R(0,700,720,580,0,'#8a5a30',0)+R(0,690,720,26,4,'#6a4224');
  const l=forearm('vik',[-30,640],[190,610],1.15,'grip',-95),r=forearm('son',[750,660],[530,625],1.15,'grip',95);
  g+=l.arm+r.arm+note(360,585,-4,1.75,1)+l.hand+r.hand+R(270,740,180,72,36,'#fff6e0')+T(360,790,42,'#2f5a24','₹8,000');
@@ -137,26 +145,26 @@ S[6]=()=>{let g=R(0,0,720,1280,0,'#d9a98a',0);for(let y=60;y<860;y+=44)for(let x
  const r=man('ree',{x:150,fy:930,h:620,mood:'chup',turn:.75,tilt:5,gl:10,R:[262,560],Rm:'open'});g+=r.body+r.hands;return g;};
 S[7]=()=>{let g=shopBg({sx:668});g+=bust('vik',{x:220,y:430,k:.82,mood:'shy',gl:4})+bust('ree',{x:500,y:470,k:.74,mood:'worry',gl:-9,talk:.7});
  const h=forearm('vik',[60,1000],[300,860],.8);g+=h.arm+phoneF(315,815,100,170,R(-42,-72,84,142,0,'#8a9ab0',0),20)+holdHand('vik',355,815,1,.6);return g;};
-S[8]=()=>{let g=streetPart(0);const s=man('son',{x:410,fy:1010,h:760,mood:'warm',talk:.8,gl:-7,L:[250,665],Lm:'open'});
+S[8]=()=>{let g=streetPart(0);const s=man('son',{x:410+(1-glide(0,.45))*330,fy:1010-Math.abs(Math.sin(U()*18))*(U()<.45?14:0),h:760,mood:'warm',talk:.8,gl:-7,L:[250,665],Lm:'open'});
  g+=s.body+s.hands+R(0,760,720,30,6,'#6a4224')+R(0,788,720,492,0,'#9a6434')+R(40,830,640,300,8,'#b07a44');
  g+=P_('M-20,1280 V660 Q0,590 90,575 Q210,590 230,700 L260,1280Z','#3f8f5a')+R(75,500,58,100,20,'#b47c53',0)+E(105,450,82,100,'#1c1512')+E(186,462,14,26,'#b47c53')+P_('M186,440 L215,436','none','#17130f',8)+P_('M50,390 q55,-35 115,8','none','#4a3a30',6);return g;};
 S[9]=()=>{let g=shopBg();g+=bust('ree',{x:500,y:300,k:.78,mood:'worry',turn:-.35,gl:-9});
  g+=R(30,560,660,720,14,'#9a6434')+R(8,540,704,44,10,'#6a4224')+R(90,640,540,250,10,'#4a2c16')+[0,1,2].map(i=>R(105+i*172,655,158,200,8,'#7a5030')).join('');
  g+=note(195,740,86,1)+note(362,745,94,1,1)+[0,1,2,3,4,5].map(i=>E(520+(i%3)*34,720+Math.floor(i/3)*60,26,26,'#e6c36a')).join('');
- const h=forearm('vik',[-20,440],[255,690],1.05,'open',-55);g+=R(70,880,580,90,10,'#b07a44')+E(360,925,16,16,'#e6b43c')+h.arm+h.hand;return g;};
-S[10]=()=>{let g=hall();const v=man('vik',{x:215,fy:915,h:640,mood:'stern',gl:8,R:[360,590],L:[150,610]}),s=man('son',{x:525,fy:925,h:640,mood:'shock',gl:-8});
- g+=v.body+desk()+slip(358,562,6,.36)+v.hands+s.body+s.hands+P_('M300,665 l-30,18 M355,675 v26 M410,665 l30,18','none','#fff6e0',9);return g;};
+ const h=forearm('vik',[-20,440],[120+135*glide(.1,.7),560+130*glide(.1,.7)],1.05,'open',-55);g+=R(70,880,580,90,10,'#b07a44')+E(360,925,16,16,'#e6b43c')+h.arm+h.hand;return g;};
+S[10]=()=>{let g=hall();const v=man('vik',{x:215,fy:915,h:640,mood:'stern',gl:8,R:[250+110*glide(.15,.35),590],L:[150,610]}),s=man('son',{x:525,fy:925,h:640,mood:'shock',gl:-8});
+ g+=v.body+desk()+slip(262+110*glide(.15,.35),535,6,.55)+v.hands+s.body+s.hands+P_('M300,665 l-30,18 M355,675 v26 M410,665 l30,18','none','#fff6e0',9);return near(g);};
 S[11]=()=>{let g=R(0,0,720,1280,0,'#8a5a30',0);for(let y=40;y<1280;y+=110)g+=P_(`M0,${y} C220,${y-30} 480,${y+30} 720,${y}`,'none','#7a4c26',6);
  g+=chaiGlass(610,300,1.3)+note(110,200,-18,.8)+slip(355,530,-3,1.9);
  const h=forearm('vik',[-30,1060],[150,890],1,'point',-128);g+=h.arm+h.hand+G('translate(600,760) rotate(38)',R(-14,-130,28,260,10,'#2140b0')+P_('M-14,130 L0,170 L14,130Z','#d9d0c0'));return g;};
 S[12]=()=>{let g=streetPart(0)+R(0,330,190,530,0,'#d9a98a')+R(40,380,90,110,8,'#5a7a9a');
  g+=bust('son',{x:420,y:420,k:1,mood:'warm',talk:1,gl:-8});g+=R(0,890,720,30,6,'#6a4224')+R(0,918,720,362,0,'#9a6434');
- const h=forearm('son',[640,1010],[350,830],.9,'open',105);g+=slip(215,790,-12,.62)+h.arm+h.hand+P_('M190,640 q-50,-6 -96,24 m0,0 l12,-34 m-12,34 l36,6','none','#7a2a2a',10);return g;};
+ const h=shArm('son',[545,700],[560,925],[350,835],'open',1);g+=slip(215,790,-12,.62)+h.arm+h.hand+P_('M190,640 q-50,-6 -96,24 m0,0 l12,-34 m-12,34 l36,6','none','#7a2a2a',10);return g;};
 S[13]=()=>{let g=shopBg();g+=bust('vik',{x:320,y:400,k:1.25,mood:'stern',turn:.4,gl:9,talk:.45});
- const h=forearm('vik',[40,1260],[455,890],1,'grip',-150);g+=h.arm+slip(520,705,9,.9)+h.hand;return g;};
+ const h=shArm('vik',[492,745],[640,945],[490,868],'grip',1.15);g+=h.arm+slip(520,705,9,.9)+h.hand;return g;};
 S[14]=()=>{let g=streetPart(0)+R(0,330,330,530,0,'#d9a98a')+R(40,380,90,110,8,'#5a7a9a')+R(190,380,90,110,8,'#5a7a9a');
  g+=bust('son',{x:400,y:400,k:1.25,mood:'chup',turn:-.4,gl:-7,tilt:-4});
- const h=forearm('son',[700,1270],[265,895],1,'grip',150);g+=h.arm+slip(200,705,-9,.9)+h.hand;return g;};
+ const h=shArm('son',[228,745],[95,955],[232,868],'grip',1.15);g+=h.arm+slip(200,705,-9,.9)+h.hand;return g;};
 S[15]=()=>{let g=R(0,0,720,1280,0,'#8a5a30',0);for(let y=40;y<1280;y+=110)g+=P_(`M0,${y} C220,${y+30} 480,${y-30} 720,${y}`,'none','#7a4c26',6);
  g+=slip(330,540,-4,1.9,1);const h=forearm('son',[760,1110],[560,900],1.05,'grip',135);
  g+=h.arm+G('translate(486,820) rotate(-42)',R(-15,-150,30,240,10,'#2140b0')+R(-15,60,30,40,4,'#c9d0d8')+P_('M-15,100 L0,142 L15,100Z','#d9d0c0'))+h.hand;
@@ -171,7 +179,7 @@ S[16]=()=>{let g=R(0,0,720,1280,0,'#a9c8c0',0);for(let x=30;x<720;x+=60)g+=P_(`M
 S[17]=()=>{let g=shopBg();g+=R(0,0,720,1280,0,'#3a2414',0).replace('/>',' opacity=".35"/>');
  let scr=R(-200,-318,400,64,0,'#1f6a58',0)+E(-164,-286,22,22,'#e0802a',0)+T(-126,-275,32,'#fff','सोनू',800,'start')+R(-200,-254,400,574,0,'#efe6d8',0);
  scr+=R(-184,-236,320,66,18,'#fff',0)+T(-24,-193,26,'#1f2a3a','यार, इस बार रहने दे ना?',700);
- scr+=R(-60,-148,244,306,18,'#dcf8c6',0)+slip(62,0,0,.92,1)+T(170,150,22,'#2a8ad0','✓✓');
+ scr+=U()>.3?G(`translate(0,${(1-glide(.3,.2))*260})`,R(-60,-148,244,306,18,'#dcf8c6',0)+slip(62,0,0,.92,1)+T(170,150,22,'#2a8ad0','✓✓')):'';
  scr+=R(-184,250,316,56,28,'#fff',0)+E(166,278,30,30,'#1f8a6a',0)+P_('M154,266 L182,278 L154,290 L160,278Z','#fff',0);
  const l=forearm('vik',[30,1150],[120,800],1),r=forearm('vik',[700,1100],[600,800],1);l.hand=holdHand('vik',140,740,-1,1.1);r.hand=holdHand('vik',580,740,1,1.1);
  g+=l.arm+r.arm+phoneF(360,545,440,680,G('translate(0,-2)',scr))+l.hand+r.hand;return g;};
@@ -186,14 +194,28 @@ S[19]=()=>{const half=(y0,night,time,amt,mood)=>{let g=R(44,y0,632,426,0,night?'
    g+=bust('vik',{x:215,y:y0+270,k:.62,mood:mood,turn:.4,gl:8}).replace(/1290/g,String(y0+426));
    g+=phoneF(490,y0+215,230,360,R(-100,-166,200,336,14,night?'#dfe6f4':'#fff',0)+E(0,-88,40,40,'#2f9a5a',0)+P_('M-18,-88 l13,14 l26,-30','none','#fff',10)+T(0,4,50,'#2f7a44','+'+amt)+T(0,52,26,'#1f2a3a','सोनू से मिले')+T(0,116,30,'#7a6a5a',time),night?3:-3)+P(440,y0);return g;};
  const P=()=>'';const nhand=(y0)=>{const h=forearm('vik',[690,y0+470],[585,y0+405],.62,'grip',125);return h.arm+h.hand;};
- return R(0,0,720,1280,0,'#2b1d14',0)+half(44,0,'दिन, 11:00','₹1,000','flat')+nhand(30)+half(482,1,'रात, 9:40','₹1,000','warm')+nhand(466)+R(44,464,632,24,0,'#efe4cf',0);};
+ return R(0,0,720,1280,0,'#2b1d14',0)+half(44,0,'दिन, 11:00','₹1,000','flat')+nhand(30)+(U()>.5?G(`translate(${(1-glide(.5,.15))*720},0)`,half(482,1,'रात, 9:40','₹1,000','warm')+nhand(466)):R(44,482,632,426,0,'#2c2a48',0)+E(360,640,46,46,'#f4f0d0',0)+E(342,624,40,40,'#2c2a48',0)+T(360,770,44,'#f4f0d0','रात को…'))+R(44,464,632,24,0,'#efe4cf',0);};
 S[20]=()=>{let g=R(0,0,720,1280,0,'#f0d0b8',0);for(let y=80;y<800;y+=90)for(let x=60+(y%180?45:0);x<720;x+=90)g+=E(x,y,7,7,'#e4b89c',0);
  g+=R(60,190,290,230,10,'#fffdf4')+R(60,190,290,52,10,'#c8402e')+T(205,227,28,'#fff','हर महीने की 1 तारीख़');
  for(let i=0;i<4;i++){const x=98+i*72;g+=R(x-30,270,60,120,8,i?'#fff6e0':'#d9efc0')+T(x,320,36,'#1f2a3a','1')+(i?'':P_(`M${x-18},358 l13,15 l24,-30`,'none','#2f9a5a',9));}
  g+=R(400,185,250,240,10,'#cfeaf4')+machine(525,330,.82)+T(525,412,26,'#1f2a3a','₹8,000');
  const P=who('ree','warm',.25);const r=man('ree',{x:235,fy:990,h:590,mood:'warm',turn:.35,talk:.6,gl:7,L:[330,700],R:[425,610]});
  g+=R(0,880,720,400,0,'#9a6a44',0)+r.body+R(300,720,370,40,8,'#7a4a28')+R(325,760,28,190,4,'#6a4224')+R(618,760,28,190,4,'#6a4224');
- g+=R(385,620,170,104,18,'#c9d0d8')+E(470,624,85,17,'#8a9098')+T(470,692,30,'#3a3f5c','मशीन')+note(450,570,78,.62)+E(610,694,58,16,'#c9d0d8')+R(552,694,116,28,8,'#b8bec6')+r.hands;return g;};
+ g+=R(385,620,170,104,18,'#c9d0d8')+E(470,624,85,17,'#8a9098')+T(470,692,30,'#3a3f5c','मशीन')+note(450,470+100*glide(.3,.25),78,.62)+E(610,694,58,16,'#c9d0d8')+R(552,694,116,28,8,'#b8bec6')+r.hands;return g;};
 S[21]=()=>{let g=hall();const re=man('ree',{x:135,fy:890,h:570,mood:'warm',gl:7}),v=man('vik',{x:280,fy:915,h:640,mood:'warm',gl:8,R:[345,575]}),s=man('son',{x:525,fy:925,h:630,mood:'warm',gl:-8,L:[437,575]});
- g+=re.body+re.hands+v.body+desk()+slip(228,704,-3,.36,1)+chaiGlass(346,603,.9)+v.hands+s.body+chaiGlass(436,603,.9)+s.hands;return g;};
+ g+=re.body+re.hands+v.body+desk()+slip(292,735,-3,.54,1)+chaiGlass(346,603,.9)+v.hands+s.body+chaiGlass(436,603,.9)+s.hands;return near(g);};
+/* 22: childhood friends memory */
+S[22]=()=>{let g=R(0,0,720,1280,0,'#d9c29a',0)+R(90,230,540,690,18,'#fff6e0',INK,8)+R(122,262,476,560,6,'#bfe0f4',0)+E(520,340,40,40,'#ffd23a',0)+R(122,690,476,132,0,'#8ab060',0);
+ const hop=Math.abs(Math.sin(U()*9))*14,a=man('vik',{x:275,fy:800-hop,h:430,hs:1.35,mood:'warm',talk:.5,gl:7,R:[372,590]}),b=man('son',{x:450,fy:800-hop,h:430,hs:1.35,mood:'warm',talk:.7,gl:-7,L:[352,582]});
+ g+=a.body+b.body+a.hands+b.hands+T(360,885,46,'#7a2a2a','बचपन के दोस्त');return FLASH(g);};
+/* 23: Sonu asks, six months ago */
+S[23]=()=>{let g=shopBg({sx:668});g+=bust('son',{x:360,y:430,k:1.1,mood:'warm',talk:1,gl:-3});
+ const h=forearm('son',[720,1150],[560,800-40*glide(0,.4)],1,'open',160);return FLASH(g+h.arm+h.hand);};
+/* 24: Vikas reacts to the status: shock, then anger */
+S[24]=()=>{const late=U()>.5;let g=shopBg({sx:668});g+=bust('vik',{x:360,y:420,k:1.35,mood:late?'stern':'shock',gl:late?0:-4});
+ if(!late)g+=P_('M120,300 l-48,-34 M112,390 l-58,-4 M600,300 l48,-34 M608,390 l58,-4','none','#fff6e0',11)+T(590,250,120,'#c8302e','!',900);
+ else g+=P_('M548,262 l30,30 M578,262 l-30,30 M596,300 l22,14','none','#c8302e',11);
+ return g;};
+/* 25: Vikas smiles */
+S[25]=()=>{let g=hall();g+=bust('vik',{x:360,y:470,k:1.15,mood:'warm',gl:3});return g+chaiGlass(520,900-30*glide(0,.4),1.7)+hand(who('vik'),545,860-30*glide(0,.4),100,1.5,'grip');};
 EXTRA.e9=(s,t)=>S[s.n]();
