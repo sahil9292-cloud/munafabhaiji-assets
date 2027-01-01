@@ -90,3 +90,6 @@ Shot plan -> rough sketch (seedhi lines, bina caption) -> Sahil pass/fail -> tab
 - Har shot mein likho "kiski aankh se". Kisi ka POV = uske haath + jo wo dekh raha hai; agla shot ulta angle (uska chehra, cheez ki peeth).
 - Frame 4 aur 21 jaise len-den / chai wale shots: final mein animation (haath, cheez ka safar) par alag se kaam.
 
+## J. ACTING (1 Jan 2027) -- section I ke neeche
+- Bolne wale close-up mein sirf muh + zoom kaafi nahi: haath/shareer ka ek beat ho (anticipation -> action -> hold -> settle).
+- Beat voice ke shabd/pause pe. Tareeka: skills/gsap-acting/SKILL.md.

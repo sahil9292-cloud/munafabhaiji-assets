@@ -7,7 +7,7 @@ Sahil writes Hinglish; reply in Hinglish. Discuss first, show PNG stills before 
 3. docs/toolbox/HOOK_NOVELTY.md -- while writing the script.
 4. kit2d/paper/PAPER_STYLE.md -- paper inserts, part of the format since 31 Dec 2026.
 5. docs/toolbox/SFX.md -- sound effects.
-6. skills/README.md -- skill copies.
+6. skills/README.md -- skill copies (acting: skills/gsap-acting/SKILL.md).
 7. The episode's HANDOFF.md (now: ep09/HANDOFF.md) -- where work stopped and what is weak.
 
 ## Order of work
