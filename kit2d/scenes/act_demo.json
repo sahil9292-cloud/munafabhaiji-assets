@@ -1,0 +1,8 @@
+{"fps":30,"edge":true,"edgeW":44,"mark":"MunafaBhaiJi","wordPop":true,"endCard":false,"capX":360,"capY":1130,"capScale":0.82,
+ "caps":[{"n":1,"s":0.2,"e":3.4,"t":"भरोसा था, तभी {चुप} रहा।"},{"n":2,"s":3.8,"e":6.8,"t":"ये लो {पर्ची}, पढ़ लो"}],
+ "shots":[
+  {"type":"act","dur":3.6,"char":"beta","place":"room:living","talk":[[0.2,2.4]],"table":["parchi"],
+   "hands":{"R":[{"at":0.3,"do":"chest"},{"at":1.4,"do":"raise"},{"at":2.75,"do":"slam"}]}},
+  {"type":"act","dur":3.4,"char":"chacha","place":"room:living","talk":[[0.2,3.0]],"hold":{"L":"parchi"},
+   "hands":{"L":[{"at":0.4,"do":"show"},{"at":2.2,"do":"offer"}],"R":[{"at":1.2,"do":"point"},{"at":2.4,"do":"rest"}]}}
+ ]}

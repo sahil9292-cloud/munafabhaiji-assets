@@ -36,7 +36,9 @@ const OV=(()=>{
    o+=`<g transform="translate(${ex},203)"><rect width="${bw}" height="36" rx="18" fill="${MAROON}"/><text x="${bw/2}" y="24.5" text-anchor="middle" font-size="17.3" font-weight="800" letter-spacing="2.1" fill="#fff">${esc(b.ep)}</text><rect y="41" width="${sw}" height="30" rx="14" fill="${PAPER}" opacity=".88"/><text x="${sw/2}" y="62" text-anchor="middle" font-size="15.3" font-weight="600" fill="${INK}">${esc(b.sub)}</text></g>`;}
   for(const c of caps){const f0=Math.round(c.s*fps),len=Math.max(4,Math.round((c.e+0.03)*fps)-f0);if(i<f0||i>=f0+len)continue;
    const f=i-f0,sp=Math.min(1.05,bk(Math.min(1,f/7))),out=Math.min(1,Math.max(0,(f0+len-i)/2)),lines=aw(c.t),h=lines.length*41+30;let mx=0;lines.forEach(l=>mx=Math.max(mx,l.replace(/[{}]/g,'').length));const w=mx*20.6+60;let tx='';
-   lines.forEach((l,k)=>{const parts=l.split(/(\{[^}]+\})/).filter(Boolean).map(p=>p.startsWith('{')?`<tspan fill="${YEL}">${esc(p.slice(1,-1))}</tspan>`:`<tspan fill="#fff">${esc(p)}</tspan>`).join('');tx+=`<text x="0" y="${-h/2+31+k*41}" text-anchor="middle" font-size="34.7" font-weight="800" xml:space="preserve">${parts}</text>`;});
+   let wi=0;const nw=c.t.replace(/[{}]/g,'').split(/\s+/).length,step=Math.min(.22,(c.e-c.s)*.6/nw)*fps;
+   const vis=()=>sc.wordPop?Math.min(1,Math.max(0,(f-step*wi++)/3)):1;
+   lines.forEach((l,k)=>{const parts=l.split(/(\{[^}]+\})/).filter(Boolean).map(p=>{const y=p.startsWith('{'),col=y?YEL:'#fff',tx0=y?p.slice(1,-1):p;return sc.wordPop?tx0.split(/(\s+)/).filter(Boolean).map(w=>/^\s+$/.test(w)?w:`<tspan fill="${col}" fill-opacity="${vis()}">${esc(w)}</tspan>`).join(''):`<tspan fill="${col}">${esc(tx0)}</tspan>`;}).join('');tx+=`<text x="0" y="${-h/2+31+k*41}" text-anchor="middle" font-size="34.7" font-weight="800" xml:space="preserve">${parts}</text>`;});
    o+=`<g transform="translate(${sc.capX||307},${sc.capY||813}) scale(${(0.9+0.1*sp)*(sc.capScale||1)})" opacity="${Math.min(1,sp*1.6)*out}"><rect x="${-w/2}" y="${-h/2}" width="${w}" height="${h}" rx="19" fill="rgba(43,29,20,0.93)"/>${tx}</g>`;}
   return o;}
  return{shotOv,credits};
