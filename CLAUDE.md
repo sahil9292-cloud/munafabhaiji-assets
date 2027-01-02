@@ -8,7 +8,7 @@ Sahil writes Hinglish; reply in Hinglish. Discuss first, show PNG stills before 
 4. kit2d/paper/PAPER_STYLE.md -- paper inserts, part of the format since 31 Dec 2026.
 5. docs/toolbox/SFX.md -- sound effects.
 6. skills/README.md -- skill copies (acting: skills/gsap-acting/SKILL.md).
-7. kit2d/ACTING.md -- reusable acting shot and HAND rules (a held thing is in the hand, never at the armpit or beside the body).
+7. kit2d/ACTING.md -- reusable acting shot and HAND rules (a held thing is in the hand, never at the armpit or beside the body). The act shot is only a START and needs more work: do not limit a scene to its few gestures; extend it or draw custom.
 8. The episode's HANDOFF.md (now: ep09/HANDOFF.md) -- where work stopped and what is weak.
 
 ## Order of work

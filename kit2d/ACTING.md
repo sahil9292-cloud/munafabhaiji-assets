@@ -1,5 +1,11 @@
 # ACTING -- reusable "act" shot (kit2d/src/act.js). Read before any shot where a character talks or holds something.
 
+## PEHLE YE PADHO: ye sirf SHURUAAT hai, isi par kaam mat chalao
+- `act` mein abhi gine-chune haath ke gestures aur ek hi tarah ka shot hai. Har scene ko inhi mein mat ghusao, video ek jaisa aur kharab lagega.
+- Pehle tay karo ki scene ko kya acting chahiye (ANIMATION_RULES section I). Kit mein nahi hai to KIT BADHAO (naya gesture, pose, prop, shot) ya custom draw karo. Scene ko kit ke hisaab se chhota mat karo.
+- Aage banana baaki hai: khada hona aur chalna, side/teen-chauthai angle, do character aur cheez ka hand-off, ungliyon ke aur aakar, sir/kandhe/poore body ki acting, sleeve ke jod ki safai.
+- Jo naya banao use yahin kit mein jodo, taaki agli baar kaam aaye.
+
 ## HAATH KA NIYAM (hand rules)
 1. Cheez HAATH mein pakdi jaati hai. Bagal (armpit), pet ya body ke paas rakh kar haath khali chhodna GALAT hai.
 2. Har prop ya to haath mein hai (`hold`) ya kisi satah par (`table`). Beech hawa mein ya body par chipka hua nahi.
